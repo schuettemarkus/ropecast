@@ -31,8 +31,8 @@
   },
   "snotel": {
    "base_depth": 31.0,
-   "new_snow_24h": 0.0,
-   "new_snow_72h": 0.0,
+   "new_snow_24h": 1.0,
+   "new_snow_72h": 1.0,
    "swe_24h": 0.0,
    "temp_max_24h": 42.4
   },
@@ -47,7 +47,7 @@
    "season": "110"
   }
  },
- "issued_at": "2026-12-11T01:11:58+00:00",
+ "issued_at": "2026-12-11T01:45:51+00:00",
  "model": {
   "kind": "logit",
   "train_days": 129,
@@ -61,12 +61,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": 0.022,
+     "effect": 0.024,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.011,
+     "effect": 0.013,
      "group": "season",
      "text": "Day 26 of the season"
     }
@@ -79,12 +79,21 @@
     "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 0.45,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 1.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -107,7 +116,7 @@
    "tier": "steep",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "heuristic (no timing history yet)"
+    "method": "heuristic until the log has 15+ days of opening times"
    },
    "zone": "gad_steeps"
   },
@@ -116,12 +125,12 @@
    "access_lift_status": "closed",
    "drivers": [
     {
-     "effect": 0.013,
+     "effect": 0.014,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.008,
+     "effect": 0.009,
      "group": "season",
      "text": "Day 26 of the season"
     }
@@ -134,12 +143,21 @@
     "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 1.0,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 1.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -162,7 +180,7 @@
    "tier": "lower",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "heuristic (no timing history yet)"
+    "method": "heuristic until the log has 15+ days of opening times"
    },
    "zone": "peruvian_lower"
   },
@@ -176,7 +194,7 @@
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.008,
+     "effect": 0.009,
      "group": "season",
      "text": "Day 26 of the season"
     }
@@ -189,12 +207,21 @@
     "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 0.9,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 1.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -226,7 +253,7 @@
    "tier": "mid",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "heuristic (no timing history yet)"
+    "method": "heuristic until the log has 15+ days of opening times"
    },
    "zone": "tram_face"
   },
@@ -235,12 +262,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": 0.023,
+     "effect": 0.024,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.015,
+     "effect": 0.016,
      "group": "season",
      "text": "Day 26 of the season"
     }
@@ -253,12 +280,21 @@
     "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 0.89,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 1.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -281,7 +317,7 @@
    "tier": "steep",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "heuristic (no timing history yet)"
+    "method": "heuristic until the log has 15+ days of opening times"
    },
    "zone": "tram_steeps"
   },
@@ -290,12 +326,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": 0.023,
+     "effect": 0.024,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.015,
+     "effect": 0.016,
      "group": "season",
      "text": "Day 26 of the season"
     }
@@ -308,12 +344,21 @@
     "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 1.0,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 1.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -336,7 +381,7 @@
    "tier": "upper",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "heuristic (no timing history yet)"
+    "method": "heuristic until the log has 15+ days of opening times"
    },
    "zone": "cirque"
   },
@@ -345,12 +390,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": 0.021,
+     "effect": 0.022,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.017,
+     "effect": 0.019,
      "group": "season",
      "text": "Day 26 of the season"
     }
@@ -363,12 +408,21 @@
     "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 0.8,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 1.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -391,7 +445,7 @@
    "tier": "steep",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "heuristic (no timing history yet)"
+    "method": "heuristic until the log has 15+ days of opening times"
    },
    "zone": "baldy"
   },
@@ -400,7 +454,7 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": 0.025,
+     "effect": 0.027,
      "group": "season",
      "text": "Day 26 of the season"
     },
@@ -410,7 +464,7 @@
      "text": "Open at close yesterday"
     },
     {
-     "effect": -0.008,
+     "effect": -0.009,
      "group": "habit",
      "text": "Open 33% of days in the last 30"
     }
@@ -423,12 +477,21 @@
     "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 0.75,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 1.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -512,7 +575,7 @@
    "tier": "mid",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "heuristic (no timing history yet)"
+    "method": "heuristic until the log has 15+ days of opening times"
    },
    "zone": "mineral_basin"
   },
@@ -521,7 +584,7 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": -0.806,
+     "effect": -0.8,
      "group": "yesterday",
      "text": "Closed yesterday (47% of runs open)"
     },
@@ -544,12 +607,21 @@
     "days_since_open": 60.0,
     "density_24h": null,
     "frac_yday": 0.47,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 0.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -581,12 +653,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": -0.684,
+     "effect": -0.669,
      "group": "yesterday",
      "text": "Closed yesterday (31% of runs open)"
     },
     {
-     "effect": -0.606,
+     "effect": -0.605,
      "group": "since_open",
      "text": "Not open in 60+ days"
     },
@@ -604,12 +676,21 @@
     "days_since_open": 60.0,
     "density_24h": null,
     "frac_yday": 0.31,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 0.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -650,12 +731,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": -0.782,
+     "effect": -0.774,
      "group": "yesterday",
      "text": "Closed yesterday (28% of runs open)"
     },
     {
-     "effect": -0.572,
+     "effect": -0.571,
      "group": "since_open",
      "text": "Not open in 60+ days"
     },
@@ -673,12 +754,21 @@
     "days_since_open": 60.0,
     "density_24h": null,
     "frac_yday": 0.28,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 0.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -710,12 +800,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": -0.686,
+     "effect": -0.669,
      "group": "yesterday",
      "text": "Closed yesterday (0% of runs open)"
     },
     {
-     "effect": -0.512,
+     "effect": -0.511,
      "group": "since_open",
      "text": "Not open in 60+ days"
     },
@@ -733,12 +823,21 @@
     "days_since_open": 60.0,
     "density_24h": null,
     "frac_yday": 0.0,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 0.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -770,12 +869,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": -0.772,
+     "effect": -0.76,
      "group": "yesterday",
      "text": "Closed yesterday (12% of runs open)"
     },
     {
-     "effect": -0.53,
+     "effect": -0.529,
      "group": "since_open",
      "text": "Not open in 60+ days"
     },
@@ -793,12 +892,21 @@
     "days_since_open": 60.0,
     "density_24h": null,
     "frac_yday": 0.12,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 0.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,
@@ -830,12 +938,12 @@
    "access_lift_status": "expected",
    "drivers": [
     {
-     "effect": -0.787,
+     "effect": -0.775,
      "group": "yesterday",
      "text": "Closed yesterday (0% of runs open)"
     },
     {
-     "effect": -0.513,
+     "effect": -0.512,
      "group": "since_open",
      "text": "Not open in 60+ days"
     },
@@ -853,12 +961,21 @@
     "days_since_open": 60.0,
     "density_24h": null,
     "frac_yday": 0.0,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 0.0,
-    "new_snow_72h": 0.0,
+    "new_snow_12h": 1.0,
+    "new_snow_24h": 1.0,
+    "new_snow_48h": 1.0,
+    "new_snow_72h": 1.0,
+    "om_gust_day": 34.2,
+    "om_gust_night": 32.9,
+    "om_snow_48h": 0.0,
+    "om_snow_day": 0.3,
+    "om_snow_night": 0.0,
+    "om_temp_day": 15.2,
+    "om_warming": -13.8,
+    "om_west_night": 0.45,
+    "om_wind_night": 23.25,
     "open_yday": 0.0,
-    "settlement_72h": 6.0,
+    "settlement_72h": 5.0,
     "swe_24h": 0.0,
     "swe_72h": 0.1,
     "temp_max_24h": 42.4,

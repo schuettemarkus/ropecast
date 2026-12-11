@@ -43,6 +43,7 @@ data/                       everything collected (committed by the bot)
 | `api.snowbird.com/api/v1/dor/agent-friendly/{trails,lifts,snow-reports}` | per-run + per-lift status, morning report | Linked from Snowbird's own lift & trail page; robots.txt allows. Polled every 15 min, 6am-5pm MT. |
 | NRCS SNOTEL Snowbird #766 | hourly snow depth, SWE, precip, temp | Timestamps are local *standard* time all year (handled). |
 | NWS `gridpoints/SLC/107,165` | snow, gusts, wind dir, temp for Hidden Peak | Display + rules baseline; not a model input until we have history. |
+| Open-Meteo forecast + historical-forecast APIs | hourly wind, gusts, direction, snowfall, temp at Hidden Peak elevation | No key (non-commercial). The archive of past forecasts lets the model train on the same kind of data it sees live. |
 | ski-run-scraper (GitHub) | 2025-26 nightly per-run status, 146 days | Backfill labels (end-of-day only, no opening times). |
 | avalanche.org public API (`/v2/public/products?avalanche_center_id=UAC`) | UAC Salt Lake overall danger rating, daily since Nov 2025 | No key. Shown on the page; used by the GBM, kept out of the main model after it hurt the backtest (re-test next season). Only the overall rating: UAC's own JSON (danger rose, problem types) needs a token. |
 | Synoptic / MesoWest | ridge-top wind (Hidden Peak, Baldy) | **Needs a free token** (`SYNOPTIC_TOKEN`). |
@@ -57,7 +58,8 @@ Wayback Machine snapshots were checked: about one per month, not worth backfilli
 - **Evaluation is time-ordered only**: refit every 14 days on all earlier days, predict the next 14.
 - First backtest (Dec 2025 to Dec 2026, 1,092 zone-days): the model ties "same as yesterday" overall (Brier 0.067 vs 0.066) and beats it clearly on the days a zone flips (0.69 vs 0.92).
   That is the honest state with one season of end-of-day snapshots and no wind data.
-- Opening windows use a stated heuristic until a zone has 8+ days of logged first-open times. Then each zone's observed median is used.
+- Weather experiment (2026-12-10): adding Open-Meteo wind/snow/temperature terms did **not** improve the open-or-not model (walk-forward Brier 0.0646-0.0670 vs 0.0637), and blending in the GBM traded overall accuracy for change-day accuracy. The reason is the label: storms mostly *delay* openings, and end-of-day history can't see delays. ski-run-scraper's intraday counts were checked as a delay label and rejected: they come from a feed updated once at ~5:30am.
+- Opening time: `models/timing.py` is a multinomial model over 4 windows (lifts-up / by 11 / 11-1 / after 1). It uses tier, new snow, overnight gusts, snow during lift hours and avalanche danger, trained on our own logged first-open times. It switches on automatically at 15+ logged days (40+ zone-days, 2+ windows seen). Until then a stated heuristic uses the same inputs.
 - LightGBM was the spec's first choice. scikit-learn's HistGradientBoosting is the same algorithm family and installs without `libomp`.
 
 ## Setup
@@ -94,4 +96,4 @@ GitHub pauses scheduled workflows after 60 days without repository activity. The
 - ski-run-scraper's 2026-27 snapshots list ~150 of ~200 runs. Zone-days missing >10% of their runs get no backfill label; our own 15-minute log covers every run.
 - `config/zones.yaml` is a first draft from run names: please correct the groupings.
 - Wind joins the model once it has a few weeks of history. Re-test avalanche danger in the main model once there are two seasons of ratings.
-- Second model for opening time (buckets / survival) once intraday labels accumulate.
+- The opening-time model activates by itself once the log is big enough. Revisit its features after ~30 logged days.

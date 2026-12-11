@@ -155,7 +155,7 @@ def page(title: str, active: str, body: str, updated: str, description: str = DE
 <p class="notice">{DISCLAIMER}</p></div>
 <div><h4 class="cond">Data sources</h4><ul>
 <li>Snowbird public lift &amp; trail feed</li><li>NRCS SNOTEL Snowbird #766</li>
-<li>National Weather Service</li><li>UAC via avalanche.org</li><li><a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a> (2025-26 history)</li></ul></div>
+<li>National Weather Service</li><li>Open-Meteo</li><li>UAC via avalanche.org</li><li><a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a> (2025-26 history)</li></ul></div>
 <div><h4 class="cond">Pages</h4><ul><li><a href="./">Forecast</a></li><li><a href="accuracy.html">Scorecard</a></li>
 <li><a href="how.html">How it works</a></li><li><a href="{REPO_URL}">Source code</a></li></ul>
 <p style="margin:14px 0 0"><a class="btn" href="{FEEDBACK_URL}">Send feedback</a></p></div>
@@ -253,7 +253,7 @@ def zone_card(z: dict, target: Optional[date] = None, today: Optional[date] = No
 <div class="pct cond">{pct_text(p)}<small>chance {round(z.get('open_fraction', 0.5) * 100)}%+ of runs open</small></div></div>
 {zone_badges(z, target, today)}{recent_line(z)}
 <div class="bar" role="img" aria-label="{round(p * 100)} percent"><i style="width:{max(2, round(p * 100))}%"></i></div>
-<div class="meta"><span><b>Window:</b> {e(z['window']['label'])}</span>
+<div class="meta"><span><b>Window:</b> {e(z['window']['label'])}{f" ({round(z['window']['p_by_11am'] * 100)}% by 11am)" if z['window'].get('p_by_11am') is not None else ""}</span>
 <span>{lift_dot(lift)}{e(z['access_lift'])}: {e(lift)}</span><span>Open now: {round(z.get('open_now_frac', 0) * 100)}% of runs</span></div>
 <ul class="drv">{drivers or '<li><span class="ar"></span><span>No strong signals: typical day for this zone</span></li>'}</ul>
 <div class="base">Baselines: yesterday-carries-over {round(z['p_persistence'] * 100)}% · rules {round(z['p_rules'] * 100)}%</div>
@@ -358,7 +358,9 @@ def accuracy_page(report: dict) -> str:
 <table><tr><th>Model</th><th class="n">Brier</th><th class="n">Log loss</th><th class="n">Hit rate</th><th class="n">Brier on change days ({n_change})</th></tr>{body}</table>
 <p class="muted"><b>Honest read:</b> terrain is open today if it was open yesterday most of the time, so "same as yesterday" is very hard to beat overall.
 The model is about even with it overall and clearly better on the days a zone flips (storms closing terrain, patrol re-opening it), which is the forecast worth having.
-History is one season of end-of-day snapshots, with no wind data yet. Expect this to improve as our own logs grow.</p></section>""")
+History is one season of end-of-day snapshots. Adding hourly wind, snow and temperature (Open-Meteo) did <em>not</em> improve this open-or-not forecast:
+storms mostly <em>delay</em> openings rather than cancel them, and end-of-day history can't see a delay. That weather instead feeds the opening-time model,
+which switches on once our 15-minute log holds 15+ days of opening times.</p></section>""")
         cal = report.get("calibration", {}).get(report.get("chosen"), [])
         if cal:
             trs = "".join(f'<tr><td>{b["bin"]}</td><td class="n">{b["predicted"]:.0%}</td><td class="n">{b["observed"]:.0%}</td><td class="n">{b["n"]}</td></tr>' for b in cal)
@@ -383,14 +385,16 @@ wind, temperature and the snowpack. RopeCast estimates, each morning, the chance
 <li><b>Labels:</b> Snowbird's public lift &amp; trail status, logged every 15 minutes from 6am to 5pm MT. Every change is stored, so each zone's opening time is known.
 Last season comes from nightly snapshots kept by the open-source <a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a> project.</li>
 <li><b>Snow:</b> NRCS SNOTEL Snowbird (#766), hourly: new snow over 12 to 72 hours, water content, settlement, temperatures.</li>
-<li><b>Forecast:</b> National Weather Service grid forecast for Hidden Peak: snow and gusts during lift hours.</li>
+<li><b>Forecast:</b> National Weather Service grid forecast for Hidden Peak (shown on the page), and Open-Meteo hourly wind, gusts, snowfall and temperature.
+Open-Meteo also archives its past forecasts, so the models learn from the same kind of data they see each morning.</li>
 <li><b>Avalanche:</b> Utah Avalanche Center's Salt Lake danger rating (1-5), via the National Avalanche Center's public avalanche.org API, daily since Nov 2025.</li>
 <li><b>Coming soon:</b> ridge-top wind stations (needs a free API key).</li></ul></section>
 <section class="box"><h3 class="cond">Model</h3><p>About 200 runs are grouped into 13 zones that patrol tends to open together. A zone counts as open when enough of its runs are open.
 The model starts from "what was the zone doing yesterday" and learns how new snow, time since the last storm and time since the zone last opened change that.
 It is compared every day with two baselines: "same as yesterday" and a set of hand-written rules. "Drivers" on each card show which inputs moved the odds most,
 measured by resetting each input to a typical day and checking how much the forecast changes.</p>
-<p>The opening window comes from a simple rule until enough opening times have been logged. Then it switches to each zone's observed history.</p></section>
+<p>The opening window is a second model. It is trained on the opening times in our own log and learns how overnight wind, new snow and snow during lift hours delay each kind of terrain.
+It switches on by itself once 15+ days of opening times are logged. Until then a simple stated rule uses the same inputs.</p></section>
 <section class="box"><h3 class="cond">Feedback wanted</h3><p>Are the zones grouped the way patrol actually opens terrain? Do the odds match your gut? <a class="btn" href="FEEDBACK">Tell me</a></p></section>"""
 
 

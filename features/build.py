@@ -11,17 +11,19 @@ from typing import Iterable, List, Optional
 import numpy as np
 import pandas as pd
 
-from collectors.weather import read_avalanche, read_snotel
-from features.weather import days_since_storm, snow_features
+from collectors.weather import read_avalanche, read_openmeteo, read_snotel
+from features.weather import days_since_storm, om_features, snow_features
 from features.zones import TIER_CODE, zones
 
 SNOW_COLS = ["new_snow_12h", "new_snow_24h", "new_snow_48h", "new_snow_72h", "swe_24h", "swe_72h",
              "density_24h", "settlement_72h", "base_depth", "temp_max_24h", "temp_min_24h", "days_since_6in"]
 AVY_COLS = ["avy_danger"]
+OM_COLS = ["om_gust_night", "om_wind_night", "om_west_night", "om_snow_night", "om_snow_day", "om_snow_48h",
+           "om_gust_day", "om_temp_day", "om_warming"]
 PERSIST_COLS = ["open_yday", "frac_yday", "days_since_open", "zone_open_rate_30d"]
 CAL_COLS = ["day_of_season", "weekend_or_holiday"]
 ZONE_COLS = ["zone_code", "tier_code"]
-FEATURES = SNOW_COLS + AVY_COLS + PERSIST_COLS + CAL_COLS + ZONE_COLS
+FEATURES = SNOW_COLS + AVY_COLS + OM_COLS + PERSIST_COLS + CAL_COLS + ZONE_COLS
 
 HOLIDAYS = {(12, 24), (12, 25), (12, 26), (12, 31), (1, 1)}  # plus MLK / Presidents Day below
 
@@ -46,6 +48,15 @@ def snotel_frame() -> pd.DataFrame:
     return df.sort_index().astype(float)
 
 
+def openmeteo_frame() -> pd.DataFrame:
+    rows = read_openmeteo()
+    if not rows:
+        return pd.DataFrame(columns=["temp_f", "snow_in", "wind_mph", "gust_mph", "dir_deg"])
+    df = pd.DataFrame(rows.values())
+    df.index = pd.to_datetime(df.pop("ts_utc"), utc=True)
+    return df.sort_index().apply(pd.to_numeric, errors="coerce")
+
+
 def weather_table(days: Iterable[date], sn: Optional[pd.DataFrame] = None,
                   asof: Optional[pd.Timestamp] = None) -> pd.DataFrame:
     sn = snotel_frame() if sn is None else sn
@@ -56,10 +67,12 @@ def weather_table(days: Iterable[date], sn: Optional[pd.DataFrame] = None,
     span = [days[0] - timedelta(days=31) + timedelta(days=i) for i in range((days[-1] - days[0]).days + 32)]
     daily = {d: snow_features(sn, d, asof) for d in span}
     new24 = pd.Series({d: f["new_snow_24h"] for d, f in daily.items()})
+    om = openmeteo_frame()
     out = {}
     for d in days:
         f = dict(daily[d])
         f["days_since_6in"] = days_since_storm(new24, d)
+        f.update(om_features(om, d, asof))
         out[d] = f
     return pd.DataFrame.from_dict(out, orient="index")
 

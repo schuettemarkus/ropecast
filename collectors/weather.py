@@ -3,6 +3,7 @@
   SNOTEL Snowbird #766   free, no key       hourly depth / SWE / precip / temp
   NWS api.weather.gov    free, no key       gridpoint forecast at Hidden Peak (SLC 107,165)
   avalanche.org          free, no key       UAC Salt Lake overall danger rating, daily + history
+  Open-Meteo             free, no key       hourly model wind/snow/temp, archived forecasts for training
   Synoptic Data          free-tier token    SYNOPTIC_TOKEN env var; skipped when absent
 
 Every collector is idempotent: it merges by timestamp or overwrites one file per day.
@@ -154,6 +155,60 @@ def collect_avalanche(start: Optional[date] = None) -> int:
     return added
 
 
+# --- Open-Meteo model weather (free, no key, non-commercial) -------------
+# Hourly wind/gust/direction, snowfall and temperature at Hidden Peak elevation. The point:
+# the historical-forecast archive lets the model TRAIN on the same kind of forecast data it
+# sees live (NWS forecasts are not archived). Model snowfall runs low in the mountains; we use
+# it for its day-to-day signal, SNOTEL for amounts.
+OM_PARAMS = {"latitude": 40.5607, "longitude": -111.6566, "elevation": 3350,
+             "hourly": "temperature_2m,snowfall,wind_speed_10m,wind_gusts_10m,wind_direction_10m",
+             "wind_speed_unit": "mph", "temperature_unit": "fahrenheit", "precipitation_unit": "inch", "timezone": "UTC"}
+OM_PATH = DATA / "weather" / "openmeteo_hourly.csv"
+OM_FIELDS = ["ts_utc", "temp_f", "snow_in", "wind_mph", "gust_mph", "dir_deg"]
+
+
+def read_openmeteo() -> Dict[str, dict]:
+    if not OM_PATH.exists():
+        return {}
+    with OM_PATH.open() as f:
+        return {r["ts_utc"]: r for r in csv.DictReader(f)}
+
+
+def _om_rows(doc: dict) -> List[dict]:
+    h = doc["hourly"]
+    keys = ["temperature_2m", "snowfall", "wind_speed_10m", "wind_gusts_10m", "wind_direction_10m"]
+    return [{"ts_utc": t + "+00:00", **{f: ("" if h[k][i] is None else h[k][i]) for f, k in zip(OM_FIELDS[1:], keys)}}
+            for i, t in enumerate(h["time"])]
+
+
+def collect_openmeteo(start: Optional[date] = None) -> int:
+    have = read_openmeteo()
+    today = now_mt().date()
+    if start is None:
+        start = date.fromisoformat(max(have)[:10]) - timedelta(days=3) if have else date(2025, 11, 1)
+    rows: List[dict] = []
+    hist_end = today - timedelta(days=3)
+    if start <= hist_end:  # archived forecasts for the past
+        rows += _om_rows(http_get("https://historical-forecast-api.open-meteo.com/v1/forecast",
+                                  params={**OM_PARAMS, "start_date": start.isoformat(), "end_date": hist_end.isoformat()},
+                                  timeout=90).json())
+    # latest forecast for the last few days and the next two (overrides the archive where both exist)
+    rows += _om_rows(http_get("https://api.open-meteo.com/v1/forecast",
+                              params={**OM_PARAMS, "past_days": 3, "forecast_days": 2}).json())
+    added = 0
+    for r in rows:
+        added += r["ts_utc"] not in have
+        have[r["ts_utc"]] = {k: str(v) for k, v in r.items()}
+    OM_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with OM_PATH.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=OM_FIELDS)
+        w.writeheader()
+        for k in sorted(have):
+            w.writerow(have[k])
+    log.info("Open-Meteo: %d new hourly rows (%d total)", added, len(have))
+    return added
+
+
 # --- Synoptic / MesoWest ridge-top wind ---------------------------------
 SYNOPTIC_STATIONS = os.environ.get("SYNOPTIC_STATIONS", "")  # e.g. "SBDU1,..." once found via metadata endpoint
 
@@ -183,7 +238,7 @@ def collect_synoptic() -> Optional[dict]:
 
 def collect_all() -> None:
     load_env()
-    for fn in (collect_snotel, collect_nws, collect_avalanche, collect_synoptic):
+    for fn in (collect_snotel, collect_nws, collect_avalanche, collect_openmeteo, collect_synoptic):
         try:
             fn()
         except Exception as e:  # one source failing must not stop the others
@@ -194,5 +249,6 @@ if __name__ == "__main__":
     if "--snotel-backfill" in sys.argv:
         collect_snotel(start=date(2025, 11, 1))
         collect_avalanche(start=date(2025, 11, 1))
+        collect_openmeteo(start=date(2025, 11, 1))
     else:
         collect_all()

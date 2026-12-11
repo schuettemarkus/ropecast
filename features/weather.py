@@ -155,3 +155,38 @@ def nws_day_summary(snap: dict, day: date) -> Dict[str, Optional[float]]:
     except (KeyError, ValueError, TypeError):
         pass
     return out
+
+
+# --- Open-Meteo model weather ------------------------------------------------
+def om_features(om: pd.DataFrame, day: date, asof: Optional[pd.Timestamp] = None) -> Dict[str, float]:
+    """Overnight loading window (6pm -> 6am MT) and lift hours (6am -> 4pm MT) of `day`.
+
+    Lift-hours values are a forecast when issued in the morning; training rows use the
+    archived short-range forecast for the same hours, so both sides see forecast data.
+    """
+    def ts(d: date, h: int) -> pd.Timestamp:
+        return pd.Timestamp(datetime.combine(d, time(h), MT)).tz_convert(UTC)
+    ev, six, four = ts(day - timedelta(days=1), 18), ts(day, 6), ts(day, 16)
+    prev_six, prev_four = ts(day - timedelta(days=1), 6), ts(day - timedelta(days=1), 16)
+
+    def cut(col: str, a: pd.Timestamp, b: pd.Timestamp) -> pd.Series:
+        return om[col][(om.index >= a) & (om.index < b)].dropna() if col in om else pd.Series(dtype=float)
+
+    def agg(s: pd.Series, how: str) -> float:
+        return float(getattr(s, how)()) if len(s) else float("nan")
+
+    wl = wind_loading(cut("wind_mph", ev, six), cut("gust_mph", ev, six), cut("dir_deg", ev, six), day)
+    d = wl["dir_from"]
+    t_day, t_prev = agg(cut("temp_f", six, four), "max"), agg(cut("temp_f", prev_six, prev_four), "max")
+    return {
+        "om_gust_night": agg(cut("gust_mph", ev, six), "max"),
+        "om_wind_night": agg(cut("wind_mph", ev, six), "mean"),
+        # westerly component of overnight flow: W/NW winds load the east-facing Cirque/Baldy/Mineral terrain
+        "om_west_night": float(np.sin(np.deg2rad(d)) * -1) if d is not None else float("nan"),
+        "om_snow_night": agg(cut("snow_in", ev, six), "sum"),
+        "om_snow_day": agg(cut("snow_in", six, four), "sum"),
+        "om_snow_48h": agg(cut("snow_in", six - pd.Timedelta(hours=48), six), "sum"),
+        "om_gust_day": agg(cut("gust_mph", six, four), "max"),
+        "om_temp_day": t_day,
+        "om_warming": t_day - t_prev if not (np.isnan(t_day) or np.isnan(t_prev)) else float("nan"),
+    }
