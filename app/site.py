@@ -5,6 +5,7 @@ import csv
 import html
 import json
 import shutil
+from pathlib import Path
 from datetime import date, datetime, timedelta
 from typing import List, Optional
 
@@ -13,6 +14,16 @@ import numpy as np
 from common import DATA, MT, SITE, now_mt, read_json
 
 REPO_URL = "https://github.com/schuettemarkus/ropecast"
+SITE_URL = "https://schuettemarkus.github.io/ropecast/"
+STATIC = Path(__file__).resolve().parent / "static"
+DEFAULT_DESC = "Daily odds that each Snowbird terrain zone opens, and roughly when. Unofficial hobby forecast, not a safety tool."
+MANIFEST = {
+    "name": "RopeCast: Snowbird rope-drop odds", "short_name": "RopeCast",
+    "description": DEFAULT_DESC, "start_url": "./", "scope": "./", "display": "standalone",
+    "background_color": "#26292b", "theme_color": "#26292b",
+    "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+              {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
+}
 FEEDBACK_URL = REPO_URL + "/issues/new?title=Feedback:%20&labels=feedback"
 
 CSS = """
@@ -100,14 +111,28 @@ DISCLAIMER = ("<strong>Not a safety tool.</strong> A hobby forecast from public 
               "Closed terrain is closed for a reason: never duck a rope. Unofficial; not affiliated with or endorsed by Snowbird.")
 
 
-def page(title: str, active: str, body: str, updated: str) -> str:
+def page(title: str, active: str, body: str, updated: str, description: str = DEFAULT_DESC, path: str = "") -> str:
     e = html.escape
     nav = "".join(f'<a class="cond {"on" if k == active else ""}" href="{h}">{t}</a>'
                   for k, h, t in (("f", "./", "Forecast"), ("a", "accuracy.html", "Scorecard"), ("h", "how.html", "How it works")))
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
-<meta name="description" content="RopeCast: daily odds that each Snowbird terrain zone opens, and roughly when. Unofficial hobby forecast.">
-<link rel="icon" href="data:image/svg+xml,{e(LOGO.replace('width="38" height="38" ', '').replace('#fff', '%23fff').replace('#009bd1', '%23009bd1').replace('#ffcc00', '%23ffcc00'))}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{SITE_URL}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RopeCast">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{SITE_URL}{path}">
+<meta property="og:image" content="{SITE_URL}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RopeCast: daily odds that Snowbird terrain opens">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="{SITE_URL}og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#26292b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RopeCast"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
@@ -305,9 +330,19 @@ def build() -> None:
     updated = now_mt().strftime("%a %b %-d, %-I:%M %p MT")
     SITE.mkdir(exist_ok=True)
     title = f"RopeCast · {date.fromisoformat(pred['target_date']).strftime('%a %b %-d')}" if pred else "RopeCast"
-    (SITE / "index.html").write_text(page(title, "f", index_page(pred, report), updated))
-    (SITE / "accuracy.html").write_text(page("RopeCast · Scorecard", "a", accuracy_page(report), updated))
-    (SITE / "how.html").write_text(page("RopeCast · How it works", "h", HOW.replace("FEEDBACK", FEEDBACK_URL), updated))
+    desc = DEFAULT_DESC
+    if pred:
+        top = ", ".join(f'{z["name"]} {round(z["p_open"] * 100)}%' for z in pred["zones"]
+                        if z["zone"] in ("mineral_basin", "cirque", "baldy", "road_to_provo"))
+        desc = f'{date.fromisoformat(pred["target_date"]).strftime("%a %b %-d")}: {top}. Odds for 13 Snowbird zones. Unofficial, not a safety tool.'
+    (SITE / "index.html").write_text(page(title, "f", index_page(pred, report), updated, desc, ""))
+    (SITE / "accuracy.html").write_text(page("RopeCast · Scorecard", "a", accuracy_page(report), updated,
+        "How accurate RopeCast's Snowbird rope-drop odds have been, graded daily against what actually opened.", "accuracy.html"))
+    (SITE / "how.html").write_text(page("RopeCast · How it works", "h", HOW.replace("FEEDBACK", FEEDBACK_URL), updated,
+        "How RopeCast turns snow, wind, avalanche ratings and Snowbird's terrain log into daily opening odds.", "how.html"))
+    for f in STATIC.iterdir():
+        shutil.copy(f, SITE / f.name)
+    (SITE / "manifest.webmanifest").write_text(json.dumps(MANIFEST, indent=1))
     (SITE / "data").mkdir(exist_ok=True)
     if pick:
         shutil.copy(pick, SITE / "data" / "latest.json")
