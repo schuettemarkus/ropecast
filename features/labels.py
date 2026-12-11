@@ -22,6 +22,7 @@ from features.zones import zone_of, zones
 
 OPEN = "open"
 LIFTS_UP = time(9, 0)
+MIN_COVERAGE = 0.9
 CLOSE = time(16, 0)
 
 
@@ -31,13 +32,17 @@ def _zone_sizes() -> Dict[str, int]:
 
 def zone_fracs(state: Dict[str, str], names: Dict[str, tuple]) -> Dict[str, float]:
     """state: key -> status; names: key -> (name, sector). Returns zone -> share of runs open."""
+    # Share of the runs actually REPORTED. Some sources omit runs (ski-run-scraper lists ~150 of
+    # ~200 runs in 2026-27); counting a missing run as closed would under-count whole zones.
     sizes = _zone_sizes()
     opened = {z: 0 for z in sizes}
+    seen = {z: 0 for z in sizes}
     for key, status in state.items():
         z = zone_of(*names[key])
-        if z and status == OPEN:
-            opened[z] += 1
-    return {z: opened[z] / sizes[z] for z in sizes}
+        if z:
+            seen[z] += 1
+            opened[z] += status == OPEN
+    return {z: (opened[z] / seen[z] if seen[z] else 0.0) for z in sizes}
 
 
 def backfill_labels() -> pd.DataFrame:
@@ -49,9 +54,19 @@ def backfill_labels() -> pd.DataFrame:
         by_day: Dict[str, dict] = {}
         for r in csv.DictReader(f):
             by_day.setdefault(r["date"], {})[r["key"]] = r
+    sizes = _zone_sizes()
     for day, trails in sorted(by_day.items()):
         fr = zone_fracs({k: t["status"] for k, t in trails.items()}, {k: (t["name"], t["sector"]) for k, t in trails.items()})
+        seen = {z: 0 for z in sizes}
+        for t in trails.values():
+            z = zone_of(t["name"], t["sector"])
+            if z:
+                seen[z] += 1
         for zid, z in zones().items():
+            # The 2026-27 snapshots omit ~50 runs. A zone missing >10% of its runs gets no label:
+            # comparing a subset's share with our full log invents openings and closings.
+            if seen[zid] < MIN_COVERAGE * sizes[zid]:
+                continue
             rows.append({"date": day, "zone": zid, "frac_close": fr[zid], "frac_max": fr[zid],
                          "opened": fr[zid] >= z["open_fraction"], "first_open": None, "source": "backfill"})
     return pd.DataFrame(rows)
@@ -77,8 +92,19 @@ def live_labels(events: Optional[List[dict]] = None, coverage: Optional[dict] = 
         day = date.fromisoformat(day_s)
         first_poll = datetime.fromisoformat(cov["first_poll"]).astimezone(MT)
         last_poll = datetime.fromisoformat(cov["last_poll"]).astimezone(MT)
-        # Need eyes on the mountain before lifts-up and through mid-afternoon to call a day.
-        if first_poll.time() > time(10, 30) or last_poll.time() < time(14, 0):
+        if last_poll.time() < time(15, 30):
+            continue  # never saw the end of the day
+        if first_poll.time() > time(10, 30):
+            # Saw only the close: an end-of-day label like the backfill's, no opening time.
+            state = {}
+            for e in events:
+                if datetime.fromisoformat(e["ts_utc"]) > last_poll:
+                    break
+                state[e["key"]] = e["new_status"]
+            fr = zone_fracs(state, names)
+            for zid, z in zones().items():
+                rows.append({"date": day_s, "zone": zid, "frac_close": fr[zid], "frac_max": fr[zid],
+                             "opened": fr[zid] >= z["open_fraction"], "first_open": None, "source": "live-close"})
             continue
         start = datetime.combine(day, LIFTS_UP, MT)
         end = datetime.combine(day, CLOSE, MT)
@@ -127,3 +153,49 @@ def current_zone_status() -> Dict[str, float]:
     latest = read_json(DATA / "status" / "latest.json", {})
     trails = latest.get("trails", {})
     return zone_fracs({k: t["status"] for k, t in trails.items()}, {k: (t["name"], t["sector"]) for k, t in trails.items()})
+
+
+def run_states_by_day() -> Dict[str, Dict[str, tuple]]:
+    """{date: {key: (name, sector, status)}} at end of day. Our own log wins over the backfill."""
+    out: Dict[str, Dict[str, tuple]] = {}
+    path = DATA / "backfill" / "trail_eod.csv"
+    if path.exists():
+        with path.open() as f:
+            for r in csv.DictReader(f):
+                out.setdefault(r["date"], {})[r["key"]] = (r["name"], r["sector"], r["status"])
+    coverage = read_json(DATA / "status" / "coverage.json", {})
+    events = load_events()
+    for day_s, cov in coverage.items():
+        last = datetime.fromisoformat(cov["last_poll"])
+        state: Dict[str, tuple] = {}
+        for e in events:
+            if datetime.fromisoformat(e["ts_utc"]) > last:
+                break
+            state[e["key"]] = (e["name"], e["sector"], e["new_status"])
+        if state:
+            out[day_s] = state
+    return out
+
+
+def recent_openings(today: date, days: int = 3) -> Dict[str, dict]:
+    """Per zone: runs that went closed -> open in the last `days` days, and the day the zone itself opened."""
+    hist = run_states_by_day()
+    dates = sorted(d for d in hist if d <= today.isoformat())
+    res: Dict[str, dict] = {z: {"runs": [], "zone_opened": None} for z in zones()}
+    for prev, cur in zip(dates, dates[1:]):
+        if date.fromisoformat(cur) <= today - timedelta(days=days):
+            continue
+        if (date.fromisoformat(cur) - date.fromisoformat(prev)).days > 3:
+            continue  # gap in data: can't say when it changed
+        a, b = hist[prev], hist[cur]
+        by_name_prev = {(v[0], v[1]): v[2] for v in a.values()}
+        fr_a = zone_fracs({k: v[2] for k, v in a.items()}, {k: (v[0], v[1]) for k, v in a.items()})
+        fr_b = zone_fracs({k: v[2] for k, v in b.items()}, {k: (v[0], v[1]) for k, v in b.items()})
+        for name, sector, status in b.values():
+            z = zone_of(name, sector)
+            if z and status == OPEN and by_name_prev.get((name, sector)) == "closed":
+                res[z]["runs"].append({"name": name, "date": cur})
+        for z, zc in zones().items():
+            if fr_b[z] >= zc["open_fraction"] > fr_a[z]:
+                res[z]["zone_opened"] = cur
+    return res

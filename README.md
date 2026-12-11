@@ -52,7 +52,7 @@ Wayback Machine snapshots were checked: about one per month, not worth backfilli
 ## Model and honesty
 
 - A zone is **open** on a day when at least `open_fraction` of its runs is open during lift hours.
-- Main model: a **persistence-anchored logistic regression**. It starts from yesterday's state, and every weather effect is split by whether the zone was open or closed.
+- Main model: a **persistence-anchored logistic regression** with per-zone habits. It starts from yesterday's state, and every weather effect is split by whether the zone was open or closed. Each zone also learns how often it stays open or reopens. Probabilities are capped at 5-95% and shown as "≤5%" / "95%+".
   A gradient-boosting model (scikit-learn HistGradientBoosting + isotonic calibration) competes. The better one by walk-forward Brier score is used.
 - **Evaluation is time-ordered only**: refit every 14 days on all earlier days, predict the next 14.
 - First backtest (Dec 2025 to Dec 2026, 1,092 zone-days): the model ties "same as yesterday" overall (Brier 0.067 vs 0.066) and beats it clearly on the days a zone flips (0.69 vs 0.92).
@@ -91,6 +91,7 @@ GitHub pauses scheduled workflows after 60 days without repository activity. The
 ## Known gaps / next steps
 
 - Does Snowbird reset run statuses overnight, or carry yesterday's state until patrol updates them? Check the first mornings of `data/events/`. Labels assume the 9am state is real.
+- ski-run-scraper's 2026-27 snapshots list ~150 of ~200 runs. Zone-days missing >10% of their runs get no backfill label; our own 15-minute log covers every run.
 - `config/zones.yaml` is a first draft from run names: please correct the groupings.
 - Wind joins the model once it has a few weeks of history. Re-test avalanche danger in the main model once there are two seasons of ratings.
 - Second model for opening time (buckets / survival) once intraday labels accumulate.

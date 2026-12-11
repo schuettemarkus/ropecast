@@ -96,8 +96,18 @@ def anchor_features(X: pd.DataFrame) -> np.ndarray:
     ])
 
 
+def anchor_zone_features(X: pd.DataFrame) -> np.ndarray:
+    """Anchored design plus per-zone habits: each zone gets its own "stays open" and "reopens"
+    tendency (Thunder Bowl and Mineral steeps close again far more often than the groomers).
+    Regularisation shrinks rarely-seen zones toward the shared effect."""
+    oy = X["open_yday"].fillna(0).values
+    Z = np.eye(len(zones()))[X["zone_code"].values.astype(int)]
+    return np.hstack([anchor_features(X), Z * oy[:, None], Z * (1 - oy)[:, None]])
+
+
 def make_logit():
-    return make_pipeline(FunctionTransformer(anchor_features), LogisticRegression(C=1.0, max_iter=3000))
+    # C=0.3 and per-zone terms won the 2026-12-10 walk-forward comparison (Brier 0.0628 vs 0.0663 before).
+    return make_pipeline(FunctionTransformer(anchor_zone_features), LogisticRegression(C=0.3, max_iter=4000))
 
 
 @dataclass
@@ -119,7 +129,8 @@ class Calibrated:
         return self.iso.predict(p) if self.iso is not None else p
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
-        return np.clip(self.unclipped(X), 0.02, 0.98)  # never claim certainty about patrol decisions
+        # Never claim certainty about patrol decisions: the 95% cap also scored better than 98% in the backtest.
+        return np.clip(self.unclipped(X), 0.05, 0.95)
 
 
 def fit_calibrated(kind: str, df: pd.DataFrame, cal_frac: float = 0.25) -> Calibrated:

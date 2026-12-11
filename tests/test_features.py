@@ -158,9 +158,14 @@ def test_live_labels_first_open_time_in_mountain_time():
     assert bool(lab.loc["baldy", "opened"]) is False
 
 
-def test_live_labels_skip_days_without_morning_coverage():
+def test_live_labels_without_morning_coverage_give_close_only_labels():
     d = datetime(2026, 1, 15, tzinfo=MT)
     events = [{"ts_utc": d.replace(hour=12).astimezone(UTC).isoformat(), "kind": "trail", "key": "x", "name": "Upper Cirque",
                "sector": "Peruvian Gulch", "old_status": "", "new_status": "open"}]
     cov = {"2026-01-15": {"first_poll": d.replace(hour=12).isoformat(), "last_poll": d.replace(hour=16).isoformat(), "polls": 9}}
+    lab = live_labels(events, cov).set_index("zone")
+    assert lab.loc["cirque", "source"] == "live-close" and lab.loc["cirque", "first_open"] is None
+    # only one of Cirque's runs was reported, and it is open -> share of REPORTED runs is 100%
+    assert lab.loc["cirque", "frac_close"] == 1.0
+    cov["2026-01-15"]["last_poll"] = d.replace(hour=13).isoformat()  # never saw the close
     assert live_labels(events, cov).empty

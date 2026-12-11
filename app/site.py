@@ -76,6 +76,16 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--ink2);font-size:12px}
 td.n,th.n{text-align:right}
 main{padding-top:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.badge{font-size:12px;font-weight:600;border-radius:4px;padding:2px 8px;border:1px solid}
+.b-new{color:#2d7a1d;border-color:#9ed08f;background:#f1faee}
+.b-likely{color:var(--cyan-d);border-color:#8fd0ea;background:#eef8fc}
+.b-maybe{color:#6b5300;border-color:#e6cf86;background:#fdf8e7}
+.b-risk{color:#a3352a;border-color:#e8a79f;background:#fdf0ee}
+.recent{font-size:13px;color:var(--ink2);margin-top:6px}
+.news{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.news h4{margin:0 0 6px;font-size:15px}.news ul{margin:0;padding-left:18px;font-size:14px}.news li{margin:2px 0}
+@media (max-width:700px){.news{grid-template-columns:1fr}}
 .update{background:#fff;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:6px;padding:12px 16px;margin:22px 0 4px}
 .update b{font-size:15px;color:var(--cyan-d)}.update p{margin:4px 0 4px}
 footer{background:#26292b;color:#c9d0d4;margin-top:48px;font-size:14px}
@@ -165,9 +175,74 @@ def lift_dot(status: Optional[str]) -> str:
     return f'<span class="dot" style="background:{color}"></span>'
 
 
-def zone_card(z: dict) -> str:
+def rel_day(d: str, today: date) -> str:
+    dd = date.fromisoformat(d)
+    return "today" if dd == today else ("yesterday" if (today - dd).days == 1 else dd.strftime("%a"))
+
+
+def pct_text(p: float) -> str:
+    # 5% / 95% are the model's caps: say so instead of implying precision
+    return "95%+" if p >= 0.95 else ("≤5%" if p <= 0.05 else f"{round(p * 100)}%")
+
+
+def zone_badges(z: dict, target: date, today: date) -> str:
+    """Recent-opening and outlook labels for a zone card."""
+    out = []
+    rec = z.get("recent") or {}
+    day = "tomorrow" if target > today else "today"
+    if rec.get("zone_opened"):
+        out.append(f'<span class="badge b-new">● Opened {rel_day(rec["zone_opened"], today)}</span>')
+    elif rec.get("runs"):
+        n = len(rec["runs"])
+        out.append(f'<span class="badge b-new">● {n} run{"s" if n > 1 else ""} opened {rel_day(max(r["date"] for r in rec["runs"]), today)}</span>')
+    was_open = (z.get("inputs") or {}).get("open_yday") == 1
+    p = z["p_open"]
+    if not was_open and p >= 0.5:
+        out.append(f'<span class="badge b-likely">▲ Likely to open {day}</span>')
+    elif not was_open and p >= 0.25:
+        out.append(f'<span class="badge b-maybe">Could open {day}</span>')
+    elif was_open and p < 0.6:
+        out.append(f'<span class="badge b-risk">▼ Could stay closed {day}</span>')
+    if z.get("access_lift_status") == "closed":
+        out.append(f'<span class="badge b-risk">{html.escape(z["access_lift"])} lift closed</span>')
+    return f'<div class="badges">{"".join(out)}</div>' if out else ""
+
+
+def recent_line(z: dict) -> str:
+    runs = [r["name"] for r in (z.get("recent") or {}).get("runs") or []]
+    if not runs:
+        return ""
+    more = f" +{len(runs) - 4} more" if len(runs) > 4 else ""
+    return f'<div class="recent">Newly open: {html.escape(", ".join(runs[:4]))}{more}</div>'
+
+
+def news_box(pred: dict, d: date, today: date) -> str:
+    """'Recently opened' and 'Expected tomorrow' summary above the cards."""
+    day_word = "tomorrow" if d > today else "today"
+    opened = []
+    for z in pred["zones"]:
+        rec = z.get("recent") or {}
+        if rec.get("runs"):
+            n = len(rec["runs"])
+            when = rel_day(max(r["date"] for r in rec["runs"]), today)
+            whole = " (whole zone)" if rec.get("zone_opened") else ""
+            opened.append(f'<li><b>{html.escape(z["name"])}</b>{whole}: {n} run{"s" if n > 1 else ""}, {when}</li>')
+    likely = [f'<li><b>{html.escape(z["name"])}</b>: {pct_text(z["p_open"])} chance</li>' for z in pred["zones"]
+              if (z.get("inputs") or {}).get("open_yday") != 1 and z["p_open"] >= 0.25]
+    if not likely:
+        likely = [f"<li>No closed zone looks likely to open {day_word}</li>"]
+    lifts = [n for n, st in (pred["context"].get("lifts") or {}).items() if st == "expected"]
+    if lifts:
+        likely.append(f'<li>Lifts scheduled: {html.escape(", ".join(lifts))}</li>')
+    return (f'<div class="news"><div class="tile"><h4 class="cond">Recently opened</h4>'
+            f'<ul>{"".join(opened) or "<li>Nothing new in the last 3 days</li>"}</ul></div>'
+            f'<div class="tile"><h4 class="cond">Expected {day_word}</h4><ul>{"".join(likely)}</ul></div></div>')
+
+
+def zone_card(z: dict, target: Optional[date] = None, today: Optional[date] = None) -> str:
     e = html.escape
     p = z["p_open"]
+    target, today = target or now_mt().date(), today or now_mt().date()
     cls = "low" if p < 0.35 else ("mid" if p < 0.7 else "")
     drivers = "".join(
         f'<li><span class="ar {"up" if d["effect"] > 0 else "dn"}" aria-label="{"raises" if d["effect"] > 0 else "lowers"} odds">'
@@ -175,10 +250,11 @@ def zone_card(z: dict) -> str:
     lift = z.get("access_lift_status") or "unknown"
     return f"""<article class="card {cls}">
 <div class="row"><div><h2 class="cond">{e(z['name'])}</h2><span class="chip">{e(z['tier'])} terrain</span></div>
-<div class="pct cond">{round(p * 100)}%<small>chance it opens</small></div></div>
+<div class="pct cond">{pct_text(p)}<small>chance {round(z.get('open_fraction', 0.5) * 100)}%+ of runs open</small></div></div>
+{zone_badges(z, target, today)}{recent_line(z)}
 <div class="bar" role="img" aria-label="{round(p * 100)} percent"><i style="width:{max(2, round(p * 100))}%"></i></div>
 <div class="meta"><span><b>Window:</b> {e(z['window']['label'])}</span>
-<span>{lift_dot(lift)}{e(z['access_lift'])}: {e(lift)}</span><span>Open now: {round(z.get('open_now_frac', 0) * 100)}% of runs (counts as open at {round(z.get('open_fraction', 0.5) * 100)}%)</span></div>
+<span>{lift_dot(lift)}{e(z['access_lift'])}: {e(lift)}</span><span>Open now: {round(z.get('open_now_frac', 0) * 100)}% of runs</span></div>
 <ul class="drv">{drivers or '<li><span class="ar"></span><span>No strong signals: typical day for this zone</span></li>'}</ul>
 <div class="base">Baselines: yesterday-carries-over {round(z['p_persistence'] * 100)}% · rules {round(z['p_rules'] * 100)}%</div>
 </article>"""
@@ -220,10 +296,12 @@ def index_page(pred: Optional[dict], report: dict) -> str:
                   f'It mostly earns its keep on the days terrain <em>changes</em>. <a href="accuracy.html">See the scorecard</a>.</p>')
     upd = (f'<div class="update"><b class="cond">Snowbird says</b><p>{html.escape(sr["resort_update"])}</p>'
            f'<span class="muted">Mountain report {html.escape(sr.get("published", ""))}</span></div>') if sr.get("resort_update") else ""
-    cards = "".join(zone_card(z) for z in pred["zones"])
+    today = now_mt().date()
+    cards = "".join(zone_card(z, d, today) for z in pred["zones"])
+    news = news_box(pred, d, today)
     return f"""{upd}<div class="day"><h1 class="cond">{d.strftime('%A, %B %-d')}</h1>
 <span class="muted">{status} Issued {fmt_time(pred['issued_at'])}</span></div>
-<div class="ctx">{tiles}</div><div class="grid">{cards}</div>{honest}"""
+<div class="ctx">{tiles}</div>{news}<div class="grid">{cards}</div>{honest}"""
 
 
 def calib_svg(bins: List[dict]) -> str:

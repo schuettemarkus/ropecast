@@ -22,7 +22,7 @@ import pandas as pd
 from collectors import snowbird, weather
 from common import DATA, MT, load_env, log, now_mt, now_utc, read_json, write_json
 from features.build import feature_rows, training_table
-from features.labels import all_labels, current_zone_status, live_labels
+from features.labels import all_labels, current_zone_status, live_labels, recent_openings
 from features.weather import nws_day_summary
 from models.core import evaluate
 from models.forecast import forecast
@@ -77,6 +77,11 @@ def uac_summary(day: date) -> Optional[dict]:
 def predict(day: Optional[date] = None) -> dict:
     day = day or target_day()
     weather.collect_all()
+    try:
+        from collectors import backfill
+        backfill.run()  # ski-run-scraper nightly snapshot: fallback label when our own polls have gaps
+    except Exception as e:
+        log.error("backfill refresh failed: %s", e)
     nws = read_json(DATA / "weather" / "nws" / f"{now_mt().date().isoformat()}.json") or {}
     wx = nws_day_summary(nws, day) if nws else {}
     labels = all_labels()
@@ -89,7 +94,9 @@ def predict(day: Optional[date] = None) -> dict:
     zones_out = forecast(train, X, kind, wx.get("gust_max_mph"), timing)
     current = current_zone_status()
     lifts = lift_status()
+    recent = recent_openings(now_mt().date())
     for z in zones_out:
+        z["recent"] = recent.get(z["zone"], {"runs": [], "zone_opened": None})
         z["open_now_frac"] = round(current.get(z["zone"], 0.0), 2)
         z["access_lift_status"] = lifts.get(z["access_lift"])
     pred = {
