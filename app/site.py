@@ -99,7 +99,7 @@ def page(title: str, active: str, body: str, updated: str) -> str:
 <header><div class="wrap"><div class="brand">{LOGO}<b class="cond">Rope<span>Cast</span></b></div>
 <p class="tag">Daily rope-drop odds for Snowbird terrain · Little Cottonwood Canyon</p>
 <nav>{nav}</nav></div>{RIDGE}</header>
-<main class="wrap"><div class="warn">{DISCLAIMER}</div>{body}</main>
+<main class="wrap">{body}<div class="warn" style="margin-top:28px">{DISCLAIMER}</div></main>
 <footer class="wrap">Updated {e(updated)} · Data: Snowbird public lift &amp; trail feed, NRCS SNOTEL #766, NWS, ski-run-scraper (2025-26 history).
 <br><a class="btn" href="{FEEDBACK_URL}">Send feedback</a> &nbsp; <a href="{REPO_URL}">Source</a></footer>
 </body></html>"""
