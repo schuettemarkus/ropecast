@@ -1,0 +1,1297 @@
+{
+ "changed_at": "2026-12-11T00:36:53+00:00",
+ "lifts": {
+  "gad-valley/baby-thunder": {
+   "hours": "Closed",
+   "name": "Baby Thunder",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/baby-thunder-conveyor": {
+   "hours": "Closed",
+   "name": "Baby Thunder Conveyor",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/gad-2": {
+   "hours": "Closed",
+   "name": "Gad 2",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/gadzoom": {
+   "hours": "9 am - 4 pm",
+   "name": "Gadzoom",
+   "sector": "Gad Valley",
+   "status": "expected"
+  },
+  "gad-valley/little-cloud": {
+   "hours": "9 am - 3:45 pm",
+   "name": "Little Cloud",
+   "sector": "Gad Valley",
+   "status": "expected"
+  },
+  "gad-valley/mid-gad": {
+   "hours": "Closed",
+   "name": "Mid-Gad",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/wilbere": {
+   "hours": "9 am - 4:30 pm",
+   "name": "Wilbere",
+   "sector": "Gad Valley",
+   "status": "expected"
+  },
+  "mineral-basin/baldy": {
+   "hours": "Closed",
+   "name": "Baldy",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/mineral-basin": {
+   "hours": "9 am - 3:30pm",
+   "name": "Mineral Basin",
+   "sector": "Mineral Basin",
+   "status": "expected"
+  },
+  "mineral-basin/peruvian-tunnel": {
+   "hours": "Closed",
+   "name": "Peruvian Tunnel",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "peruvian-gulch/aerial-tram": {
+   "hours": "9 am - 3:45 pm",
+   "name": "Aerial Tram",
+   "sector": "Peruvian Gulch",
+   "status": "expected"
+  },
+  "peruvian-gulch/chickadee": {
+   "hours": "9 am - 5 pm",
+   "name": "Chickadee",
+   "sector": "Peruvian Gulch",
+   "status": "expected"
+  },
+  "peruvian-gulch/chickadee-conveyor": {
+   "hours": "9 am - 4 pm",
+   "name": "Chickadee Conveyor",
+   "sector": "Peruvian Gulch",
+   "status": "expected"
+  },
+  "peruvian-gulch/peruvian": {
+   "hours": "Closed",
+   "name": "Peruvian",
+   "sector": "Peruvian Gulch",
+   "status": "closed"
+  }
+ },
+ "trails": {
+  "gad-valley/alice-avenue": {
+   "difficulty": "easiest",
+   "name": "Alice Avenue",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/bananas": {
+   "difficulty": "more_difficult",
+   "name": "Bananas",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/barry-barry-steep": {
+   "difficulty": "extreme",
+   "name": "Barry Barry Steep",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/bass-benches": {
+   "difficulty": "most_difficult",
+   "name": "Bass Benches",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/bass-highway": {
+   "difficulty": "easiest",
+   "name": "Bass Highway",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/bicarbonate-gully": {
+   "difficulty": "more_difficult",
+   "name": "Bicarbonate Gully",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/binx-s-bumper": {
+   "difficulty": "extreme",
+   "name": "Binx's Bumper",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/black-forest": {
+   "difficulty": "most_difficult",
+   "name": "Black Forest",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/blue-angel": {
+   "difficulty": "most_difficult",
+   "name": "Blue Angel",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/bluebell": {
+   "difficulty": "more_difficult",
+   "name": "Bluebell",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/bonar-s-pass": {
+   "difficulty": "most_difficult",
+   "name": "Bonar's Pass",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/boundary-bowl": {
+   "difficulty": "extreme",
+   "name": "Boundary Bowl",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/bryce-s-run": {
+   "difficulty": "more_difficult",
+   "name": "Bryce's Run",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/carbonate": {
+   "difficulty": "most_difficult",
+   "name": "Carbonate",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/cat-crew-cutoff": {
+   "difficulty": "more_difficult",
+   "name": "Cat Crew Cutoff",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/come-from-behind-gully": {
+   "difficulty": "most_difficult",
+   "name": "Come From Behind Gully",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/creek-road": {
+   "difficulty": "easiest",
+   "name": "Creek Road",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/defiance-ledge": {
+   "difficulty": "extreme",
+   "name": "Defiance Ledge",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/easy-street": {
+   "difficulty": "easiest",
+   "name": "Easy Street",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/elbow-proper": {
+   "difficulty": "more_difficult",
+   "name": "Elbow Proper",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/election": {
+   "difficulty": "more_difficult",
+   "name": "Election",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/exit-gully": {
+   "difficulty": "extreme",
+   "name": "Exit Gully",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/fields-cutoff": {
+   "difficulty": "more_difficult",
+   "name": "Fields Cutoff",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/figure-8-bowl": {
+   "difficulty": "extreme",
+   "name": "Figure 8 Bowl",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/fluffy-bunny": {
+   "difficulty": "most_difficult",
+   "name": "Fluffy Bunny",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/gad-2-return": {
+   "difficulty": "most_difficult",
+   "name": "Gad 2 Return",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/gad-chutes": {
+   "difficulty": "extreme",
+   "name": "Gad Chutes",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/gad-gully": {
+   "difficulty": "most_difficult",
+   "name": "Gad Gully",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/gadzooks": {
+   "difficulty": "most_difficult",
+   "name": "Gadzooks",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/get-serious-chutes": {
+   "difficulty": "extreme",
+   "name": "Get Serious Chutes",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/goblin-gully": {
+   "difficulty": "most_difficult",
+   "name": "Goblin Gully",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/harper-s-ferry": {
+   "difficulty": "most_difficult",
+   "name": "Harper's Ferry",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/harper-s-ferry-east": {
+   "difficulty": "most_difficult",
+   "name": "Harper's Ferry East",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/high-saddle": {
+   "difficulty": "extreme",
+   "name": "High Saddle",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/hoop-s": {
+   "difficulty": "most_difficult",
+   "name": "Hoop's",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/jones-avenue": {
+   "difficulty": "extreme",
+   "name": "Jones Avenue",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/knucklehead-traverse": {
+   "difficulty": "most_difficult",
+   "name": "Knucklehead Traverse",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/lazy-susan": {
+   "difficulty": "more_difficult",
+   "name": "Lazy Susan",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/low-saddle": {
+   "difficulty": "most_difficult",
+   "name": "Low Saddle",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/lower-bassackwards": {
+   "difficulty": "more_difficult",
+   "name": "Lower Bassackwards",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/lower-emma": {
+   "difficulty": "easiest",
+   "name": "Lower Emma",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/lower-tiger-tail": {
+   "difficulty": "most_difficult",
+   "name": "Lower Tiger Tail",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/lowest-bassackwards": {
+   "difficulty": "more_difficult",
+   "name": "Lowest Bassackwards",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/madam-annie-s": {
+   "difficulty": "more_difficult",
+   "name": "Madam Annie's",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/mark-malu-fork": {
+   "difficulty": "most_difficult",
+   "name": "Mark Malu Fork",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/middle-bassackwards": {
+   "difficulty": "more_difficult",
+   "name": "Middle Bassackwards",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/middle-emma": {
+   "difficulty": "easiest",
+   "name": "Middle Emma",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/middle-tiger-tail": {
+   "difficulty": "most_difficult",
+   "name": "Middle Tiger Tail",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/miner-s-road": {
+   "difficulty": "easiest",
+   "name": "Miner's Road",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/mini-miners-camp": {
+   "difficulty": "easiest",
+   "name": "Mini Miners' Camp",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/mozzarella-bowl": {
+   "difficulty": "most_difficult",
+   "name": "Mozzarella Bowl",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/mushroom-land": {
+   "difficulty": "extreme",
+   "name": "Mushroom Land",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/old-hollywood": {
+   "difficulty": "extreme",
+   "name": "Old Hollywood",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/old-ladies": {
+   "difficulty": "most_difficult",
+   "name": "Old Ladies",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/old-same-place": {
+   "difficulty": "most_difficult",
+   "name": "Old Same Place",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/organ-grinder": {
+   "difficulty": "extreme",
+   "name": "Organ Grinder",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/pucker-brush": {
+   "difficulty": "most_difficult",
+   "name": "Pucker Brush",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/rasta-chutes": {
+   "difficulty": "extreme",
+   "name": "Rasta Chutes",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/red-lens-line": {
+   "difficulty": "most_difficult",
+   "name": "Red Lens Line",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/regulator-gully": {
+   "difficulty": "more_difficult",
+   "name": "Regulator Gully",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/regulator-johnson": {
+   "difficulty": "most_difficult",
+   "name": "Regulator Johnson",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/restaurant-roll": {
+   "difficulty": "extreme",
+   "name": "Restaurant Roll",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/road-to-provo": {
+   "difficulty": "most_difficult",
+   "name": "Road to Provo",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/roger-s-run": {
+   "difficulty": "more_difficult",
+   "name": "Roger's Run",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/s-t-h": {
+   "difficulty": "most_difficult",
+   "name": "S.T.H.",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/shireen": {
+   "difficulty": "most_difficult",
+   "name": "Shireen",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/sneaky-pete": {
+   "difficulty": "most_difficult",
+   "name": "Sneaky Pete",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/ted-s-bowl": {
+   "difficulty": "most_difficult",
+   "name": "Ted's Bowl",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/temptation-chutes": {
+   "difficulty": "extreme",
+   "name": "Temptation Chutes",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/the-fin": {
+   "difficulty": "extreme",
+   "name": "The Fin",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/thunder-alley": {
+   "difficulty": "most_difficult",
+   "name": "Thunder Alley",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/thunder-bowl": {
+   "difficulty": "extreme",
+   "name": "Thunder Bowl",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/thunder-junction": {
+   "difficulty": "easiest",
+   "name": "Thunder Junction",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/tiny-tiger": {
+   "difficulty": "more_difficult",
+   "name": "Tiny Tiger",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/tricep": {
+   "difficulty": "most_difficult",
+   "name": "Tricep",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/upper-bassackwards": {
+   "difficulty": "more_difficult",
+   "name": "Upper Bassackwards",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/upper-big-emma": {
+   "difficulty": "more_difficult",
+   "name": "Upper Big Emma",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/upper-tiger-tail": {
+   "difficulty": "most_difficult",
+   "name": "Upper Tiger Tail",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/w-2nd-long": {
+   "difficulty": "easiest",
+   "name": "W. 2nd Long",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/w-2nd-s-on-ramp": {
+   "difficulty": "more_difficult",
+   "name": "W. 2nd S. On-Ramp",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/w-2nd-short": {
+   "difficulty": "easiest",
+   "name": "W. 2nd Short",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/west-2nd-south": {
+   "difficulty": "easiest",
+   "name": "West 2nd South",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/white-rabbit": {
+   "difficulty": "extreme",
+   "name": "White Rabbit",
+   "sector": "Gad Valley",
+   "status": "closed"
+  },
+  "gad-valley/wilbere-bowl": {
+   "difficulty": "extreme",
+   "name": "Wilbere Bowl",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/wilbere-cutoff": {
+   "difficulty": "more_difficult",
+   "name": "Wilbere Cutoff",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/wilbere-ridge": {
+   "difficulty": "more_difficult",
+   "name": "Wilbere Ridge",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "gad-valley/wilma-s": {
+   "difficulty": "extreme",
+   "name": "Wilma's",
+   "sector": "Gad Valley",
+   "status": "open"
+  },
+  "lower-gad-valley-trails/baby-thunder-trail": {
+   "difficulty": "more_difficult",
+   "name": "Baby Thunder Trail",
+   "sector": "Lower Gad Valley Trails",
+   "status": "closed"
+  },
+  "lower-gad-valley-trails/creek-road-gad-valley": {
+   "difficulty": "easiest",
+   "name": "Creek Road (Gad Valley)",
+   "sector": "Lower Gad Valley Trails",
+   "status": "closed"
+  },
+  "lower-gad-valley-trails/dean-s-delight": {
+   "difficulty": "more_difficult",
+   "name": "Dean's Delight",
+   "sector": "Lower Gad Valley Trails",
+   "status": "closed"
+  },
+  "lower-gad-valley-trails/dick-bass-highway": {
+   "difficulty": "more_difficult",
+   "name": "Dick Bass Highway",
+   "sector": "Lower Gad Valley Trails",
+   "status": "closed"
+  },
+  "lower-gad-valley-trails/mid-way-trail": {
+   "difficulty": "more_difficult",
+   "name": "Mid-Way Trail",
+   "sector": "Lower Gad Valley Trails",
+   "status": "closed"
+  },
+  "lower-gad-valley-trails/observation-point-trail": {
+   "difficulty": "easiest",
+   "name": "Observation Point Trail",
+   "sector": "Lower Gad Valley Trails",
+   "status": "closed"
+  },
+  "lower-gad-valley-trails/white-pine-connector-trail": {
+   "difficulty": "more_difficult",
+   "name": "White Pine Connector Trail",
+   "sector": "Lower Gad Valley Trails",
+   "status": "closed"
+  },
+  "lower-peruvian-gulch-trails/blackjack-return": {
+   "difficulty": "most_difficult",
+   "name": "Blackjack Return",
+   "sector": "Lower Peruvian Gulch Trails",
+   "status": "closed"
+  },
+  "lower-peruvian-gulch-trails/blackjack-road": {
+   "difficulty": "most_difficult",
+   "name": "Blackjack Road",
+   "sector": "Lower Peruvian Gulch Trails",
+   "status": "closed"
+  },
+  "lower-peruvian-gulch-trails/chauner-s-loop": {
+   "difficulty": "more_difficult",
+   "name": "Chauner's Loop",
+   "sector": "Lower Peruvian Gulch Trails",
+   "status": "closed"
+  },
+  "lower-peruvian-gulch-trails/creek-road-peruvian-gulch": {
+   "difficulty": "easiest",
+   "name": "Creek Road (Peruvian Gulch)",
+   "sector": "Lower Peruvian Gulch Trails",
+   "status": "closed"
+  },
+  "lower-peruvian-gulch-trails/little-mtn-trail": {
+   "difficulty": "easiest",
+   "name": "Little MTN Trail",
+   "sector": "Lower Peruvian Gulch Trails",
+   "status": "closed"
+  },
+  "lower-peruvian-gulch-trails/rothman-way": {
+   "difficulty": "more_difficult",
+   "name": "Rothman Way",
+   "sector": "Lower Peruvian Gulch Trails",
+   "status": "open"
+  },
+  "mineral-basin-trails/mineral-basin-road": {
+   "difficulty": "more_difficult",
+   "name": "Mineral Basin Road",
+   "sector": "Mineral Basin Trails",
+   "status": "closed"
+  },
+  "mineral-basin-trails/powder-paradise-trail": {
+   "difficulty": "most_difficult",
+   "name": "Powder Paradise Trail",
+   "sector": "Mineral Basin Trails",
+   "status": "closed"
+  },
+  "mineral-basin-trails/sugarloaf-connector-road": {
+   "difficulty": "more_difficult",
+   "name": "Sugarloaf Connector Road",
+   "sector": "Mineral Basin Trails",
+   "status": "closed"
+  },
+  "mineral-basin-trails/sugarloaf-pass-road": {
+   "difficulty": "most_difficult",
+   "name": "Sugarloaf Pass Road",
+   "sector": "Mineral Basin Trails",
+   "status": "closed"
+  },
+  "mineral-basin-trails/sunday-saddle-road": {
+   "difficulty": "more_difficult",
+   "name": "Sunday Saddle Road",
+   "sector": "Mineral Basin Trails",
+   "status": "closed"
+  },
+  "mineral-basin-trails/wildflower-trail": {
+   "difficulty": "more_difficult",
+   "name": "Wildflower Trail",
+   "sector": "Mineral Basin Trails",
+   "status": "closed"
+  },
+  "mineral-basin/49er-gully": {
+   "difficulty": "most_difficult",
+   "name": "49er Gully",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/alimony-chutes": {
+   "difficulty": "extreme",
+   "name": "Alimony Chutes",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/altar-bowl": {
+   "difficulty": "extreme",
+   "name": "Altar Bowl",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/bassanova": {
+   "difficulty": "more_difficult",
+   "name": "Bassanova",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/bird-s-nest": {
+   "difficulty": "more_difficult",
+   "name": "Bird's Nest",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/blue-by-you": {
+   "difficulty": "most_difficult",
+   "name": "Blue By You",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/bookends-bowl": {
+   "difficulty": "extreme",
+   "name": "Bookends Bowl",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/bookends-traverse": {
+   "difficulty": "most_difficult",
+   "name": "Bookends Traverse",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/bookmark-gully": {
+   "difficulty": "extreme",
+   "name": "Bookmark Gully",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/chamonix-bowl": {
+   "difficulty": "most_difficult",
+   "name": "Chamonix Bowl",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/chamonix-chutes": {
+   "difficulty": "extreme",
+   "name": "Chamonix Chutes",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/claim-jumper": {
+   "difficulty": "more_difficult",
+   "name": "Claim Jumper",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/double-down": {
+   "difficulty": "most_difficult",
+   "name": "Double Down",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/fossil-chutes": {
+   "difficulty": "extreme",
+   "name": "Fossil Chutes",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/gheen-gully": {
+   "difficulty": "extreme",
+   "name": "Gheen Gully",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/high-stakes": {
+   "difficulty": "most_difficult",
+   "name": "High Stakes",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/junior-s-powder-paradise": {
+   "difficulty": "more_difficult",
+   "name": "Junior's Powder Paradise",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/limber-pines": {
+   "difficulty": "extreme",
+   "name": "Limber Pines",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/lone-star": {
+   "difficulty": "most_difficult",
+   "name": "Lone Star",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/lower-white-diamonds": {
+   "difficulty": "more_difficult",
+   "name": "Lower White Diamonds",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/luckey-boy": {
+   "difficulty": "more_difficult",
+   "name": "Luckey Boy",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/lupine-loop": {
+   "difficulty": "more_difficult",
+   "name": "Lupine Loop",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/nash-flora-lode": {
+   "difficulty": "most_difficult",
+   "name": "Nash Flora Lode",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/niagra": {
+   "difficulty": "extreme",
+   "name": "Niagra",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/not-quite-corn": {
+   "difficulty": "most_difficult",
+   "name": "Not Quite Corn",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/path-to-paradise": {
+   "difficulty": "more_difficult",
+   "name": "Path to Paradise",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/richie-s-run": {
+   "difficulty": "extreme",
+   "name": "Richie's Run",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/silver-dipper": {
+   "difficulty": "most_difficult",
+   "name": "Silver Dipper",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/ski-patrol-gully": {
+   "difficulty": "most_difficult",
+   "name": "Ski Patrol Gully",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/split-rock-gully": {
+   "difficulty": "most_difficult",
+   "name": "Split Rock Gully",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "mineral-basin/tail-feathers": {
+   "difficulty": "most_difficult",
+   "name": "Tail Feathers",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/the-endoras": {
+   "difficulty": "extreme",
+   "name": "The Endoras",
+   "sector": "Mineral Basin",
+   "status": "closed"
+  },
+  "mineral-basin/upper-white-diamonds": {
+   "difficulty": "most_difficult",
+   "name": "Upper White Diamonds",
+   "sector": "Mineral Basin",
+   "status": "open"
+  },
+  "peruvian-gulch/adager": {
+   "difficulty": "most_difficult",
+   "name": "Adager",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/blackjack-gully": {
+   "difficulty": "most_difficult",
+   "name": "Blackjack Gully",
+   "sector": "Peruvian Gulch",
+   "status": "closed"
+  },
+  "peruvian-gulch/blackjack-traverse": {
+   "difficulty": "most_difficult",
+   "name": "Blackjack Traverse",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/center-of-gravity": {
+   "difficulty": "extreme",
+   "name": "Center of Gravity",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/chickadee": {
+   "difficulty": "easiest",
+   "name": "Chickadee",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/chickadee-chutes": {
+   "difficulty": "easiest",
+   "name": "Chickadee Chutes",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/chip-s-access": {
+   "difficulty": "more_difficult",
+   "name": "Chip's Access",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/chip-s-bypass": {
+   "difficulty": "more_difficult",
+   "name": "Chip's Bypass",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/chip-s-face": {
+   "difficulty": "most_difficult",
+   "name": "Chip's Face",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/chip-s-run-phone-3-road": {
+   "difficulty": "more_difficult",
+   "name": "Chip's Run/Phone 3 Road",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/cirque-traverse": {
+   "difficulty": "most_difficult",
+   "name": "Cirque Traverse",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/cliff-access": {
+   "difficulty": "more_difficult",
+   "name": "Cliff Access",
+   "sector": "Peruvian Gulch",
+   "status": "closed"
+  },
+  "peruvian-gulch/condo-bypass": {
+   "difficulty": "more_difficult",
+   "name": "Condo Bypass",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/dalton-s-draw": {
+   "difficulty": "extreme",
+   "name": "Dalton's Draw",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/fields-of-glory": {
+   "difficulty": "extreme",
+   "name": "Fields of Glory",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/glen-s": {
+   "difficulty": "most_difficult",
+   "name": "Glen's",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/great-scott": {
+   "difficulty": "extreme",
+   "name": "Great Scott",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/gun-towers": {
+   "difficulty": "extreme",
+   "name": "Gun Towers",
+   "sector": "Peruvian Gulch",
+   "status": "closed"
+  },
+  "peruvian-gulch/high-baldy-traverse": {
+   "difficulty": "extreme",
+   "name": "High Baldy Traverse",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/hot-foot-gully": {
+   "difficulty": "most_difficult",
+   "name": "Hot Foot Gully",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/hot-lips-gully": {
+   "difficulty": "most_difficult",
+   "name": "Hot Lips Gully",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/hubba-bubba": {
+   "difficulty": "more_difficult",
+   "name": "Hubba Bubba",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/jack-dog": {
+   "difficulty": "most_difficult",
+   "name": "Jack Dog",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/keyhole-chute": {
+   "difficulty": "extreme",
+   "name": "Keyhole Chute",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/lightning-tree-gully": {
+   "difficulty": "most_difficult",
+   "name": "Lightning Tree Gully",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/lower-chip-s": {
+   "difficulty": "more_difficult",
+   "name": "Lower Chip's",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/lower-cirque": {
+   "difficulty": "most_difficult",
+   "name": "Lower Cirque",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/lower-mach-schnell": {
+   "difficulty": "most_difficult",
+   "name": "Lower Mach Schnell",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/lower-primrose-path": {
+   "difficulty": "most_difficult",
+   "name": "Lower Primrose Path",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/lower-silver-fox": {
+   "difficulty": "most_difficult",
+   "name": "Lower Silver Fox",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/lower-willows": {
+   "difficulty": "most_difficult",
+   "name": "Lower Willows",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/mid-baldy-traverse": {
+   "difficulty": "extreme",
+   "name": "Mid-Baldy Traverse",
+   "sector": "Peruvian Gulch",
+   "status": "closed"
+  },
+  "peruvian-gulch/middle-chip-s-run": {
+   "difficulty": "more_difficult",
+   "name": "Middle Chip's Run",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/middle-cirque": {
+   "difficulty": "most_difficult",
+   "name": "Middle Cirque",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/middle-men-s": {
+   "difficulty": "most_difficult",
+   "name": "Middle Men's",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/oh-my-god": {
+   "difficulty": "most_difficult",
+   "name": "Oh My God",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/phone-3-shot": {
+   "difficulty": "most_difficult",
+   "name": "Phone 3 Shot",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/primrose-split": {
+   "difficulty": "most_difficult",
+   "name": "Primrose Split",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/rothman-way": {
+   "difficulty": "more_difficult",
+   "name": "Rothman Way",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/route-2-cliffs": {
+   "difficulty": "extreme",
+   "name": "Route 2 Cliffs",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/route-4-gully": {
+   "difficulty": "most_difficult",
+   "name": "Route 4 Gully",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/thanks-for-the-memories": {
+   "difficulty": "extreme",
+   "name": "Thanks for the Memories",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/the-keyhole": {
+   "difficulty": "extreme",
+   "name": "The Keyhole",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/tower-3": {
+   "difficulty": "extreme",
+   "name": "Tower 3",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/upper-chip-s-run": {
+   "difficulty": "more_difficult",
+   "name": "Upper Chip's Run",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/upper-cirque": {
+   "difficulty": "extreme",
+   "name": "Upper Cirque",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/upper-mach-schnell": {
+   "difficulty": "extreme",
+   "name": "Upper Mach Schnell",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/upper-primrose-path": {
+   "difficulty": "most_difficult",
+   "name": "Upper Primrose Path",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/upper-silver-fox": {
+   "difficulty": "extreme",
+   "name": "Upper Silver Fox",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/venus-line": {
+   "difficulty": "extreme",
+   "name": "Venus Line",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/west-baldy": {
+   "difficulty": "extreme",
+   "name": "West Baldy",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/westward-ho-from-alta": {
+   "difficulty": "most_difficult",
+   "name": "Westward Ho (from Alta)",
+   "sector": "Peruvian Gulch",
+   "status": "closed"
+  },
+  "peruvian-gulch/who-cares": {
+   "difficulty": "most_difficult",
+   "name": "Who Cares",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/whodunnit": {
+   "difficulty": "more_difficult",
+   "name": "Whodunnit",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "peruvian-gulch/willows": {
+   "difficulty": "most_difficult",
+   "name": "Willows",
+   "sector": "Peruvian Gulch",
+   "status": "open"
+  },
+  "upper-gad-valley-trails/big-mtn-trail": {
+   "difficulty": "most_difficult",
+   "name": "Big MTN Trail",
+   "sector": "Upper Gad Valley Trails",
+   "status": "closed"
+  },
+  "upper-gad-valley-trails/gad-2-road": {
+   "difficulty": "most_difficult",
+   "name": "Gad 2 Road",
+   "sector": "Upper Gad Valley Trails",
+   "status": "closed"
+  },
+  "upper-gad-valley-trails/mark-malu-trail": {
+   "difficulty": "most_difficult",
+   "name": "Mark Malu Trail",
+   "sector": "Upper Gad Valley Trails",
+   "status": "closed"
+  },
+  "upper-gad-valley-trails/regulator-trail": {
+   "difficulty": "most_difficult",
+   "name": "Regulator Trail",
+   "sector": "Upper Gad Valley Trails",
+   "status": "closed"
+  },
+  "upper-peruvian-gulch-trails/cirque-trail": {
+   "difficulty": "most_difficult",
+   "name": "Cirque Trail",
+   "sector": "Upper Peruvian Gulch Trails",
+   "status": "closed"
+  },
+  "upper-peruvian-gulch-trails/mt-baldy-trail": {
+   "difficulty": "most_difficult",
+   "name": "Mt. Baldy Trail",
+   "sector": "Upper Peruvian Gulch Trails",
+   "status": "closed"
+  },
+  "upper-peruvian-gulch-trails/peruvian-gulch-road": {
+   "difficulty": "most_difficult",
+   "name": "Peruvian Gulch Road",
+   "sector": "Upper Peruvian Gulch Trails",
+   "status": "closed"
+  }
+ }
+}

@@ -1,0 +1,288 @@
+# RopeCast terrain zones: FIRST DRAFT, edit freely.
+#
+# Snowbird publishes ~200 named runs. We predict ~13 zones instead: groups of runs
+# that patrol tends to open together. Run names must match the Snowbird feed
+# exactly (see data/trails_latest.json). Runs that are not listed anywhere are
+# reported as "unassigned" by `python -m features.zones --check` and ignored by the model.
+#
+# open_fraction: a zone counts as OPEN on a day when at least this share of its
+#   runs is open. Steep zones use a lower bar because single gates open first.
+# tier: "lower" | "mid" | "upper" | "steep". Used by the hand-written rules
+#   baseline (big storms and wind delay upper/steep terrain).
+# access_lift: lift that has to run for the zone to be reachable. Shown in the UI.
+#
+# Sectors "... Trails" in the feed are summer hiking/biking trails and are ignored.
+
+zones:
+  gad_valley_groomers:
+    name: Gad Valley Groomers
+    tier: lower
+    access_lift: Gadzoom
+    open_fraction: 0.5
+    runs:
+      - Alice Avenue
+      - Bananas
+      - Bass Highway
+      - Bluebell
+      - Bryce's Run
+      - Cat Crew Cutoff
+      - Creek Road
+      - Easy Street
+      - Election
+      - Elbow Proper
+      - Fields Cutoff
+      - Lazy Susan
+      - Lower Bassackwards
+      - Lower Emma
+      - Lowest Bassackwards
+      - Madam Annie's
+      - Middle Bassackwards
+      - Middle Emma
+      - Miner's Road
+      - Mini Miners' Camp
+      - Regulator Gully
+      - Roger's Run
+      - Thunder Junction
+      - Tiny Tiger
+      - Upper Bassackwards
+      - Upper Big Emma
+      - W. 2nd Long
+      - W. 2nd S. On-Ramp
+      - W. 2nd Short
+      - West 2nd South
+      - Wilbere Cutoff
+      - Wilbere Ridge
+
+  gad_valley_blacks:
+    name: Gad Valley Blacks
+    tier: mid
+    access_lift: Little Cloud
+    open_fraction: 0.5
+    runs:
+      - Bass Benches
+      - Bicarbonate Gully
+      - Black Forest
+      - Blue Angel
+      - Bonar's Pass
+      - Carbonate
+      - Come From Behind Gully
+      - Fluffy Bunny
+      - Gad 2 Return
+      - Gad Gully
+      - Gadzooks
+      - Goblin Gully
+      - Harper's Ferry
+      - Harper's Ferry East
+      - Hoop's
+      - Knucklehead Traverse
+      - Lower Tiger Tail
+      - Middle Tiger Tail
+      - Mozzarella Bowl
+      - Old Ladies
+      - Old Same Place
+      - Pucker Brush
+      - Regulator Johnson
+      - S.T.H.
+      - Shireen
+      - Sneaky Pete
+      - Ted's Bowl
+      - Tricep
+      - Upper Tiger Tail
+
+  gad_steeps:
+    name: Gad Steeps & Chutes
+    tier: steep
+    access_lift: Little Cloud
+    open_fraction: 0.4
+    runs:
+      - Barry Barry Steep
+      - Binx's Bumper
+      - Defiance Ledge
+      - Gad Chutes
+      - Jones Avenue
+      - Mushroom Land
+      - Old Hollywood
+      - Organ Grinder
+      - Restaurant Roll
+      - White Rabbit
+      - Wilbere Bowl
+
+  thunder_bowl:
+    name: Thunder Bowl & Saddles
+    tier: upper
+    access_lift: Little Cloud
+    open_fraction: 0.4
+    runs:
+      - Boundary Bowl
+      - Exit Gully
+      - Figure 8 Bowl
+      - High Saddle
+      - Low Saddle
+      - Thunder Alley
+      - Thunder Bowl
+
+  road_to_provo:
+    name: Road to Provo & West Ridge
+    tier: steep
+    access_lift: Little Cloud
+    open_fraction: 0.3
+    runs:
+      - Road to Provo
+      - Get Serious Chutes
+      - Mark Malu Fork
+      - Rasta Chutes
+      - Red Lens Line
+      - Temptation Chutes
+      - The Fin
+      - Wilma's
+
+  peruvian_lower:
+    name: Chip's & Lower Peruvian
+    tier: lower
+    access_lift: Peruvian
+    open_fraction: 0.5
+    runs:
+      - Chickadee
+      - Chickadee Chutes
+      - Chip's Access
+      - Chip's Bypass
+      - Chip's Face
+      - Chip's Run/Phone 3 Road
+      - Condo Bypass
+      - Hubba Bubba
+      - Lower Chip's
+      - Middle Chip's Run
+      - Rothman Way
+      - Upper Chip's Run
+      - Whodunnit
+
+  tram_face:
+    name: Tram Face & Peruvian Blacks
+    tier: mid
+    access_lift: Aerial Tram
+    open_fraction: 0.5
+    runs:
+      - Adager
+      - Blackjack Gully
+      - Blackjack Traverse
+      - Cliff Access
+      - Glen's
+      - Hot Foot Gully
+      - Hot Lips Gully
+      - Jack Dog
+      - Lightning Tree Gully
+      - Lower Mach Schnell
+      - Lower Primrose Path
+      - Lower Silver Fox
+      - Lower Willows
+      - Middle Men's
+      - Oh My God
+      - Phone 3 Shot
+      - Primrose Split
+      - Route 4 Gully
+      - Upper Primrose Path
+      - Who Cares
+      - Willows
+
+  tram_steeps:
+    name: Upper Tram Steeps
+    tier: steep
+    access_lift: Aerial Tram
+    open_fraction: 0.4
+    runs:
+      - Center of Gravity
+      - Dalton's Draw
+      - Fields of Glory
+      - Gun Towers
+      - Route 2 Cliffs
+      - Tower 3
+      - Upper Mach Schnell
+      - Upper Silver Fox
+      - Venus Line
+
+  cirque:
+    name: Cirque Traverse & Cirque
+    tier: upper
+    access_lift: Aerial Tram
+    open_fraction: 0.5
+    runs:
+      - Cirque Traverse
+      - Upper Cirque
+      - Middle Cirque
+      - Lower Cirque
+      - Great Scott
+      - Thanks for the Memories
+
+  baldy:
+    name: Baldy Chutes & High Baldy
+    tier: steep
+    access_lift: Aerial Tram
+    open_fraction: 0.3
+    runs:
+      - High Baldy Traverse
+      - Mid-Baldy Traverse
+      - West Baldy
+      - Keyhole Chute
+      - The Keyhole
+
+  mineral_basin:
+    name: Mineral Basin
+    tier: mid
+    access_lift: Mineral Basin
+    open_fraction: 0.5
+    runs:
+      - 49er Gully
+      - Bassanova
+      - Bird's Nest
+      - Blue By You
+      - Claim Jumper
+      - Double Down
+      - High Stakes
+      - Junior's Powder Paradise
+      - Lone Star
+      - Lower White Diamonds
+      - Luckey Boy
+      - Lupine Loop
+      - Nash Flora Lode
+      - Not Quite Corn
+      - Path to Paradise
+      - Silver Dipper
+      - Ski Patrol Gully
+      - Split Rock Gully
+      - Tail Feathers
+      - Upper White Diamonds
+
+  mineral_steeps:
+    name: Mineral Basin Steeps
+    tier: steep
+    access_lift: Mineral Basin
+    open_fraction: 0.4
+    runs:
+      - Alimony Chutes
+      - Altar Bowl
+      - Bookends Bowl
+      - Bookends Traverse
+      - Bookmark Gully
+      - Chamonix Bowl
+      - Chamonix Chutes
+      - Fossil Chutes
+      - Gheen Gully
+      - Limber Pines
+      - Niagra
+      - Richie's Run
+      - The Endoras
+
+  alta_gate:
+    name: Alta–Snowbird Gate
+    tier: upper
+    access_lift: Gadzoom
+    open_fraction: 1.0
+    runs:
+      - Westward Ho (from Alta)
+
+ignore_sectors:
+  - Lower Gad Valley Trails
+  - Upper Gad Valley Trails
+  - Lower Peruvian Gulch Trails
+  - Upper Peruvian Gulch Trails
+  - Mineral Basin Trails

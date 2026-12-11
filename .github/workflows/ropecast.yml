@@ -1,0 +1,51 @@
+name: RopeCast
+
+on:
+  schedule:
+    # Every 15 min, 12:00-23:45 UTC (= 5am-4:45pm MST / 6am-5:45pm MDT).
+    # The pipeline itself only polls 6am-5pm America/Denver.
+    - cron: "*/15 12-23 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ropecast
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Poll status, forecast/score when due, build site
+        env:
+          SYNOPTIC_TOKEN: ${{ secrets.SYNOPTIC_TOKEN }}
+          UAC_TOKEN: ${{ secrets.UAC_TOKEN }}
+        run: python -m app.pipeline tick
+      - name: Commit new data
+        run: |
+          git config user.name "ropecast-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
+          git commit -q -m "data: $(TZ=America/Denver date '+%Y-%m-%d %H:%M MT')"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

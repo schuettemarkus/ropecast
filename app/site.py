@@ -1,0 +1,290 @@
+"""Render the static site into site/: index.html (forecast) and accuracy.html (scorecard)."""
+from __future__ import annotations
+
+import csv
+import html
+import json
+import shutil
+from datetime import date, datetime, timedelta
+from typing import List, Optional
+
+import numpy as np
+
+from common import DATA, MT, SITE, now_mt, read_json
+
+REPO_URL = "https://github.com/schuettemarkus/ropecast"
+FEEDBACK_URL = REPO_URL + "/issues/new?title=Feedback:%20&labels=feedback"
+
+CSS = """
+:root{--cyan:#009bd1;--cyan-d:#00759e;--ink:#3f3f3f;--ink2:#6b6b6b;--line:#e3e3e3;--bg:#f4f5f6;--open:#3fa829;--warn:#c77700;--red:#c0392b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Barlow,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+a{color:var(--cyan-d)}
+.cond{font-family:"Barlow Condensed","Helvetica Neue Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+header{background:#26292b;color:#fff;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1;padding:28px 20px 70px}
+header svg.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:40px;font-weight:800;letter-spacing:.06em}
+.brand b span{color:var(--cyan)}
+.tag{margin:4px 0 0;color:#cfd6da;font-size:16px}
+nav{display:flex;gap:18px;margin-top:14px;font-size:15px}
+nav a{color:#fff;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+nav a.on,nav a:hover{border-color:var(--cyan)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.warn{background:#fff7e6;border:1px solid #f0d9a8;color:#6b4a00;border-radius:6px;padding:10px 14px;font-size:14px;margin:18px 0}
+.day{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:22px 0 6px}
+.day h1{margin:0;font-size:34px;font-weight:700}
+.muted{color:var(--ink2);font-size:14px}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.tile .k{font-size:13px;color:var(--ink2)}
+.tile .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;border-top:4px solid var(--cyan)}
+.card.low{border-top-color:#b9c2c7}.card.mid{border-top-color:#7fc9e6}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h2{margin:0;font-size:21px;font-weight:700;line-height:1.1}
+.chip{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--ink2);margin-top:5px}
+.pct{font-size:44px;font-weight:800;line-height:.95;font-variant-numeric:tabular-nums;text-align:right}
+.pct small{display:block;font-size:12px;font-weight:500;color:var(--ink2);font-family:Barlow,sans-serif;text-transform:none;letter-spacing:0}
+.bar{height:8px;background:#e9eef0;border-radius:4px;margin:12px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cyan);border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-bottom:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+ul.drv{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:14px}
+ul.drv li{display:flex;gap:8px;padding:2px 0}
+ul.drv .ar{width:14px;flex:none;font-weight:700}
+.up{color:var(--open)}.dn{color:var(--red)}
+.base{font-size:12px;color:var(--ink2);margin-top:8px}
+section.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0}
+section.box h3{margin:0 0 8px;font-size:22px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink2);font-size:12px}
+td.n,th.n{text-align:right}
+footer{margin:34px 0 40px;font-size:13px;color:var(--ink2)}
+.btn{display:inline-block;border:1.5px solid var(--cyan);color:var(--cyan-d);border-radius:4px;padding:6px 14px;text-decoration:none;font-weight:600}
+.btn:hover{background:#e8f6fb}
+.chart{width:100%;max-width:420px}
+@media (max-width:520px){.brand b{font-size:32px}.day h1{font-size:27px}.pct{font-size:38px}}
+"""
+
+RIDGE = ('<svg class="ridge" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">'
+         '<path d="M0 110 L0 70 L90 40 L160 62 L250 18 L330 55 L400 34 L470 60 L560 8 L640 50 L720 30 L800 58 '
+         'L880 22 L960 52 L1040 36 L1120 60 L1200 44 L1200 110 Z" fill="#33383b"/>'
+         '<path d="M0 110 L0 88 L120 66 L210 84 L300 58 L410 86 L520 62 L610 88 L700 70 L820 90 L930 64 L1040 86 '
+         'L1130 72 L1200 82 L1200 110 Z" fill="#f4f5f6"/></svg>')
+
+LOGO = ('<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="none" '
+        'stroke="#009bd1" stroke-width="2"/><path d="M6 27 L15 13 L20 20 L24 15 L32 27 Z" fill="#fff"/>'
+        '<path d="M4 22 Q19 17 34 22" stroke="#ffcc00" stroke-width="2" fill="none" stroke-dasharray="3 2"/></svg>')
+
+DISCLAIMER = ("<strong>Not a safety tool.</strong> A hobby forecast from public data. It does not know what ski patrol knows. "
+              "Closed terrain is closed for a reason: never duck a rope. Unofficial; not affiliated with or endorsed by Snowbird.")
+
+
+def page(title: str, active: str, body: str, updated: str) -> str:
+    e = html.escape
+    nav = "".join(f'<a class="cond {"on" if k == active else ""}" href="{h}">{t}</a>'
+                  for k, h, t in (("f", "./", "Forecast"), ("a", "accuracy.html", "Scorecard"), ("h", "how.html", "How it works")))
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
+<meta name="description" content="RopeCast: daily odds that each Snowbird terrain zone opens, and roughly when. Unofficial hobby forecast.">
+<link rel="icon" href="data:image/svg+xml,{e(LOGO.replace('width="38" height="38" ', '').replace('#fff', '%23fff').replace('#009bd1', '%23009bd1').replace('#ffcc00', '%23ffcc00'))}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body>
+<header><div class="wrap"><div class="brand">{LOGO}<b class="cond">Rope<span>Cast</span></b></div>
+<p class="tag">Daily rope-drop odds for Snowbird terrain · Little Cottonwood Canyon</p>
+<nav>{nav}</nav></div>{RIDGE}</header>
+<main class="wrap"><div class="warn">{DISCLAIMER}</div>{body}</main>
+<footer class="wrap">Updated {e(updated)} · Data: Snowbird public lift &amp; trail feed, NRCS SNOTEL #766, NWS, ski-run-scraper (2025-26 history).
+<br><a class="btn" href="{FEEDBACK_URL}">Send feedback</a> &nbsp; <a href="{REPO_URL}">Source</a></footer>
+</body></html>"""
+
+
+def fmt_time(iso: str) -> str:
+    t = datetime.fromisoformat(iso).astimezone(MT)
+    return t.strftime("%a %b %-d, %-I:%M %p MT")
+
+
+def lift_dot(status: Optional[str]) -> str:
+    color = {"open": "var(--open)", "expected": "var(--cyan)", "closed": "#b9c2c7", "hold": "var(--warn)"}.get(status or "", "#b9c2c7")
+    return f'<span class="dot" style="background:{color}"></span>'
+
+
+def zone_card(z: dict) -> str:
+    e = html.escape
+    p = z["p_open"]
+    cls = "low" if p < 0.35 else ("mid" if p < 0.7 else "")
+    drivers = "".join(
+        f'<li><span class="ar {"up" if d["effect"] > 0 else "dn"}" aria-label="{"raises" if d["effect"] > 0 else "lowers"} odds">'
+        f'{"▲" if d["effect"] > 0 else "▼"}</span><span>{e(d["text"])}</span></li>' for d in z["drivers"])
+    lift = z.get("access_lift_status") or "unknown"
+    return f"""<article class="card {cls}">
+<div class="row"><div><h2 class="cond">{e(z['name'])}</h2><span class="chip">{e(z['tier'])} terrain</span></div>
+<div class="pct cond">{round(p * 100)}%<small>chance it opens</small></div></div>
+<div class="bar" role="img" aria-label="{round(p * 100)} percent"><i style="width:{max(2, round(p * 100))}%"></i></div>
+<div class="meta"><span><b>Window:</b> {e(z['window']['label'])}</span>
+<span>{lift_dot(lift)}{e(z['access_lift'])}: {e(lift)}</span><span>Open now: {round(z.get('open_now_frac', 0) * 100)}% of runs (counts as open at {round(z.get('open_fraction', 0.5) * 100)}%)</span></div>
+<ul class="drv">{drivers or '<li><span class="ar"></span><span>No strong signals: typical day for this zone</span></li>'}</ul>
+<div class="base">Baselines: yesterday-carries-over {round(z['p_persistence'] * 100)}% · rules {round(z['p_rules'] * 100)}%</div>
+</article>"""
+
+
+def tile(k: str, v: str, s: str = "") -> str:
+    return f'<div class="tile"><div class="k cond">{html.escape(k)}</div><div class="v">{html.escape(v)}</div><div class="s">{html.escape(s)}</div></div>'
+
+
+def num(x, unit="", d=0) -> str:
+    if x is None or (isinstance(x, float) and np.isnan(x)):
+        return "–"
+    return f"{float(x):.{d}f}{unit}"
+
+
+def index_page(pred: Optional[dict], report: dict) -> str:
+    if not pred:
+        return "<p>No forecast yet. The first one is issued at 6:30am MT.</p>"
+    d = date.fromisoformat(pred["target_date"])
+    c = pred["context"]
+    sr, nws, sn = c.get("snow_report", {}), c.get("nws", {}), c.get("snotel", {})
+    av = c.get("avalanche") or {}
+    tiles = "".join([
+        tile("Snowbird 24h", f'{sr.get("24h", "–")}"', f'7-day {sr.get("7d", "–")}" · base {sr.get("base", "–")}"'),
+        tile("SNOTEL 72h", num(sn.get("new_snow_72h"), '"'), f'24h {num(sn.get("new_snow_24h"), chr(34))} · SWE {num(sn.get("swe_24h"), chr(34), 2)}'),
+        tile("NWS snow, lift hours", num(nws.get("snow_day_in"), '"', 1), f'overnight {num(nws.get("snow_overnight_in"), chr(34), 1)} · high {num(nws.get("temp_high_f"), "°F")}'),
+        tile("Max gust (forecast)", num(nws.get("gust_max_mph"), " mph"), f'from the {nws.get("wind_dir", "–")} · Hidden Peak grid'),
+        tile("Avalanche danger", (av.get("overall") or "n/a").title() if av else "n/a", "UAC Salt Lake" if av else "UAC feed not connected yet"),
+    ])
+    status = ("Preliminary: issued the afternoon before. Refreshed at 6:30am MT." if pred.get("preliminary")
+              else "Morning forecast.")
+    m = report.get("models", {})
+    chosen = report.get("chosen", "logit")
+    honest = ""
+    if m:
+        honest = (f'<p class="muted">Model trained on {pred["model"]["train_days"]} days of history. In a walk-forward backtest its Brier score was '
+                  f'{m[chosen]["brier"]:.3f} vs {m["persistence"]["brier"]:.3f} for "same as yesterday" (lower is better). '
+                  f'It mostly earns its keep on the days terrain <em>changes</em>. <a href="accuracy.html">See the scorecard</a>.</p>')
+    upd = "".join(f'<p class="muted"><b>Snowbird says:</b> {html.escape(sr["resort_update"])}</p>' for _ in [0] if sr.get("resort_update"))
+    cards = "".join(zone_card(z) for z in pred["zones"])
+    return f"""<div class="day"><h1 class="cond">{d.strftime('%A, %B %-d')}</h1>
+<span class="muted">{status} Issued {fmt_time(pred['issued_at'])}</span></div>
+<div class="ctx">{tiles}</div>{upd}{honest}<div class="grid">{cards}</div>"""
+
+
+def calib_svg(bins: List[dict]) -> str:
+    """Single-series reliability diagram: dots = observed rate per predicted bin; dashed line = perfect."""
+    W, H, P = 330, 260, 48
+    x = lambda v: P + v * (W - P - 10)
+    y = lambda v: H - P - v * (H - P - 10)
+    grid = "".join(f'<line x1="{x(0)}" x2="{x(1)}" y1="{y(t)}" y2="{y(t)}" stroke="#eee"/>'
+                   f'<text x="{P - 6}" y="{y(t) + 4}" font-size="11" text-anchor="end" fill="#6b6b6b">{int(t * 100)}%</text>'
+                   f'<text x="{x(t)}" y="{H - P + 16}" font-size="11" text-anchor="middle" fill="#6b6b6b">{int(t * 100)}%</text>'
+                   for t in (0, .25, .5, .75, 1))
+    dots = "".join(f'<circle cx="{x(b["predicted"]):.1f}" cy="{y(b["observed"]):.1f}" r="{4 + min(6, b["n"] / 60):.1f}" '
+                   f'fill="#009bd1" stroke="#fff" stroke-width="2"><title>Forecast {b["predicted"]:.0%} → opened {b["observed"]:.0%} '
+                   f'({b["n"]} zone-days)</title></circle>' for b in bins)
+    return (f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Calibration: forecast probability vs observed open rate">{grid}'
+            f'<line x1="{x(0)}" y1="{y(0)}" x2="{x(1)}" y2="{y(1)}" stroke="#9aa5ab" stroke-dasharray="4 4"/>{dots}'
+            f'<text x="{(x(0) + x(1)) / 2}" y="{H - 4}" font-size="12" text-anchor="middle" fill="#3f3f3f">Forecast chance</text>'
+            f'<text transform="translate(11 {(y(0) + y(1)) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#3f3f3f">Actually opened</text></svg>')
+
+
+LABELS = {"persistence": "Same as yesterday", "rules": "Hand-written rules", "gbm": "Gradient boosting", "logit": "RopeCast model (anchored logistic)"}
+
+
+def accuracy_page(report: dict) -> str:
+    e = html.escape
+    parts = []
+    # live season scorecard
+    rows = []
+    if (DATA / "scores.csv").exists():
+        with (DATA / "scores.csv").open() as f:
+            rows = list(csv.DictReader(f))
+    if rows:
+        y = np.array([int(r["opened"]) for r in rows])
+        def br(k): return float(np.mean((np.array([float(r[k]) for r in rows]) - y) ** 2))
+        def acc(k): return float(np.mean((np.array([float(r[k]) for r in rows]) >= .5) == y))
+        body = "".join(f'<tr><td>{n}</td><td class="n">{br(k):.3f}</td><td class="n">{acc(k):.0%}</td></tr>'
+                       for k, n in (("p_open", "RopeCast"), ("p_persistence", "Same as yesterday"), ("p_rules", "Hand-written rules")))
+        parts.append(f'<section class="box"><h3 class="cond">This season, live</h3><p class="muted">{len({r["date"] for r in rows})} days scored '
+                     f'automatically against what actually opened (our own 15-minute status log).</p>'
+                     f'<table><tr><th>Forecast</th><th class="n">Brier (lower = better)</th><th class="n">Hit rate</th></tr>{body}</table></section>')
+    else:
+        parts.append('<section class="box"><h3 class="cond">This season, live</h3><p>No days scored yet. Each forecast is graded automatically '
+                     'at 4:15pm MT against the terrain status we log every 15 minutes, starting with the first full day of logging.</p></section>')
+    if report.get("models"):
+        m = report["models"]
+        ch = report.get("models_on_change_days", {})
+        body = "".join(f'<tr><td>{LABELS.get(k, k)}{" ✓" if k == report.get("chosen") else ""}</td><td class="n">{v["brier"]:.3f}</td>'
+                       f'<td class="n">{v["log_loss"]:.3f}</td><td class="n">{v["accuracy"]:.0%}</td>'
+                       f'<td class="n">{ch.get(k, {}).get("brier", float("nan")):.3f}</td></tr>' for k, v in m.items())
+        td = report["test_days"]
+        n_change = next(iter(ch.values()))["n"] if ch else 0
+        parts.append(f"""<section class="box"><h3 class="cond">Backtest on history</h3>
+<p class="muted">{e(report['method'])}. Tested on {td[2]} days ({td[0]} to {td[1]}), {m['persistence']['n']} zone-days. Base rate: zones opened on {report['base_rate_test']:.0%} of them.</p>
+<table><tr><th>Model</th><th class="n">Brier</th><th class="n">Log loss</th><th class="n">Hit rate</th><th class="n">Brier on change days ({n_change})</th></tr>{body}</table>
+<p class="muted"><b>Honest read:</b> terrain is open today if it was open yesterday most of the time, so "same as yesterday" is very hard to beat overall.
+The model is about even with it overall and clearly better on the days a zone flips (storms closing terrain, patrol re-opening it), which is the forecast worth having.
+History is one season of end-of-day snapshots, with no wind or avalanche data yet. Expect this to improve as our own logs grow.</p></section>""")
+        cal = report.get("calibration", {}).get(report.get("chosen"), [])
+        if cal:
+            trs = "".join(f'<tr><td>{b["bin"]}</td><td class="n">{b["predicted"]:.0%}</td><td class="n">{b["observed"]:.0%}</td><td class="n">{b["n"]}</td></tr>' for b in cal)
+            parts.append(f"""<section class="box"><h3 class="cond">Does 70% mean 70%?</h3>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">{calib_svg(cal)}
+<table style="max-width:420px"><tr><th>Forecast bin</th><th class="n">Avg forecast</th><th class="n">Actually opened</th><th class="n">Zone-days</th></tr>{trs}</table></div>
+<p class="muted">Dots on the dashed line = perfectly calibrated. Hover a dot for numbers.</p></section>""")
+        pz = report.get("per_zone", {})
+        if pz:
+            preds = read_json(DATA / "zone_names.json", {})
+            trs = "".join(f'<tr><td>{e(preds.get(z, z))}</td><td class="n">{v[report["chosen"]]:.0%}</td><td class="n">{v["persistence"]:.0%}</td>'
+                          f'<td class="n">{v["rules"]:.0%}</td><td class="n">{v["n"]}</td></tr>' for z, v in pz.items())
+            parts.append(f'<section class="box"><h3 class="cond">Per zone hit rate (backtest)</h3><table><tr><th>Zone</th><th class="n">RopeCast</th>'
+                         f'<th class="n">Same as yesterday</th><th class="n">Rules</th><th class="n">Days</th></tr>{trs}</table></section>')
+    return '<div class="day"><h1 class="cond">Scorecard</h1></div>' + "".join(parts)
+
+
+HOW = """<div class="day"><h1 class="cond">How it works</h1></div>
+<section class="box"><h3 class="cond">The idea</h3><p>Ski patrol "drops the rope" on closed terrain after avalanche control, depending on new snow,
+wind, temperature and the snowpack. RopeCast estimates, each morning, the chance that each of 13 terrain zones opens that day and roughly when.</p></section>
+<section class="box"><h3 class="cond">Data</h3><ul>
+<li><b>Labels:</b> Snowbird's public lift &amp; trail status, logged every 15 minutes from 6am to 5pm MT. Every change is stored, so each zone's opening time is known.
+Last season comes from nightly snapshots kept by the open-source <a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a> project.</li>
+<li><b>Snow:</b> NRCS SNOTEL Snowbird (#766), hourly: new snow over 12 to 72 hours, water content, settlement, temperatures.</li>
+<li><b>Forecast:</b> National Weather Service grid forecast for Hidden Peak: snow and gusts during lift hours.</li>
+<li><b>Coming soon:</b> Utah Avalanche Center danger ratings and ridge-top wind stations (both need free API keys).</li></ul></section>
+<section class="box"><h3 class="cond">Model</h3><p>About 200 runs are grouped into 13 zones that patrol tends to open together. A zone counts as open when enough of its runs are open.
+The model starts from "what was the zone doing yesterday" and learns how new snow, time since the last storm and time since the zone last opened change that.
+It is compared every day with two baselines: "same as yesterday" and a set of hand-written rules. "Drivers" on each card show which inputs moved the odds most,
+measured by resetting each input to a typical day and checking how much the forecast changes.</p>
+<p>The opening window comes from a simple rule until enough opening times have been logged. Then it switches to each zone's observed history.</p></section>
+<section class="box"><h3 class="cond">Feedback wanted</h3><p>Are the zones grouped the way patrol actually opens terrain? Do the odds match your gut? <a class="btn" href="FEEDBACK">Tell me</a></p></section>"""
+
+
+def build() -> None:
+    preds = {p.stem: p for p in sorted((DATA / "predictions").glob("*.json"))}
+    t = now_mt()
+    # Before 4pm show today's forecast; after close show tomorrow's preliminary one if it exists.
+    want = [(t.date() + timedelta(days=1)).isoformat(), t.date().isoformat()] if t.hour >= 16 else [t.date().isoformat()]
+    pick = next((preds[d] for d in want if d in preds), None) or (preds[max(preds)] if preds else None)
+    pred = read_json(pick) if pick else None
+    report = read_json(DATA / "model_report.json", {})
+    from features.zones import zones
+    from common import write_json
+    write_json(DATA / "zone_names.json", {k: v["name"] for k, v in zones().items()})
+    updated = now_mt().strftime("%a %b %-d, %-I:%M %p MT")
+    SITE.mkdir(exist_ok=True)
+    title = f"RopeCast · {date.fromisoformat(pred['target_date']).strftime('%a %b %-d')}" if pred else "RopeCast"
+    (SITE / "index.html").write_text(page(title, "f", index_page(pred, report), updated))
+    (SITE / "accuracy.html").write_text(page("RopeCast · Scorecard", "a", accuracy_page(report), updated))
+    (SITE / "how.html").write_text(page("RopeCast · How it works", "h", HOW.replace("FEEDBACK", FEEDBACK_URL), updated))
+    (SITE / "data").mkdir(exist_ok=True)
+    if pick:
+        shutil.copy(pick, SITE / "data" / "latest.json")
+    (SITE / ".nojekyll").write_text("")
+
+
+if __name__ == "__main__":
+    build()

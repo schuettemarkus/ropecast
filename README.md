@@ -1,0 +1,96 @@
+# RopeCast
+
+Daily odds that each Snowbird terrain zone opens, and roughly when.
+Live at **https://schuettemarkus.github.io/ropecast/**
+
+> **Not a safety tool.** RopeCast is a hobby forecast built from public data. It does not know what ski
+> patrol knows. Closed terrain is closed for a reason: never duck a rope. Unofficial; not affiliated with
+> or endorsed by Snowbird.
+
+## What it does
+
+Every morning around 6:30am MT it publishes, for 13 terrain zones (Mineral Basin, Baldy, Cirque, Road to Provo, and so on):
+
+- the chance the zone opens today (calibrated, so "70%" should mean 70%)
+- an expected opening window
+- the top 3 drivers in plain English (`14" new snow in 24h`, `Closed yesterday`, ...)
+- the same forecast from two baselines: "same as yesterday" and hand-written rules
+
+Each afternoon it grades the forecast against what actually opened. The **Scorecard** page shows live and backtest accuracy.
+
+## How it works
+
+```
+collectors/   snowbird.py   Snowbird lift/trail status every 15 min -> change events (the labels)
+              weather.py    SNOTEL #766 hourly, NWS grid forecast, UAC + Synoptic (optional tokens)
+              backfill.py   2025-26 nightly per-run snapshots from ski-run-scraper
+features/     zones.py      run -> zone mapping (config/zones.yaml)
+              labels.py     events -> daily zone labels (opened, first-open time)
+              weather.py    storm totals, settlement, wind-loading windows, NWS parsing
+              build.py      per-(day, zone) feature table, all "as of 6am MT"
+models/       core.py       baselines, anchored logistic + gradient boosting, isotonic calibration, walk-forward backtest
+              forecast.py   final fit, drivers (occlusion), opening window
+app/          pipeline.py   scheduled entry point (tick / predict / score / site)
+              site.py       static HTML -> site/
+config/zones.yaml           EDIT ME: zone groupings, open thresholds, tiers
+data/                       everything collected (committed by the bot)
+```
+
+**Data sources (all free):**
+
+| Source | What | Notes |
+|---|---|---|
+| `api.snowbird.com/api/v1/dor/agent-friendly/{trails,lifts,snow-reports}` | per-run + per-lift status, morning report | Linked from Snowbird's own lift & trail page; robots.txt allows. Polled every 15 min, 6am-5pm MT. |
+| NRCS SNOTEL Snowbird #766 | hourly snow depth, SWE, precip, temp | Timestamps are local *standard* time all year (handled). |
+| NWS `gridpoints/SLC/107,165` | snow, gusts, wind dir, temp for Hidden Peak | Display + rules baseline; not a model input until we have history. |
+| ski-run-scraper (GitHub) | 2025-26 nightly per-run status, 146 days | Backfill labels (end-of-day only, no opening times). |
+| Utah Avalanche Center | danger rating, problems | **Needs a free token** (`UAC_TOKEN`). The JSON feed now returns 401 without one. |
+| Synoptic / MesoWest | ridge-top wind (Hidden Peak, Baldy) | **Needs a free token** (`SYNOPTIC_TOKEN`). |
+
+Wayback Machine snapshots were checked: about one per month, not worth backfilling.
+
+## Model and honesty
+
+- A zone is **open** on a day when at least `open_fraction` of its runs is open during lift hours.
+- Main model: a **persistence-anchored logistic regression**. It starts from yesterday's state, and every weather effect is split by whether the zone was open or closed.
+  A gradient-boosting model (scikit-learn HistGradientBoosting + isotonic calibration) competes. The better one by walk-forward Brier score is used.
+- **Evaluation is time-ordered only**: refit every 14 days on all earlier days, predict the next 14.
+- First backtest (Dec 2025 to Dec 2026, 1,092 zone-days): the model ties "same as yesterday" overall (Brier 0.067 vs 0.066) and beats it clearly on the days a zone flips (0.69 vs 0.92).
+  That is the honest state with one season of end-of-day snapshots and no wind or avalanche data.
+- Opening windows use a stated heuristic until a zone has 8+ days of logged first-open times. Then each zone's observed median is used.
+- LightGBM was the spec's first choice. scikit-learn's HistGradientBoosting is the same algorithm family and installs without `libomp`.
+
+## Setup
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env              # optional tokens
+python -m collectors.backfill     # one-time: 2025-26 labels
+python -m collectors.weather --snotel-backfill
+python -m app.pipeline predict    # forecast now
+python -m app.site                # writes site/index.html
+python -m pytest                  # feature + timezone tests
+python -m features.zones --check  # runs missing from zones.yaml
+```
+
+Works on Python 3.9+ (CI uses 3.11).
+
+## Schedule (GitHub Actions, free)
+
+`.github/workflows/ropecast.yml` runs every 15 minutes, 5am-5:45pm MT. Each run:
+
+1. polls Snowbird status and appends change events (6am-5pm MT only)
+2. after 6:30am issues today's forecast. After 2pm it issues a preliminary forecast for tomorrow.
+3. after 4:15pm grades past forecasts into `data/scores.csv`
+4. commits `data/` and redeploys the site to GitHub Pages
+
+Add `SYNOPTIC_TOKEN` / `UAC_TOKEN` under *Settings → Secrets and variables → Actions* to switch those sources on.
+GitHub pauses scheduled workflows after 60 days without repository activity. The bot's data commits count as activity during the season.
+
+## Known gaps / next steps
+
+- Does Snowbird reset run statuses overnight, or carry yesterday's state until patrol updates them? Check the first mornings of `data/events/`. Labels assume the 9am state is real.
+- `config/zones.yaml` is a first draft from run names: please correct the groupings.
+- Wind and avalanche features join the model once they have a few weeks of history.
+- Second model for opening time (buckets / survival) once intraday labels accumulate.
