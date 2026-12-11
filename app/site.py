@@ -16,6 +16,7 @@ from common import DATA, MT, SITE, now_mt, read_json
 REPO_URL = "https://github.com/schuettemarkus/ropecast"
 SITE_URL = "https://schuettemarkus.github.io/ropecast/"
 STATIC = Path(__file__).resolve().parent / "static"
+SHOW_CONTEXT = False  # issued-time line + weather tiles, hidden for now (2026-12-10)
 DEFAULT_DESC = "Daily odds that each Snowbird terrain zone opens, and roughly when. Unofficial hobby forecast, not a safety tool."
 MANIFEST = {
     "name": "RopeCast: Snowbird rope-drop odds", "short_name": "RopeCast",
@@ -82,11 +83,25 @@ main{padding-top:4px}
 .b-likely{color:var(--cyan-d);border-color:#8fd0ea;background:#eef8fc}
 .b-maybe{color:#6b5300;border-color:#e6cf86;background:#fdf8e7}
 .b-risk{color:#a3352a;border-color:#e8a79f;background:#fdf0ee}
-.runs td .muted{font-size:12px}.runs td{vertical-align:top}
 .recent{font-size:13px;color:var(--ink2);margin-top:6px}
-.news{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
-.news h4{margin:0 0 6px;font-size:15px}.news ul{margin:0;padding-left:18px;font-size:14px}.news li{margin:2px 0}
-@media (max-width:700px){.news{grid-template-columns:1fr}}
+.outlook{background:linear-gradient(135deg,#0b4f6c 0%,#00759e 100%);color:#fff;border-radius:10px;padding:20px 22px 18px;margin:22px 0 18px;box-shadow:0 6px 18px rgba(0,60,90,.18)}
+.ol-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.ol-head h1{margin:0;font-size:36px;font-weight:800;line-height:1}
+.ol-kicker{font-size:14px;letter-spacing:.12em;color:#bfe9f7;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:2px 8px}
+.ol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ol-col{background:rgba(255,255,255,.1);border-radius:8px;padding:12px 14px;border-top:4px solid}
+.ol-new{border-color:#7ed957}.ol-exp{border-color:#8fe3ff}.ol-watch{border-color:#ffcc00}
+.ol-col h3{margin:0 0 8px;font-size:18px;color:#fff}
+.ol-new h3::before{content:"● ";color:#7ed957}.ol-exp h3::before{content:"▲ ";color:#8fe3ff}.ol-watch h3::before{content:"★ ";color:#ffcc00}
+.ol-col ul{list-style:none;margin:0;padding:0;font-size:15px}
+.ol-col li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ol-col li:last-child{border-bottom:0}
+.ol-col small{display:block;color:#d6eef7;font-size:12.5px;margin-top:1px}
+.ol-tag{display:inline-block;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.16);border-radius:3px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.ol-sub{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#bfe9f7;border-bottom:0!important;padding-top:10px!important}
+.ol-note{font-size:11.5px;color:#bfe9f7;margin:8px 0 0}
+.zf{margin:0;font-size:26px}
+@media (max-width:820px){.ol-grid{grid-template-columns:1fr}.ol-head h1{font-size:30px}}
 .update{background:#fff;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:6px;padding:12px 16px;margin:22px 0 4px}
 .update b{font-size:15px;color:var(--cyan-d)}.update p{margin:4px 0 4px}
 footer{background:#26292b;color:#c9d0d4;margin-top:48px;font-size:14px}
@@ -229,62 +244,62 @@ def approx(p: float) -> str:
     return "good chance" if p >= 0.5 else ("decent chance" if p >= 0.3 else ("possible" if p >= 0.15 else "long shot"))
 
 
-def runs_box(pred: dict, d: date, today: date) -> str:
-    runs = [r for r in pred.get("runs") or [] if r["p_open"] >= 0.12][:12]
-    day_word = "tomorrow" if d > today else "today"
-    if not runs:
-        return (f'<section class="box runs"><h3 class="cond">Runs to watch {day_word}</h3>'
-                f'<p class="muted">No closed run stands out. Closed runs mostly stay closed on quiet days.</p></section>')
-    sched_badge = ' <span class="badge b-likely">lift scheduled</span>'
-    rows = "".join(
-        f'<tr><td><b>{html.escape(r["name"])}</b>{sched_badge if r.get("lift_scheduled") and r["p_open"] >= 0.3 else ""}'
-        f'<div class="muted">{html.escape(r["why"])}</div></td>'
-        f'<td>{html.escape(zones_name(r["zone"]))}</td><td class="n">~{round(r["p_open"] * 100)}%</td><td>{approx(r["p_open"])}</td></tr>'
-        for r in runs)
-    return (f'<section class="box runs"><h3 class="cond">Runs to watch {day_word}</h3>'
-            f'<p class="muted">Closed runs most likely to open {day_word}, ranked. Run-level odds are rough: the ranking held up on last season, '
-            f'the exact percentages less so.</p><table><tr><th>Run</th><th>Zone</th><th class="n">Odds</th><th></th></tr>{rows}</table></section>')
-
-
 def zones_name(z: str) -> str:
     from features.zones import zones
     return zones()[z]["name"]
 
 
-def news_box(pred: dict, d: date, today: date) -> str:
-    """'Recently opened' and 'Expected tomorrow' summary above the cards."""
+def outlook_panel(pred: dict, d: date, today: date) -> str:
+    """One prominent panel: what just opened, what's expected, which runs to watch."""
+    e = html.escape
     day_word = "tomorrow" if d > today else "today"
+    # 1. Just opened (zones / runs) + late lift starts
     opened = []
     for z in pred["zones"]:
         rec = z.get("recent") or {}
         if rec.get("runs"):
             n = len(rec["runs"])
             when = rel_day(max(r["date"] for r in rec["runs"]), today)
-            whole = " (whole zone)" if rec.get("zone_opened") else ""
-            opened.append(f'<li><b>{html.escape(z["name"])}</b>{whole}: {n} run{"s" if n > 1 else ""}, {when}</li>')
-    likely = [f'<li><b>{html.escape(z["name"])}</b>: {pct_text(z["p_open"])} chance</li>' for z in pred["zones"]
-              if (z.get("inputs") or {}).get("open_yday") != 1 and z["p_open"] >= 0.25]
-    if not likely:
-        likely = [f"<li>No closed zone looks likely to open {day_word}</li>"]
-    for ch in pred.get("lift_changes") or []:
-        if ch["to"] in ("expected", "open"):
-            how = (f'closed this morning, opened {fmt_hhmm(ch["opened_today"])}, now scheduled to run'
-                   if ch.get("opened_today") else "closed this morning, now scheduled to run")
-        else:
-            how = "ran this morning, now not scheduled"
-        likely.insert(0, f'<li><b>{html.escape(ch["lift"])} lift</b>: {how}</li>')
-    lifts = [n for n, st in (pred["context"].get("lifts") or {}).items() if st == "expected"]
-    if lifts:
-        likely.append(f'<li>Lifts scheduled: {html.escape(", ".join(lifts))}</li>')
+            what = "whole zone" if rec.get("zone_opened") else f'{n} run{"s" if n > 1 else ""}'
+            names = ", ".join(r["name"] for r in rec["runs"][:3]) + (f" +{n - 3}" if n > 3 else "")
+            opened.append(f'<li><b>{e(z["name"])}</b> <span class="ol-tag">{what} · {when}</span><small>{e(names)}</small></li>')
     groups: dict = {}
     for dl in pred.get("lift_delays") or []:
         groups.setdefault((dl["date"], dl["first_open"], bool(dl.get("on_hold"))), []).append(dl["lift"])
-    for (dd, t, hold), names in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1]), reverse=True)[:4]:
-        what = "on hold until" if hold else "late start,"
-        opened.append(f'<li><b>{html.escape(", ".join(sorted(names)))}</b>: {what} {fmt_hhmm(t)} ({rel_day(dd, today)})</li>')
-    return (f'<div class="news"><div class="tile"><h4 class="cond">Recently opened</h4>'
-            f'<ul>{"".join(opened) or "<li>Nothing new in the last 3 days</li>"}</ul></div>'
-            f'<div class="tile"><h4 class="cond">Expected {day_word}</h4><ul>{"".join(likely)}</ul></div></div>')
+    late = [f'<li><b>{e(", ".join(sorted(n)))}</b><small>{"on hold until" if hold else "late start,"} {fmt_hhmm(t)} ({rel_day(dd, today)})</small></li>'
+            for (dd, t, hold), n in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1]), reverse=True)[:3]]
+    col1 = "".join(opened) or "<li>Nothing new in the last 3 days</li>"
+    if late:
+        col1 += f'<li class="ol-sub">Late lift starts</li>{"".join(late)}'
+    # 2. Expected tomorrow: lift schedule changes, zones likely to open, scheduled lifts
+    exp = []
+    for ch in pred.get("lift_changes") or []:
+        if ch["to"] in ("expected", "open"):
+            how = (f'closed this morning, opened {fmt_hhmm(ch["opened_today"])}, scheduled {day_word}'
+                   if ch.get("opened_today") else f"closed this morning, scheduled {day_word}")
+        else:
+            how = f"ran this morning, not scheduled {day_word}"
+        exp.append(f'<li><b>{e(ch["lift"])} lift</b><small>{e(how)}</small></li>')
+    exp += [f'<li><b>{e(z["name"])}</b> <span class="ol-tag">{pct_text(z["p_open"])}</span><small>closed now, could open {day_word}</small></li>'
+            for z in pred["zones"] if (z.get("inputs") or {}).get("open_yday") != 1 and z["p_open"] >= 0.25]
+    if not any("could open" in x for x in exp):
+        exp.append(f"<li>No closed zone looks likely to open {day_word}</li>")
+    lifts = [n for n, st in (pred["context"].get("lifts") or {}).items() if st == "expected" and not any(m in n for m in ("Conveyor", "Tunnel"))]
+    if lifts:
+        exp.append(f'<li class="ol-sub">Lifts scheduled</li><li><small>{e(", ".join(lifts))}</small></li>')
+    # 3. Runs to watch
+    runs = [r for r in pred.get("runs") or [] if r["p_open"] >= 0.12][:6]
+    col3 = "".join(f'<li><b>{e(r["name"])}</b> <span class="ol-tag">~{round(r["p_open"] * 100)}% · {approx(r["p_open"])}</span>'
+                   f'<small>{e(r["why"])}</small></li>' for r in runs) or \
+        "<li>No closed run stands out. On quiet days closed runs mostly stay closed.</li>"
+    return f"""<section class="outlook" aria-label="Outlook">
+<div class="ol-head"><span class="cond ol-kicker">Outlook</span><h1 class="cond">{d.strftime('%A, %B %-d')}</h1></div>
+<div class="ol-grid">
+<div class="ol-col ol-new"><h3 class="cond">Just opened</h3><ul>{col1}</ul></div>
+<div class="ol-col ol-exp"><h3 class="cond">Expected {day_word}</h3><ul>{"".join(exp)}</ul></div>
+<div class="ol-col ol-watch"><h3 class="cond">Runs to watch</h3><ul>{col3}</ul>
+<p class="ol-note">Run odds are rough: the ranking held up last season, exact numbers less so.</p></div>
+</div></section>"""
 
 
 def zone_card(z: dict, target: Optional[date] = None, today: Optional[date] = None) -> str:
@@ -346,10 +361,10 @@ def index_page(pred: Optional[dict], report: dict) -> str:
            f'<span class="muted">Mountain report {html.escape(sr.get("published", ""))}</span></div>') if sr.get("resort_update") else ""
     today = now_mt().date()
     cards = "".join(zone_card(z, d, today) for z in pred["zones"])
-    news = news_box(pred, d, today)
-    return f"""{upd}<div class="day"><h1 class="cond">{d.strftime('%A, %B %-d')}</h1>
-<span class="muted">{status} Issued {fmt_time(pred['issued_at'])}</span></div>
-<div class="ctx">{tiles}</div>{news}{runs_box(pred, d, today)}<div class="grid">{cards}</div>{honest}"""
+    context = (f'<div class="day"><span class="muted">{status} Issued {fmt_time(pred["issued_at"])}</span></div>'
+               f'<div class="ctx">{tiles}</div>') if SHOW_CONTEXT else ""
+    return f"""{outlook_panel(pred, d, today)}{upd}{context}
+<div class="day"><h2 class="cond zf">Zone forecast</h2></div><div class="grid">{cards}</div>{honest}"""
 
 
 def calib_svg(bins: List[dict]) -> str:
