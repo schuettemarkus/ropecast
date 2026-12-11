@@ -33,7 +33,6 @@ jobs:
       - name: Poll status, forecast/score when due, build site
         env:
           SYNOPTIC_TOKEN: ${{ secrets.SYNOPTIC_TOKEN }}
-          UAC_TOKEN: ${{ secrets.UAC_TOKEN }}
         run: python -m app.pipeline tick
       - name: Commit new data
         run: |

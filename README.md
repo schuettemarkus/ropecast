@@ -9,7 +9,7 @@ Live at **https://schuettemarkus.github.io/ropecast/**
 
 ## What it does
 
-Every morning around 6:30am MT it publishes, for 13 terrain zones (Mineral Basin, Baldy, Cirque, Road to Provo, and so on):
+Every morning around 7:15am MT it publishes, for 13 terrain zones (Mineral Basin, Baldy, Cirque, Road to Provo, and so on):
 
 - the chance the zone opens today (calibrated, so "70%" should mean 70%)
 - an expected opening window
@@ -22,7 +22,7 @@ Each afternoon it grades the forecast against what actually opened. The **Scorec
 
 ```
 collectors/   snowbird.py   Snowbird lift/trail status every 15 min -> change events (the labels)
-              weather.py    SNOTEL #766 hourly, NWS grid forecast, UAC + Synoptic (optional tokens)
+              weather.py    SNOTEL #766 hourly, NWS grid forecast, avalanche.org danger, Synoptic (optional token)
               backfill.py   2025-26 nightly per-run snapshots from ski-run-scraper
 features/     zones.py      run -> zone mapping (config/zones.yaml)
               labels.py     events -> daily zone labels (opened, first-open time)
@@ -44,7 +44,7 @@ data/                       everything collected (committed by the bot)
 | NRCS SNOTEL Snowbird #766 | hourly snow depth, SWE, precip, temp | Timestamps are local *standard* time all year (handled). |
 | NWS `gridpoints/SLC/107,165` | snow, gusts, wind dir, temp for Hidden Peak | Display + rules baseline; not a model input until we have history. |
 | ski-run-scraper (GitHub) | 2025-26 nightly per-run status, 146 days | Backfill labels (end-of-day only, no opening times). |
-| Utah Avalanche Center | danger rating, problems | **Needs a free token** (`UAC_TOKEN`). The JSON feed now returns 401 without one. |
+| avalanche.org public API (`/v2/public/products?avalanche_center_id=UAC`) | UAC Salt Lake overall danger rating, daily since Nov 2025 | No key. Shown on the page; used by the GBM, kept out of the main model after it hurt the backtest (re-test next season). Only the overall rating: UAC's own JSON (danger rose, problem types) needs a token. |
 | Synoptic / MesoWest | ridge-top wind (Hidden Peak, Baldy) | **Needs a free token** (`SYNOPTIC_TOKEN`). |
 
 Wayback Machine snapshots were checked: about one per month, not worth backfilling.
@@ -56,7 +56,7 @@ Wayback Machine snapshots were checked: about one per month, not worth backfilli
   A gradient-boosting model (scikit-learn HistGradientBoosting + isotonic calibration) competes. The better one by walk-forward Brier score is used.
 - **Evaluation is time-ordered only**: refit every 14 days on all earlier days, predict the next 14.
 - First backtest (Dec 2025 to Dec 2026, 1,092 zone-days): the model ties "same as yesterday" overall (Brier 0.067 vs 0.066) and beats it clearly on the days a zone flips (0.69 vs 0.92).
-  That is the honest state with one season of end-of-day snapshots and no wind or avalanche data.
+  That is the honest state with one season of end-of-day snapshots and no wind data.
 - Opening windows use a stated heuristic until a zone has 8+ days of logged first-open times. Then each zone's observed median is used.
 - LightGBM was the spec's first choice. scikit-learn's HistGradientBoosting is the same algorithm family and installs without `libomp`.
 
@@ -81,16 +81,16 @@ Works on Python 3.9+ (CI uses 3.11).
 `.github/workflows/ropecast.yml` runs every 15 minutes, 5am-5:45pm MT. Each run:
 
 1. polls Snowbird status and appends change events (6am-5pm MT only)
-2. after 6:30am issues today's forecast. After 2pm it issues a preliminary forecast for tomorrow.
+2. after 7:15am (UAC is usually out by ~7am) issues today's forecast. After 2pm it issues a preliminary forecast for tomorrow.
 3. after 4:15pm grades past forecasts into `data/scores.csv`
 4. commits `data/` and redeploys the site to GitHub Pages
 
-Add `SYNOPTIC_TOKEN` / `UAC_TOKEN` under *Settings → Secrets and variables → Actions* to switch those sources on.
+Add `SYNOPTIC_TOKEN` under *Settings → Secrets and variables → Actions* to switch those sources on.
 GitHub pauses scheduled workflows after 60 days without repository activity. The bot's data commits count as activity during the season.
 
 ## Known gaps / next steps
 
 - Does Snowbird reset run statuses overnight, or carry yesterday's state until patrol updates them? Check the first mornings of `data/events/`. Labels assume the 9am state is real.
 - `config/zones.yaml` is a first draft from run names: please correct the groupings.
-- Wind and avalanche features join the model once they have a few weeks of history.
+- Wind joins the model once it has a few weeks of history. Re-test avalanche danger in the main model once there are two seasons of ratings.
 - Second model for opening time (buckets / survival) once intraday labels accumulate.

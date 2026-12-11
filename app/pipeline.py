@@ -5,8 +5,8 @@
   python -m app.pipeline score      score every past forecast that has live labels
   python -m app.pipeline site       rebuild site/ only
 
-A forecast is due once per day after 6:30am MT (after the UAC forecast and Snowbird's
-morning report). After 2pm MT a preliminary forecast for tomorrow is issued; the 6:30am
+A forecast is due once per day after 7:15am MT (after the UAC forecast, usually out by ~7am,
+and Snowbird's morning report). After 2pm MT a preliminary forecast for tomorrow is issued; the 7:15am
 run replaces it. Scoring compares the final morning forecast with what actually opened.
 """
 from __future__ import annotations
@@ -64,15 +64,14 @@ def lift_status() -> dict:
 
 
 def uac_summary(day: date) -> Optional[dict]:
-    doc = read_json(DATA / "avalanche" / f"{day.isoformat()}.json")
-    if not doc:
-        return None
-    # Field names to be confirmed against the tokened feed; keep the raw doc archived regardless.
-    try:
-        adv = doc["advisories"][0]["advisory"]
-        return {"overall": adv.get("overall_danger_rating"), "bottom_line": (adv.get("bottom_line") or "")[:300]}
-    except Exception:
-        return {"overall": None, "bottom_line": None}
+    """Latest UAC Salt Lake rating published by now (today's, else yesterday's)."""
+    avy = weather.read_avalanche()
+    for d in (day, day - timedelta(days=1)):
+        r = avy.get(d.isoformat())
+        if r and pd.Timestamp(r["published_utc"]) <= pd.Timestamp(now_utc()) and r["danger_text"]:
+            return {"overall": r["danger_text"], "rating": r["danger_rating"], "date": d.isoformat(),
+                    "bottom_line": r["bottom_line"]}
+    return None
 
 
 def predict(day: Optional[date] = None) -> dict:
@@ -150,10 +149,10 @@ def forecast_due() -> bool:
     day = target_day()
     existing = read_json(PRED_DIR / f"{day.isoformat()}.json")
     if existing is None:
-        return t.time() >= time(6, 30)
+        return t.time() >= time(7, 15)
     issued = datetime.fromisoformat(existing["issued_at"]).astimezone(MT)
-    # replace the preliminary (issued the afternoon before) with the 6:30am run
-    return day == t.date() and issued.date() < day and t.time() >= time(6, 30)
+    # replace the preliminary (issued the afternoon before) with the 7:15am run
+    return day == t.date() and issued.date() < day and t.time() >= time(7, 15)
 
 
 def tick() -> None:

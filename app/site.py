@@ -64,7 +64,22 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--ink2);font-size:12px}
 td.n,th.n{text-align:right}
-footer{margin:34px 0 40px;font-size:13px;color:var(--ink2)}
+main{padding-top:4px}
+.update{background:#fff;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:6px;padding:12px 16px;margin:22px 0 4px}
+.update b{font-size:15px;color:var(--cyan-d)}.update p{margin:4px 0 4px}
+footer{background:#26292b;color:#c9d0d4;margin-top:48px;font-size:14px}
+footer .wrap{padding:36px 20px 28px}
+footer a{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.fgrid h4{margin:0 0 10px;color:#fff;font-size:15px}
+.fgrid ul{list-style:none;margin:0;padding:0}.fgrid li{margin:0 0 6px}
+.fbrand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fbrand b{font-size:24px;color:#fff;letter-spacing:.06em}.fbrand b span{color:var(--cyan)}
+.notice{border-left:3px solid #ffcc00;padding:2px 0 2px 12px;margin:12px 0 0;line-height:1.5}
+.notice strong{color:#fff}
+footer .btn{border-color:var(--cyan);color:#fff;margin-top:4px}footer .btn:hover{background:#00759e}
+.fbottom{border-top:1px solid #3a3f42;margin-top:28px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;color:#9aa5ab}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr;gap:24px}}
 .btn{display:inline-block;border:1.5px solid var(--cyan);color:var(--cyan-d);border-radius:4px;padding:6px 14px;text-decoration:none;font-weight:600}
 .btn:hover{background:#e8f6fb}
 .chart{width:100%;max-width:420px}
@@ -99,9 +114,19 @@ def page(title: str, active: str, body: str, updated: str) -> str:
 <header><div class="wrap"><div class="brand">{LOGO}<b class="cond">Rope<span>Cast</span></b></div>
 <p class="tag">Daily rope-drop odds for Snowbird terrain · Little Cottonwood Canyon</p>
 <nav>{nav}</nav></div>{RIDGE}</header>
-<main class="wrap">{body}<div class="warn" style="margin-top:28px">{DISCLAIMER}</div></main>
-<footer class="wrap">Updated {e(updated)} · Data: Snowbird public lift &amp; trail feed, NRCS SNOTEL #766, NWS, ski-run-scraper (2025-26 history).
-<br><a class="btn" href="{FEEDBACK_URL}">Send feedback</a> &nbsp; <a href="{REPO_URL}">Source</a></footer>
+<main class="wrap">{body}</main>
+<footer><div class="wrap"><div class="fgrid">
+<div><div class="fbrand">{LOGO}<b class="cond">Rope<span>Cast</span></b></div>
+<p class="notice">{DISCLAIMER}</p></div>
+<div><h4 class="cond">Data sources</h4><ul>
+<li>Snowbird public lift &amp; trail feed</li><li>NRCS SNOTEL Snowbird #766</li>
+<li>National Weather Service</li><li>UAC via avalanche.org</li><li><a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a> (2025-26 history)</li></ul></div>
+<div><h4 class="cond">Pages</h4><ul><li><a href="./">Forecast</a></li><li><a href="accuracy.html">Scorecard</a></li>
+<li><a href="how.html">How it works</a></li><li><a href="{REPO_URL}">Source code</a></li></ul>
+<p style="margin:14px 0 0"><a class="btn" href="{FEEDBACK_URL}">Send feedback</a></p></div>
+</div>
+<div class="fbottom"><span>Updated {e(updated)}</span><span>Hobby project · not a safety tool · not affiliated with Snowbird</span></div>
+</div></footer>
 </body></html>"""
 
 
@@ -146,7 +171,7 @@ def num(x, unit="", d=0) -> str:
 
 def index_page(pred: Optional[dict], report: dict) -> str:
     if not pred:
-        return "<p>No forecast yet. The first one is issued at 6:30am MT.</p>"
+        return "<p>No forecast yet. The first one is issued at 7:15am MT.</p>"
     d = date.fromisoformat(pred["target_date"])
     c = pred["context"]
     sr, nws, sn = c.get("snow_report", {}), c.get("nws", {}), c.get("snotel", {})
@@ -156,22 +181,24 @@ def index_page(pred: Optional[dict], report: dict) -> str:
         tile("SNOTEL 72h", num(sn.get("new_snow_72h"), '"'), f'24h {num(sn.get("new_snow_24h"), chr(34))} · SWE {num(sn.get("swe_24h"), chr(34), 2)}'),
         tile("NWS snow, lift hours", num(nws.get("snow_day_in"), '"', 1), f'overnight {num(nws.get("snow_overnight_in"), chr(34), 1)} · high {num(nws.get("temp_high_f"), "°F")}'),
         tile("Max gust (forecast)", num(nws.get("gust_max_mph"), " mph"), f'from the {nws.get("wind_dir", "–")} · Hidden Peak grid'),
-        tile("Avalanche danger", (av.get("overall") or "n/a").title() if av else "n/a", "UAC Salt Lake" if av else "UAC feed not connected yet"),
+        tile("Avalanche danger", (av.get("overall") or "n/a").title() if av else "n/a",
+             (f'UAC Salt Lake · {av["rating"]}/5 · {date.fromisoformat(av["date"]).strftime("%b %-d")}' if av else "no rating published")),
     ])
-    status = ("Preliminary: issued the afternoon before. Refreshed at 6:30am MT." if pred.get("preliminary")
+    status = ("Preliminary: issued the afternoon before. Refreshed at 7:15am MT." if pred.get("preliminary")
               else "Morning forecast.")
     m = report.get("models", {})
     chosen = report.get("chosen", "logit")
     honest = ""
     if m:
-        honest = (f'<p class="muted">Model trained on {pred["model"]["train_days"]} days of history. In a walk-forward backtest its Brier score was '
+        honest = (f'<p class="muted" style="margin-top:22px">Model trained on {pred["model"]["train_days"]} days of history. In a walk-forward backtest its Brier score was '
                   f'{m[chosen]["brier"]:.3f} vs {m["persistence"]["brier"]:.3f} for "same as yesterday" (lower is better). '
                   f'It mostly earns its keep on the days terrain <em>changes</em>. <a href="accuracy.html">See the scorecard</a>.</p>')
-    upd = "".join(f'<p class="muted"><b>Snowbird says:</b> {html.escape(sr["resort_update"])}</p>' for _ in [0] if sr.get("resort_update"))
+    upd = (f'<div class="update"><b class="cond">Snowbird says</b><p>{html.escape(sr["resort_update"])}</p>'
+           f'<span class="muted">Mountain report {html.escape(sr.get("published", ""))}</span></div>') if sr.get("resort_update") else ""
     cards = "".join(zone_card(z) for z in pred["zones"])
-    return f"""<div class="day"><h1 class="cond">{d.strftime('%A, %B %-d')}</h1>
+    return f"""{upd}<div class="day"><h1 class="cond">{d.strftime('%A, %B %-d')}</h1>
 <span class="muted">{status} Issued {fmt_time(pred['issued_at'])}</span></div>
-<div class="ctx">{tiles}</div>{upd}{honest}<div class="grid">{cards}</div>"""
+<div class="ctx">{tiles}</div><div class="grid">{cards}</div>{honest}"""
 
 
 def calib_svg(bins: List[dict]) -> str:
@@ -228,7 +255,7 @@ def accuracy_page(report: dict) -> str:
 <table><tr><th>Model</th><th class="n">Brier</th><th class="n">Log loss</th><th class="n">Hit rate</th><th class="n">Brier on change days ({n_change})</th></tr>{body}</table>
 <p class="muted"><b>Honest read:</b> terrain is open today if it was open yesterday most of the time, so "same as yesterday" is very hard to beat overall.
 The model is about even with it overall and clearly better on the days a zone flips (storms closing terrain, patrol re-opening it), which is the forecast worth having.
-History is one season of end-of-day snapshots, with no wind or avalanche data yet. Expect this to improve as our own logs grow.</p></section>""")
+History is one season of end-of-day snapshots, with no wind data yet. Expect this to improve as our own logs grow.</p></section>""")
         cal = report.get("calibration", {}).get(report.get("chosen"), [])
         if cal:
             trs = "".join(f'<tr><td>{b["bin"]}</td><td class="n">{b["predicted"]:.0%}</td><td class="n">{b["observed"]:.0%}</td><td class="n">{b["n"]}</td></tr>' for b in cal)
@@ -254,7 +281,8 @@ wind, temperature and the snowpack. RopeCast estimates, each morning, the chance
 Last season comes from nightly snapshots kept by the open-source <a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a> project.</li>
 <li><b>Snow:</b> NRCS SNOTEL Snowbird (#766), hourly: new snow over 12 to 72 hours, water content, settlement, temperatures.</li>
 <li><b>Forecast:</b> National Weather Service grid forecast for Hidden Peak: snow and gusts during lift hours.</li>
-<li><b>Coming soon:</b> Utah Avalanche Center danger ratings and ridge-top wind stations (both need free API keys).</li></ul></section>
+<li><b>Avalanche:</b> Utah Avalanche Center's Salt Lake danger rating (1-5), via the National Avalanche Center's public avalanche.org API, daily since Nov 2025.</li>
+<li><b>Coming soon:</b> ridge-top wind stations (needs a free API key).</li></ul></section>
 <section class="box"><h3 class="cond">Model</h3><p>About 200 runs are grouped into 13 zones that patrol tends to open together. A zone counts as open when enough of its runs are open.
 The model starts from "what was the zone doing yesterday" and learns how new snow, time since the last storm and time since the zone last opened change that.
 It is compared every day with two baselines: "same as yesterday" and a set of hand-written rules. "Drivers" on each card show which inputs moved the odds most,

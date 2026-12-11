@@ -70,6 +70,9 @@ ANCHOR_NAMES = ["open_yday", "open_yday x new snow 24h", "open_yday x new snow 2
                 "closed x days since 6in storm", "closed x log days since open", "closed x new snow 24h",
                 "closed x exposed tier", "closed x share open yday", "zone 30-day open rate",
                 "open_yday x temp max", "day of season"]
+# Avalanche danger (avy_danger) was tried here on 2026-12-10 and made the walk-forward Brier worse
+# (0.066 -> 0.075): with one season, danger is confounded with early season. The GBM still sees it.
+# Re-test once a second season of ratings exists.
 
 
 def anchor_features(X: pd.DataFrame) -> np.ndarray:

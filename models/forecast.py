@@ -14,6 +14,7 @@ from models.core import Calibrated, Persistence, Rules, fit_calibrated
 # Driver groups: features we swap to a "typical day" together, and how to say it in English.
 GROUPS = {
     "storm": ["new_snow_12h", "new_snow_24h", "new_snow_48h", "new_snow_72h", "swe_24h", "swe_72h", "density_24h"],
+    "avalanche": ["avy_danger"],
     "yesterday": ["open_yday", "frac_yday"],
     "since_open": ["days_since_open"],
     "since_storm": ["days_since_6in"],
@@ -28,6 +29,9 @@ def describe(group: str, r: pd.Series) -> str:
     f = lambda v, d=0: "?" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v:.{d}f}"
     if group == "storm":
         return f'{f(r.new_snow_24h)}" new snow in 24h ({f(r.new_snow_72h)}" in 72h)'
+    if group == "avalanche":
+        names = {1: "Low", 2: "Moderate", 3: "Considerable", 4: "High", 5: "Extreme"}
+        return f"Avalanche danger {names.get(int(r.avy_danger), '?')} ({int(r.avy_danger)}/5)" if r.avy_danger == r.avy_danger else "No avalanche rating"
     if group == "yesterday":
         if np.isnan(r.frac_yday):
             return "No status data for yesterday"

@@ -2,7 +2,7 @@
 
   SNOTEL Snowbird #766   free, no key       hourly depth / SWE / precip / temp
   NWS api.weather.gov    free, no key       gridpoint forecast at Hidden Peak (SLC 107,165)
-  UAC                    free API token     UAC_TOKEN env var; skipped when absent
+  avalanche.org          free, no key       UAC Salt Lake overall danger rating, daily + history
   Synoptic Data          free-tier token    SYNOPTIC_TOKEN env var; skipped when absent
 
 Every collector is idempotent: it merges by timestamp or overwrites one file per day.
@@ -16,7 +16,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
-from common import DATA, UTC, http_get, load_env, log, now_mt, now_utc, write_json
+from common import DATA, MT, UTC, http_get, load_env, log, now_mt, now_utc, write_json
 
 # --- SNOTEL ---------------------------------------------------------------
 SNOTEL_SITES = {"766:UT:SNTL": "snowbird"}  # add e.g. 628:UT:SNTL (Mill-D North) later if useful
@@ -103,24 +103,55 @@ def collect_nws() -> Optional[dict]:
     return snap
 
 
-# --- Utah Avalanche Center ----------------------------------------------
-UAC_URL = "https://utahavalanchecenter.org/forecast/salt-lake/json"
+# --- Avalanche danger (avalanche.org public API, no key) ----------------
+# The National Avalanche Center republishes every UAC forecast: one overall danger rating
+# per zone per day (1 low .. 5 extreme; 0/-1 = no rating). No danger rose or problem types.
+AVY_URL = "https://api.avalanche.org/v2/public/products"
+AVY_ZONE = "Salt Lake"
+AVY_PATH = DATA / "avalanche" / "uac_salt_lake.csv"
+AVY_FIELDS = ["date_mt", "published_utc", "danger_rating", "danger_text", "bottom_line"]
 
 
-def collect_uac() -> Optional[dict]:
-    """UAC's JSON feed now requires a (free) token: request at utahavalanchecenter.org/api-access."""
-    token = os.environ.get("UAC_TOKEN")
-    if not token:
-        log.info("UAC_TOKEN not set; skipping avalanche forecast")
-        return None
-    try:
-        # NOTE: confirm the token parameter name in the docs UAC sends with the token.
-        data = http_get(UAC_URL, params={"token": token}).json()
-    except Exception as e:
-        log.error("UAC forecast failed: %s", e)
-        return None
-    write_json(DATA / "avalanche" / f"{now_mt().date().isoformat()}.json", data)  # archive: past forecasts disappear
-    return data
+def read_avalanche() -> Dict[str, dict]:
+    if not AVY_PATH.exists():
+        return {}
+    with AVY_PATH.open() as f:
+        return {r["date_mt"]: r for r in csv.DictReader(f)}
+
+
+def collect_avalanche(start: Optional[date] = None) -> int:
+    """Merge UAC Salt Lake forecasts since `start` (default: 3 days before the newest stored)."""
+    have = read_avalanche()
+    if start is None:
+        start = (date.fromisoformat(max(have)) - timedelta(days=3)) if have else date(2025, 11, 1)
+    end = now_mt().date() + timedelta(days=1)
+    added = 0
+    chunk = start
+    while chunk < end:  # month-sized requests
+        stop = min(end, chunk + timedelta(days=31))
+        items = http_get(AVY_URL, params={"avalanche_center_id": "UAC", "date_start": chunk.isoformat(),
+                                          "date_end": stop.isoformat()}).json()
+        for it in items:
+            zones_ = [z.get("name") for z in it.get("forecast_zone") or []]
+            if it.get("product_type") != "forecast" or AVY_ZONE not in zones_ or not it.get("published_time"):
+                continue
+            pub = datetime.fromisoformat(it["published_time"])
+            row = {"date_mt": pub.astimezone(MT).date().isoformat(), "published_utc": pub.astimezone(UTC).isoformat(),
+                   "danger_rating": it.get("danger_rating"), "danger_text": it.get("danger_level_text") or "",
+                   "bottom_line": " ".join((it.get("bottom_line") or "").split())[:400]}
+            old = have.get(row["date_mt"])
+            if old is None or old["published_utc"] <= row["published_utc"]:  # latest issue of the day wins
+                added += old is None
+                have[row["date_mt"]] = {k: str(v) for k, v in row.items()}
+        chunk = stop
+    AVY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with AVY_PATH.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=AVY_FIELDS)
+        w.writeheader()
+        for k in sorted(have):
+            w.writerow(have[k])
+    log.info("avalanche: %d new days (%d total)", added, len(have))
+    return added
 
 
 # --- Synoptic / MesoWest ridge-top wind ---------------------------------
@@ -152,7 +183,7 @@ def collect_synoptic() -> Optional[dict]:
 
 def collect_all() -> None:
     load_env()
-    for fn in (collect_snotel, collect_nws, collect_uac, collect_synoptic):
+    for fn in (collect_snotel, collect_nws, collect_avalanche, collect_synoptic):
         try:
             fn()
         except Exception as e:  # one source failing must not stop the others
@@ -162,5 +193,6 @@ def collect_all() -> None:
 if __name__ == "__main__":
     if "--snotel-backfill" in sys.argv:
         collect_snotel(start=date(2025, 11, 1))
+        collect_avalanche(start=date(2025, 11, 1))
     else:
         collect_all()

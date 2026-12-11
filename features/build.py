@@ -11,16 +11,17 @@ from typing import Iterable, List, Optional
 import numpy as np
 import pandas as pd
 
-from collectors.weather import read_snotel
+from collectors.weather import read_avalanche, read_snotel
 from features.weather import days_since_storm, snow_features
 from features.zones import TIER_CODE, zones
 
 SNOW_COLS = ["new_snow_12h", "new_snow_24h", "new_snow_48h", "new_snow_72h", "swe_24h", "swe_72h",
              "density_24h", "settlement_72h", "base_depth", "temp_max_24h", "temp_min_24h", "days_since_6in"]
+AVY_COLS = ["avy_danger"]
 PERSIST_COLS = ["open_yday", "frac_yday", "days_since_open", "zone_open_rate_30d"]
 CAL_COLS = ["day_of_season", "weekend_or_holiday"]
 ZONE_COLS = ["zone_code", "tier_code"]
-FEATURES = SNOW_COLS + PERSIST_COLS + CAL_COLS + ZONE_COLS
+FEATURES = SNOW_COLS + AVY_COLS + PERSIST_COLS + CAL_COLS + ZONE_COLS
 
 HOLIDAYS = {(12, 24), (12, 25), (12, 26), (12, 31), (1, 1)}  # plus MLK / Presidents Day below
 
@@ -63,6 +64,22 @@ def weather_table(days: Iterable[date], sn: Optional[pd.DataFrame] = None,
     return pd.DataFrame.from_dict(out, orient="index")
 
 
+def avy_danger(day: date, asof: Optional[pd.Timestamp], avy: dict) -> float:
+    """UAC Salt Lake danger (1-5) for `day`: that morning's forecast if it was out by `asof`,
+    else the previous day's. Training rows (asof=None) use that morning's forecast."""
+    def rating(d: date) -> float:
+        r = avy.get(d.isoformat())
+        try:
+            v = float(r["danger_rating"]) if r else float("nan")
+        except ValueError:
+            return float("nan")
+        return v if v >= 1 else float("nan")  # 0 / -1 = no rating
+    r = avy.get(day.isoformat())
+    if r and (asof is None or pd.Timestamp(r["published_utc"]) <= asof):
+        return rating(day)
+    return rating(day - timedelta(days=1))
+
+
 def persistence_features(labels: pd.DataFrame, day: date, zone: str) -> dict:
     """What the zone did before `day`. Uses only labels from earlier days."""
     z = labels[(labels.zone == zone)]
@@ -86,11 +103,13 @@ def persistence_features(labels: pd.DataFrame, day: date, zone: str) -> dict:
 def feature_rows(labels: pd.DataFrame, days: List[date], sn: Optional[pd.DataFrame] = None,
                  asof: Optional[pd.Timestamp] = None) -> pd.DataFrame:
     wx = weather_table(days, sn, asof)
+    avy = read_avalanche()
     zlist = list(zones())
     rows = []
     for d in days:
         for i, zid in enumerate(zlist):
             r = {"date": d.isoformat(), "zone": zid, **wx.loc[d].to_dict(), **persistence_features(labels, d, zid)}
+            r["avy_danger"] = avy_danger(d, asof, avy)
             r["day_of_season"] = float((d - season_start(d)).days)
             r["weekend_or_holiday"] = float(d.weekday() >= 5 or is_holiday(d))
             r["zone_code"] = float(i)
