@@ -74,12 +74,51 @@ def uac_summary(day: date) -> Optional[dict]:
     return None
 
 
+MINOR_LIFTS = ("Conveyor", "Tunnel", "Carpet")
+
+
+def lift_schedule_changes() -> list:
+    """Lifts whose evening schedule differs from this morning: e.g. closed at 7am, opened 12:02pm, scheduled tomorrow."""
+    from collectors.lifts_backfill import norm, read as read_lifts
+    today = now_mt().date()
+    t = read_lifts().get(today.isoformat(), {})
+    out = []
+    for name, st in lift_status().items():
+        if any(m in name for m in MINOR_LIFTS):
+            continue
+        h = t.get(name) or {}
+        morning, st = h.get("sched_6am"), norm(st)
+        if morning == "closed" and st in ("expected", "open"):
+            out.append({"lift": name, "from": "closed", "to": st, "opened_today": h.get("first_open")})
+        elif morning in ("expected", "open") and st == "closed":
+            out.append({"lift": name, "from": morning, "to": "closed", "opened_today": h.get("first_open")})
+    return out
+
+
+def recent_lift_delays(days: int = 3) -> list:
+    """Main lifts that started late or went on hold in the last few days (from the 15-min lift log)."""
+    from collectors.lifts_backfill import read as read_lifts
+    from models.timing import is_late
+    hist = read_lifts()
+    today = now_mt().date()
+    out = []
+    for i in range(days):
+        d = (today - timedelta(days=i)).isoformat()
+        for name, h in (hist.get(d) or {}).items():
+            if any(m in name for m in MINOR_LIFTS) or not h.get("first_open"):
+                continue
+            if is_late(h["first_open"]) or h.get("on_hold"):
+                out.append({"date": d, "lift": name, "first_open": h["first_open"], "on_hold": h.get("on_hold", False)})
+    return sorted(out, key=lambda r: (r["date"], r["first_open"]), reverse=True)
+
+
 def predict(day: Optional[date] = None) -> dict:
     day = day or target_day()
     weather.collect_all()
     try:
-        from collectors import backfill
-        backfill.run()  # ski-run-scraper nightly snapshot: fallback label when our own polls have gaps
+        from collectors import backfill, lifts_backfill
+        backfill.run()
+        lifts_backfill.run()  # ski-run-scraper nightly snapshot: fallback label when our own polls have gaps
     except Exception as e:
         log.error("backfill refresh failed: %s", e)
     nws = read_json(DATA / "weather" / "nws" / f"{now_mt().date().isoformat()}.json") or {}
@@ -98,8 +137,19 @@ def predict(day: Optional[date] = None) -> dict:
         z["recent"] = recent.get(z["zone"], {"runs": [], "zone_opened": None})
         z["open_now_frac"] = round(current.get(z["zone"], 0.0), 2)
         z["access_lift_status"] = lifts.get(z["access_lift"])
+    try:
+        from models.runs import outlook
+        runs_out = outlook(zones_out, now_mt().date())
+    except Exception as e:
+        log.error("run outlook failed: %s", e)
+        runs_out = []
+    # yesterday-evening vs now lift schedule: a lift newly scheduled is the clearest public signal
+    lift_changes = lift_schedule_changes()
     pred = {
         "target_date": day.isoformat(),
+        "runs": runs_out[:40],
+        "lift_changes": lift_changes,
+        "lift_delays": recent_lift_delays(),
         "issued_at": now_utc().isoformat(timespec="seconds"),
         "preliminary": day > now_mt().date(),
         "model": {"kind": kind, "train_days": int(train.date.nunique()), "train_rows": int(len(train))},

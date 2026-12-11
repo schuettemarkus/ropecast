@@ -139,7 +139,7 @@ zones:
   peruvian_lower:
     name: Chip's & Lower Peruvian
     tier: lower
-    access_lift: Peruvian
+    access_lift: Aerial Tram  # Peruvian chair is often closed early season while this zone is open via the Tram
     open_fraction: 0.5
     runs:
       - Chickadee

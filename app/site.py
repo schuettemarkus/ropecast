@@ -82,6 +82,7 @@ main{padding-top:4px}
 .b-likely{color:var(--cyan-d);border-color:#8fd0ea;background:#eef8fc}
 .b-maybe{color:#6b5300;border-color:#e6cf86;background:#fdf8e7}
 .b-risk{color:#a3352a;border-color:#e8a79f;background:#fdf0ee}
+.runs td .muted{font-size:12px}.runs td{vertical-align:top}
 .recent{font-size:13px;color:var(--ink2);margin-top:6px}
 .news{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
 .news h4{margin:0 0 6px;font-size:15px}.news ul{margin:0;padding-left:18px;font-size:14px}.news li{margin:2px 0}
@@ -216,6 +217,40 @@ def recent_line(z: dict) -> str:
     return f'<div class="recent">Newly open: {html.escape(", ".join(runs[:4]))}{more}</div>'
 
 
+def fmt_hhmm(t: Optional[str]) -> str:
+    if not t:
+        return ""
+    h, m = int(t[:2]), int(t[3:5])
+    return f"{(h - 1) % 12 + 1}:{m:02d}{'am' if h < 12 else 'pm'}"
+
+
+def approx(p: float) -> str:
+    """Run-level odds are rough (see How it works), so show coarse wording, not 2-digit precision."""
+    return "good chance" if p >= 0.5 else ("decent chance" if p >= 0.3 else ("possible" if p >= 0.15 else "long shot"))
+
+
+def runs_box(pred: dict, d: date, today: date) -> str:
+    runs = [r for r in pred.get("runs") or [] if r["p_open"] >= 0.12][:12]
+    day_word = "tomorrow" if d > today else "today"
+    if not runs:
+        return (f'<section class="box runs"><h3 class="cond">Runs to watch {day_word}</h3>'
+                f'<p class="muted">No closed run stands out. Closed runs mostly stay closed on quiet days.</p></section>')
+    sched_badge = ' <span class="badge b-likely">lift scheduled</span>'
+    rows = "".join(
+        f'<tr><td><b>{html.escape(r["name"])}</b>{sched_badge if r.get("lift_scheduled") and r["p_open"] >= 0.3 else ""}'
+        f'<div class="muted">{html.escape(r["why"])}</div></td>'
+        f'<td>{html.escape(zones_name(r["zone"]))}</td><td class="n">~{round(r["p_open"] * 100)}%</td><td>{approx(r["p_open"])}</td></tr>'
+        for r in runs)
+    return (f'<section class="box runs"><h3 class="cond">Runs to watch {day_word}</h3>'
+            f'<p class="muted">Closed runs most likely to open {day_word}, ranked. Run-level odds are rough: the ranking held up on last season, '
+            f'the exact percentages less so.</p><table><tr><th>Run</th><th>Zone</th><th class="n">Odds</th><th></th></tr>{rows}</table></section>')
+
+
+def zones_name(z: str) -> str:
+    from features.zones import zones
+    return zones()[z]["name"]
+
+
 def news_box(pred: dict, d: date, today: date) -> str:
     """'Recently opened' and 'Expected tomorrow' summary above the cards."""
     day_word = "tomorrow" if d > today else "today"
@@ -231,9 +266,22 @@ def news_box(pred: dict, d: date, today: date) -> str:
               if (z.get("inputs") or {}).get("open_yday") != 1 and z["p_open"] >= 0.25]
     if not likely:
         likely = [f"<li>No closed zone looks likely to open {day_word}</li>"]
+    for ch in pred.get("lift_changes") or []:
+        if ch["to"] in ("expected", "open"):
+            how = (f'closed this morning, opened {fmt_hhmm(ch["opened_today"])}, now scheduled to run'
+                   if ch.get("opened_today") else "closed this morning, now scheduled to run")
+        else:
+            how = "ran this morning, now not scheduled"
+        likely.insert(0, f'<li><b>{html.escape(ch["lift"])} lift</b>: {how}</li>')
     lifts = [n for n, st in (pred["context"].get("lifts") or {}).items() if st == "expected"]
     if lifts:
         likely.append(f'<li>Lifts scheduled: {html.escape(", ".join(lifts))}</li>')
+    groups: dict = {}
+    for dl in pred.get("lift_delays") or []:
+        groups.setdefault((dl["date"], dl["first_open"], bool(dl.get("on_hold"))), []).append(dl["lift"])
+    for (dd, t, hold), names in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1]), reverse=True)[:4]:
+        what = "on hold until" if hold else "late start,"
+        opened.append(f'<li><b>{html.escape(", ".join(sorted(names)))}</b>: {what} {fmt_hhmm(t)} ({rel_day(dd, today)})</li>')
     return (f'<div class="news"><div class="tile"><h4 class="cond">Recently opened</h4>'
             f'<ul>{"".join(opened) or "<li>Nothing new in the last 3 days</li>"}</ul></div>'
             f'<div class="tile"><h4 class="cond">Expected {day_word}</h4><ul>{"".join(likely)}</ul></div></div>')
@@ -253,7 +301,7 @@ def zone_card(z: dict, target: Optional[date] = None, today: Optional[date] = No
 <div class="pct cond">{pct_text(p)}<small>chance {round(z.get('open_fraction', 0.5) * 100)}%+ of runs open</small></div></div>
 {zone_badges(z, target, today)}{recent_line(z)}
 <div class="bar" role="img" aria-label="{round(p * 100)} percent"><i style="width:{max(2, round(p * 100))}%"></i></div>
-<div class="meta"><span><b>Window:</b> {e(z['window']['label'])}{f" ({round(z['window']['p_by_11am'] * 100)}% by 11am)" if z['window'].get('p_by_11am') is not None else ""}</span>
+<div class="meta"><span><b>Window:</b> {e(z['window']['label'])}{f" ({round(z['window']['p_late'] * 100)}% chance of a late start)" if z['window'].get('p_late') is not None else ""}</span>
 <span>{lift_dot(lift)}{e(z['access_lift'])}: {e(lift)}</span><span>Open now: {round(z.get('open_now_frac', 0) * 100)}% of runs</span></div>
 <ul class="drv">{drivers or '<li><span class="ar"></span><span>No strong signals: typical day for this zone</span></li>'}</ul>
 <div class="base">Baselines: yesterday-carries-over {round(z['p_persistence'] * 100)}% · rules {round(z['p_rules'] * 100)}%</div>
@@ -301,7 +349,7 @@ def index_page(pred: Optional[dict], report: dict) -> str:
     news = news_box(pred, d, today)
     return f"""{upd}<div class="day"><h1 class="cond">{d.strftime('%A, %B %-d')}</h1>
 <span class="muted">{status} Issued {fmt_time(pred['issued_at'])}</span></div>
-<div class="ctx">{tiles}</div>{news}<div class="grid">{cards}</div>{honest}"""
+<div class="ctx">{tiles}</div>{news}{runs_box(pred, d, today)}<div class="grid">{cards}</div>{honest}"""
 
 
 def calib_svg(bins: List[dict]) -> str:
@@ -393,8 +441,17 @@ Open-Meteo also archives its past forecasts, so the models learn from the same k
 The model starts from "what was the zone doing yesterday" and learns how new snow, time since the last storm and time since the zone last opened change that.
 It is compared every day with two baselines: "same as yesterday" and a set of hand-written rules. "Drivers" on each card show which inputs moved the odds most,
 measured by resetting each input to a typical day and checking how much the forecast changes.</p>
-<p>The opening window is a second model. It is trained on the opening times in our own log and learns how overnight wind, new snow and snow during lift hours delay each kind of terrain.
-It switches on by itself once 15+ days of opening times are logged. Until then a simple stated rule uses the same inputs.</p></section>
+<p><b>Opening window.</b> Lift status has been logged every 15 minutes since January 2026, so we know when lifts actually started.
+After removing polling gaps (which faked most "late starts"), only 8 days in 132 had a genuinely late lift start.
+Overnight gusts over 40 mph meant a late start 13% of the time vs 0.5% on calm nights. New snow showed no lift delay:
+lifts spin on time after storms, and it is the <em>terrain</em> that stays roped, which lift data can't see.
+For now the window shows the plain historical rate for similar overnight wind. A delay model switches on after 20 genuinely late days,
+and our own 15-minute terrain log will add real rope-drop times.</p>
+<p><b>Runs to watch.</b> For each closed run: if its zone is open, how often that run reopened the next night in past seasons
+(pulled toward the zone average, then calibrated). If its zone is closed: the zone's odds times how often the run is open when its zone is.
+The ranking held up on last season. The percentages drift through a season, so they are shown as rough odds.</p>
+<p><b>Lift schedule.</b> Every evening Snowbird marks the next day's lifts "expected". A lift that was closed this morning and is now scheduled is shown at the top.
+It did not improve the zone odds in testing (too few such days so far), so it is shown as information, not built into the odds.</p></section>
 <section class="box"><h3 class="cond">Feedback wanted</h3><p>Are the zones grouped the way patrol actually opens terrain? Do the odds match your gut? <a class="btn" href="FEEDBACK">Tell me</a></p></section>"""
 
 

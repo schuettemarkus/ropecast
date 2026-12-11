@@ -63,12 +63,13 @@ def backfill_labels() -> pd.DataFrame:
             if z:
                 seen[z] += 1
         for zid, z in zones().items():
-            # The 2026-27 snapshots omit ~50 runs. A zone missing >10% of its runs gets no label:
-            # comparing a subset's share with our full log invents openings and closings.
-            if seen[zid] < MIN_COVERAGE * sizes[zid]:
-                continue
+            # The 2026-27 snapshots omit ~50 runs. A zone missing >10% of its runs is marked partial:
+            # usable as "yesterday's state" (better than unknown), never as a training target,
+            # because comparing a subset's share with our full log invents openings and closings.
+            partial = seen[zid] < MIN_COVERAGE * sizes[zid]
             rows.append({"date": day, "zone": zid, "frac_close": fr[zid], "frac_max": fr[zid],
-                         "opened": fr[zid] >= z["open_fraction"], "first_open": None, "source": "backfill"})
+                         "opened": fr[zid] >= z["open_fraction"], "first_open": None,
+                         "source": "backfill-partial" if partial else "backfill"})
     return pd.DataFrame(rows)
 
 

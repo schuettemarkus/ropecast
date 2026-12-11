@@ -14,6 +14,15 @@ import pandas as pd
 from collectors.weather import read_avalanche, read_openmeteo, read_snotel
 from features.weather import days_since_storm, om_features, snow_features
 from features.zones import TIER_CODE, zones
+from common import DATA, read_json
+
+LIFT_SCHED = {"expected": 1.0, "open": 1.0, "on_hold": 0.5, "closed": 0.0}
+
+
+def live_lift_sched() -> dict:
+    """Current status of every lift. After close, "expected" = scheduled tomorrow; before 8:45am = today."""
+    latest = read_json(DATA / "status" / "latest.json", {})
+    return {l["name"]: l["status"] for l in latest.get("lifts", {}).values()}
 
 SNOW_COLS = ["new_snow_12h", "new_snow_24h", "new_snow_48h", "new_snow_72h", "swe_24h", "swe_72h",
              "density_24h", "settlement_72h", "base_depth", "temp_max_24h", "temp_min_24h", "days_since_6in"]
@@ -102,8 +111,11 @@ def persistence_features(labels: pd.DataFrame, day: date, zone: str) -> dict:
     zd = z.assign(d=pd.to_datetime(z.date).dt.date).sort_values("d")
     last = zd.iloc[-1]
     gap = (day - last.d).days
-    recent = zd[zd.d >= day - timedelta(days=30)]
-    opened = zd[zd.opened.astype(bool)]
+    # Partial snapshots (subset of runs) may stand in for yesterday's state, but their open/closed
+    # call is unreliable, so they never count toward "last opened" or the 30-day open rate.
+    full = zd[zd.source != "backfill-partial"] if "source" in zd else zd
+    recent = full[full.d >= day - timedelta(days=30)]
+    opened = full[full.opened.astype(bool)]
     return {
         # yesterday's state, if we know it within 3 days (lifts can be on hold, data can have gaps)
         "open_yday": float(last.frac_close >= zones()[zone]["open_fraction"]) if gap <= 3 else np.nan,
@@ -117,12 +129,21 @@ def feature_rows(labels: pd.DataFrame, days: List[date], sn: Optional[pd.DataFra
                  asof: Optional[pd.Timestamp] = None) -> pd.DataFrame:
     wx = weather_table(days, sn, asof)
     avy = read_avalanche()
+    from collectors.lifts_backfill import read as read_lifts
+    lifts_hist = read_lifts()
+    live_lifts = live_lift_sched() if asof is not None else {}
     zlist = list(zones())
     rows = []
     for d in days:
         for i, zid in enumerate(zlist):
             r = {"date": d.isoformat(), "zone": zid, **wx.loc[d].to_dict(), **persistence_features(labels, d, zid)}
             r["avy_danger"] = avy_danger(d, asof, avy)
+            lift = zones()[zid]["access_lift"]
+            hist = (lifts_hist.get(d.isoformat()) or {}).get(lift) or {}
+            # Prediction rows read the live schedule; training rows the recorded pre-opening status.
+            st = live_lifts.get(lift) if asof is not None and lift in live_lifts else hist.get("sched_6am")
+            r["lift_sched"] = LIFT_SCHED.get((st or "").lower(), np.nan)
+            r["lift_first_open"] = hist.get("first_open")
             r["day_of_season"] = float((d - season_start(d)).days)
             r["weekend_or_holiday"] = float(d.weekday() >= 5 or is_holiday(d))
             r["zone_code"] = float(i)
@@ -134,5 +155,6 @@ def feature_rows(labels: pd.DataFrame, days: List[date], sn: Optional[pd.DataFra
 def training_table(labels: pd.DataFrame, sn: Optional[pd.DataFrame] = None) -> pd.DataFrame:
     days = sorted({date.fromisoformat(d) for d in labels.date})
     X = feature_rows(labels, days, sn)
-    y = labels[["date", "zone", "opened", "first_open", "source"]]
+    y = labels[labels.source != "backfill-partial"][["date", "zone", "opened", "first_open", "source"]]
+    # lift_first_open is a LABEL for the delay model, never a feature
     return X.merge(y, on=["date", "zone"], how="inner")

@@ -1,75 +1,115 @@
-"""When does a zone open? A model over our own logged opening times.
+"""Will terrain open late? Delay odds learned from when lifts actually started spinning.
 
-Why this exists: whether a zone opens at all is mostly "same as yesterday". Weather mostly
-decides WHEN it opens (storm and wind delays), and end-of-day history cannot see that.
-Our 15-minute status log records each zone's first-open time, and this model learns from it.
+Why: whether a zone opens is mostly "same as yesterday"; weather mostly decides WHEN.
+ski-run-scraper logged every lift's status every 15-40 min since 2026-01-09, and our poller
+logs every 15 min. A zone's access lift starting late is a rope-drop delay we can see.
 
-It switches itself on once the log holds enough opening times (MIN_DAYS distinct days and at
-least two different buckets); until then forecasts use the stated heuristic in models/forecast.py.
+Label: access lift first seen Open after 9:45am MT, AND seen not-open after 9:45 (polling gaps
+otherwise fake late starts: before that guard, ~70% of "late" labels were gaps).
+
+What the cleaned history says (2026-12-10): only 8 genuinely late days in 132. Overnight gusts
+>40 mph -> 13% late vs 0.5% on calm nights; new snow showed NO lift delay (lifts spin on time
+after storms; it is the terrain that stays roped, which lift data cannot see). With 8 events a
+model does not beat the base rate, so:
+  * DelayModel switches on only after MIN_LATE_DAYS distinct late days
+  * until then, EmpiricalDelay reports the plain historical rate for similar overnight wind
 """
 from __future__ import annotations
 
-from typing import Dict, List, Optional
+from typing import List
 
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
-BUCKETS = ["At lifts-up (~9am)", "Mid-morning (by 11am)", "Midday (11am–1pm)", "Afternoon (after 1pm)"]
-EDGES_MIN = [9 * 60 + 15, 11 * 60, 13 * 60]  # first-open time boundaries, minutes after midnight MT
-MIN_DAYS = 15
-MIN_ROWS = 40
+LATE_AFTER_MIN = 9 * 60 + 45
+MIN_DAYS = 30
+MIN_LATE_DAYS = 20
+GUST_BINS = [0, 20, 30, 40, 200]
+WINDOWS = ["At lifts-up (~9am)", "Possible delay (9:45–11am)", "Likely delayed (late morning or later)"]
 
 
-def bucket(first_open: str) -> int:
-    m = int(first_open[:2]) * 60 + int(first_open[3:5])
-    return int(np.searchsorted(EDGES_MIN, m, side="left"))  # boundaries inclusive: 11:00 is "by 11am"
+def is_late(first_open: str) -> int:
+    return int(int(first_open[:2]) * 60 + int(first_open[3:5]) > LATE_AFTER_MIN)
 
 
 def design(X: pd.DataFrame) -> np.ndarray:
-    tier = X["tier_code"].values.astype(int)
-    f = lambda k, v: X[k].fillna(v).values if k in X else np.full(len(X), v)
+    f = lambda k, v: X[k].fillna(v).values if k in X else np.full(len(X), float(v))
+    ns24 = f("new_snow_24h", 0)
     return np.column_stack([
-        np.eye(4)[tier],                                   # lower / mid / upper / steep
-        np.minimum(f("new_snow_24h", 0), 30) / 10,
-        np.minimum(f("new_snow_12h", 0), 20) / 10,
-        f("om_gust_night", 25) / 10,
-        f("om_snow_night", 0), f("om_snow_day", 0),
-        f("open_yday", 0),
-        (np.minimum(f("days_since_6in", 10), 10) <= 1).astype(float),
+        np.clip(f("om_gust_night", 25) - 25, 0, None) / 10,   # overnight wind loading
+        np.minimum(ns24, 30) / 10, (ns24 >= 12).astype(float),  # storm size, big-storm step
+        f("om_snow_night", 0), f("om_snow_day", 0),           # still snowing?
+        (X["tier_code"].values >= 2).astype(float),            # upper / steep terrain
         np.clip(f("avy_danger", 2) - 2, -1, 3),
     ])
 
 
-class TimingModel:
-    def __init__(self) -> None:
-        self.model: Optional[LogisticRegression] = None
-        self.classes: List[int] = []
-        self.n_days = 0
-        self.n_rows = 0
+def labels(train: pd.DataFrame) -> pd.DataFrame:
+    """Rows where the zone opened and its access lift's first-open time (or our zone time) is known."""
+    d = train[train["opened"].astype(bool)].copy()
+    t = d["first_open"].where(d.get("source", "") == "live") if "first_open" in d else None
+    d["t_open"] = t.fillna(d["lift_first_open"]) if t is not None else d["lift_first_open"]
+    d = d[d["t_open"].astype(str).str.match(r"^\d\d:\d\d$")]
+    d["late"] = d["t_open"].map(is_late)
+    return d
 
-    def fit(self, train: pd.DataFrame) -> "TimingModel":
-        """train: feature rows with `first_open` (HH:MM) from live labels of days the zone opened."""
-        d = train[train["first_open"].notna() & (train["source"] == "live")] if "source" in train else train
-        d = d[d["first_open"].astype(str).str.match(r"^\d\d:\d\d$")]
-        self.n_days, self.n_rows = int(d["date"].nunique()), len(d)
-        if self.n_days < MIN_DAYS or self.n_rows < MIN_ROWS:
+
+class DelayModel:
+    def __init__(self) -> None:
+        self.model = None
+        self.n_days = 0
+        self.base_rate = float("nan")
+
+    def fit(self, train: pd.DataFrame) -> "DelayModel":
+        d = labels(train) if "lift_first_open" in train else pd.DataFrame()
+        self.n_days = int(d["date"].nunique()) if len(d) else 0
+        late_days = int(d[d["late"] == 1]["date"].nunique()) if len(d) else 0
+        if self.n_days < MIN_DAYS or late_days < MIN_LATE_DAYS:
             return self
-        y = d["first_open"].map(bucket).values
-        if len(set(y)) < 2:
-            return self
-        self.model = LogisticRegression(C=0.5, max_iter=3000).fit(design(d), y)
-        self.classes = list(self.model.classes_)
+        self.base_rate = float(d["late"].mean())
+        # strong regularisation won the backtest (C=0.1 beat 0.3 and 1.0)
+        self.model = LogisticRegression(C=0.1, max_iter=3000).fit(design(d), d["late"].values)
         return self
 
     @property
     def active(self) -> bool:
         return self.model is not None
 
-    def predict(self, X: pd.DataFrame) -> List[Dict[str, float]]:
-        P = self.model.predict_proba(design(X))
-        out = []
-        for row in P:
-            probs = {BUCKETS[c]: float(p) for c, p in zip(self.classes, row)}
-            out.append({b: round(probs.get(b, 0.0), 3) for b in BUCKETS})
-        return out
+    def p_late(self, X: pd.DataFrame) -> List[float]:
+        return [round(float(p), 3) for p in self.model.predict_proba(design(X))[:, 1]]
+
+
+def window_for(p_late: float) -> str:
+    return WINDOWS[0] if p_late < 0.3 else (WINDOWS[1] if p_late < 0.55 else WINDOWS[2])
+
+
+class EmpiricalDelay:
+    """Plain historical late-start rate for mornings with similar overnight gusts (no model)."""
+
+    def __init__(self) -> None:
+        self.table: List[tuple] = []  # (lo, hi, late, n)
+
+    def fit(self, train: pd.DataFrame) -> "EmpiricalDelay":
+        d = labels(train) if "lift_first_open" in train else pd.DataFrame()
+        if d.empty:
+            return self
+        g = d["om_gust_night"]
+        for lo, hi in zip(GUST_BINS, GUST_BINS[1:]):
+            m = (g > lo) & (g <= hi)
+            self.table.append((lo, hi, int(d.loc[m, "late"].sum()), int(m.sum())))
+        return self
+
+    @property
+    def active(self) -> bool:
+        return bool(self.table)
+
+    def lookup(self, gust: float) -> dict:
+        if gust != gust:  # NaN
+            late, n = sum(t[2] for t in self.table), sum(t[3] for t in self.table)
+            return {"p_late": round((late + 0.5) / (n + 1), 3), "late": late, "n": n, "bin": "all mornings"}
+        for lo, hi, late, n in self.table:
+            if lo < gust <= hi:
+                label = f"overnight gusts {lo}-{hi} mph" if hi < 200 else f"overnight gusts over {lo} mph"
+                return {"p_late": round((late + 0.5) / (n + 1), 3), "late": late, "n": n, "bin": label}
+        return {"p_late": 0.0, "late": 0, "n": 0, "bin": "-"}

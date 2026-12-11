@@ -10,7 +10,7 @@ import pandas as pd
 from features.build import FEATURES
 from features.zones import zones
 from models.core import Calibrated, Persistence, Rules, fit_calibrated
-from models.timing import BUCKETS, MIN_DAYS, TimingModel
+from models.timing import WINDOWS, DelayModel, EmpiricalDelay, window_for
 
 # Driver groups: features we swap to a "typical day" together, and how to say it in English.
 GROUPS = {
@@ -73,32 +73,24 @@ def drivers(model: Calibrated, X: pd.DataFrame, typical: Dict[str, float], top: 
 
 
 def opening_window(p: float, tier: str, r: pd.Series, gust_mph: Optional[float],
-                   timing: Optional[TimingModel] = None, probs: Optional[Dict[str, float]] = None) -> dict:
-    """Expected opening window: the timing model once it is trained on our own log, else a stated heuristic."""
+                   delay: Optional[DelayModel] = None, p_late: Optional[float] = None,
+                   emp: Optional[EmpiricalDelay] = None) -> dict:
+    """Expected opening window, from the delay model (trained on logged lift openings)."""
     if p < 0.15:
         return {"label": "Unlikely today", "method": "-"}
-    if timing is not None and timing.active and probs:
-        best = max(probs, key=probs.get)
-        early = probs[BUCKETS[0]] + probs[BUCKETS[1]]
-        return {"label": best, "method": f"timing model ({timing.n_days} logged days)",
-                "p_by_11am": round(early, 2), "probs": probs}
+    if delay is not None and delay.active and p_late is not None:
+        return {"label": window_for(p_late), "p_late": p_late,
+                "method": f"delay model ({delay.n_days} days of logged lift openings)"}
+    if emp is not None and emp.active:
+        e = emp.lookup(r.get("om_gust_night", float("nan")))
+        return {"label": window_for(e["p_late"]), "p_late": e["p_late"],
+                "method": f"history: {e['late']} of {e['n']} mornings with {e['bin']} started late"}
+    # fallback rule (no lift history available)
     num = lambda v, d=0.0: d if v is None or (isinstance(v, float) and np.isnan(v)) else float(v)
-    ns = num(r.get("new_snow_24h"))
-    # Overnight model gusts are what the timing model will learn from; NWS gust is the fallback.
-    gust = r.get("om_gust_night")
-    gust = num(gust, num(gust_mph))
-    snow_day = num(r.get("om_snow_day"))
-    exposed = tier in ("upper", "steep")
-    windy = gust >= 40
-    if r.open_yday == 1 and ns < 4 and not windy and snow_day < 1:
-        lab = BUCKETS[0]
-    elif ns >= 12 or (exposed and (ns >= 6 or windy)):
-        lab = BUCKETS[3] if exposed and (ns >= 12 or gust >= 50) else BUCKETS[2]
-    elif ns >= 4 or windy or snow_day >= 1 or r.open_yday != 1:
-        lab = BUCKETS[2] if exposed else BUCKETS[1]
-    else:
-        lab = BUCKETS[0]
-    return {"label": lab, "method": f"heuristic until the log has {MIN_DAYS}+ days of opening times"}
+    ns, gust = num(r.get("new_snow_24h")), num(r.get("om_gust_night"), num(gust_mph))
+    late = ns >= 12 or gust >= 40 or (tier in ("upper", "steep") and ns >= 6)
+    return {"label": WINDOWS[2] if late else (WINDOWS[1] if ns >= 4 or gust >= 30 else WINDOWS[0]),
+            "method": "rule (no lift history)"}
 
 
 def forecast(train_df: pd.DataFrame, today_X: pd.DataFrame, kind: str, gust_mph: Optional[float]) -> List[dict]:
@@ -113,8 +105,9 @@ def forecast(train_df: pd.DataFrame, today_X: pd.DataFrame, kind: str, gust_mph:
     # yesterday's state is binary; reset it to the average so both open and closed zones show its pull
     typical["open_yday"], typical["frac_yday"] = float(train_df.open_yday.mean()), float(train_df.frac_yday.mean())
     drv = drivers(model, today_X, typical)
-    timing = TimingModel().fit(train_df)
-    tprobs = timing.predict(today_X) if timing.active else [None] * len(today_X)
+    delay = DelayModel().fit(train_df)
+    emp = EmpiricalDelay().fit(train_df)
+    plate = delay.p_late(today_X) if delay.active else [None] * len(today_X)
     out = []
     for i, (_, r) in enumerate(today_X.iterrows()):
         z = zones()[r.zone]
@@ -122,7 +115,7 @@ def forecast(train_df: pd.DataFrame, today_X: pd.DataFrame, kind: str, gust_mph:
             "zone": r.zone, "name": z["name"], "tier": z["tier"], "access_lift": z["access_lift"],
             "open_fraction": z["open_fraction"],
             "p_open": round(float(p[i]), 3), "p_persistence": round(float(p_persist[i]), 3),
-            "p_rules": round(float(p_rules[i]), 3), "window": opening_window(float(p[i]), z["tier"], r, gust_mph, timing, tprobs[i]),
+            "p_rules": round(float(p_rules[i]), 3), "window": opening_window(float(p[i]), z["tier"], r, gust_mph, delay, plate[i], emp),
             "drivers": drv[i],
             "inputs": {k: (None if pd.isna(r[k]) else round(float(r[k]), 2)) for k in FEATURES},
         })
