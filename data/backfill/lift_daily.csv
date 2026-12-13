@@ -1847,3 +1847,17 @@ date,lift,sched_6am,first_open,on_hold,n_obs,source
 2026-12-11,Peruvian,closed,,False,89,ski-run-scraper
 2026-12-11,Peruvian Tunnel,closed,,False,89,ski-run-scraper
 2026-12-11,Wilbere,expected,09:02,False,89,ski-run-scraper
+2026-12-12,Aerial Tram,expected,09:02,False,83,ski-run-scraper
+2026-12-12,Baby Thunder,closed,,False,83,ski-run-scraper
+2026-12-12,Baby Thunder Conveyor,closed,,False,83,ski-run-scraper
+2026-12-12,Baldy,closed,,False,83,ski-run-scraper
+2026-12-12,Chickadee,expected,09:02,False,83,ski-run-scraper
+2026-12-12,Chickadee Conveyor,expected,09:02,False,83,ski-run-scraper
+2026-12-12,Gad 2,closed,,False,83,ski-run-scraper
+2026-12-12,Gadzoom,expected,09:02,False,83,ski-run-scraper
+2026-12-12,Little Cloud,expected,09:02,False,83,ski-run-scraper
+2026-12-12,Mid-Gad,closed,,False,83,ski-run-scraper
+2026-12-12,Mineral Basin,expected,,True,83,ski-run-scraper
+2026-12-12,Peruvian,closed,,False,83,ski-run-scraper
+2026-12-12,Peruvian Tunnel,closed,,False,83,ski-run-scraper
+2026-12-12,Wilbere,expected,09:02,False,83,ski-run-scraper
