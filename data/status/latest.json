@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-11T00:36:53+00:00",
+ "changed_at": "2026-12-16T20:38:04+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "Closed",
@@ -14,22 +14,22 @@
    "status": "closed"
   },
   "gad-valley/gad-2": {
-   "hours": "Closed",
+   "hours": "9 am - 4 pm",
    "name": "Gad 2",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/gadzoom": {
    "hours": "9 am - 4 pm",
    "name": "Gadzoom",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/little-cloud": {
    "hours": "9 am - 3:45 pm",
    "name": "Little Cloud",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/mid-gad": {
    "hours": "Closed",
@@ -41,7 +41,7 @@
    "hours": "9 am - 4:30 pm",
    "name": "Wilbere",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/baldy": {
    "hours": "Closed",
@@ -50,10 +50,10 @@
    "status": "closed"
   },
   "mineral-basin/mineral-basin": {
-   "hours": "9 am - 3:30pm",
+   "hours": "9 am - 3:30 pm",
    "name": "Mineral Basin",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/peruvian-tunnel": {
    "hours": "Closed",
@@ -65,19 +65,19 @@
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
    "name": "Chickadee",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/chickadee-conveyor": {
    "hours": "9 am - 4 pm",
    "name": "Chickadee Conveyor",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/peruvian": {
    "hours": "Closed",
@@ -97,7 +97,7 @@
    "difficulty": "more_difficult",
    "name": "Bananas",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/barry-barry-steep": {
    "difficulty": "extreme",
@@ -121,7 +121,7 @@
    "difficulty": "more_difficult",
    "name": "Bicarbonate Gully",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/binx-s-bumper": {
    "difficulty": "extreme",
@@ -133,7 +133,7 @@
    "difficulty": "most_difficult",
    "name": "Black Forest",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/blue-angel": {
    "difficulty": "most_difficult",
@@ -169,7 +169,7 @@
    "difficulty": "most_difficult",
    "name": "Carbonate",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/cat-crew-cutoff": {
    "difficulty": "more_difficult",
@@ -205,13 +205,13 @@
    "difficulty": "more_difficult",
    "name": "Elbow Proper",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/election": {
    "difficulty": "more_difficult",
    "name": "Election",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/exit-gully": {
    "difficulty": "extreme",
@@ -247,19 +247,19 @@
    "difficulty": "extreme",
    "name": "Gad Chutes",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/gad-gully": {
    "difficulty": "most_difficult",
    "name": "Gad Gully",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/gadzooks": {
    "difficulty": "most_difficult",
    "name": "Gadzooks",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/get-serious-chutes": {
    "difficulty": "extreme",
@@ -271,7 +271,7 @@
    "difficulty": "most_difficult",
    "name": "Goblin Gully",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/harper-s-ferry": {
    "difficulty": "most_difficult",
@@ -307,7 +307,7 @@
    "difficulty": "most_difficult",
    "name": "Knucklehead Traverse",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/lazy-susan": {
    "difficulty": "more_difficult",
@@ -349,13 +349,13 @@
    "difficulty": "more_difficult",
    "name": "Madam Annie's",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/mark-malu-fork": {
    "difficulty": "most_difficult",
    "name": "Mark Malu Fork",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/middle-bassackwards": {
    "difficulty": "more_difficult",
@@ -421,7 +421,7 @@
    "difficulty": "extreme",
    "name": "Organ Grinder",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/pucker-brush": {
    "difficulty": "most_difficult",
@@ -469,25 +469,25 @@
    "difficulty": "more_difficult",
    "name": "Roger's Run",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/s-t-h": {
    "difficulty": "most_difficult",
    "name": "S.T.H.",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/shireen": {
    "difficulty": "most_difficult",
    "name": "Shireen",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/sneaky-pete": {
    "difficulty": "most_difficult",
    "name": "Sneaky Pete",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/ted-s-bowl": {
    "difficulty": "most_difficult",
@@ -535,7 +535,7 @@
    "difficulty": "most_difficult",
    "name": "Tricep",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/upper-bassackwards": {
    "difficulty": "more_difficult",
@@ -559,13 +559,13 @@
    "difficulty": "easiest",
    "name": "W. 2nd Long",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/w-2nd-s-on-ramp": {
    "difficulty": "more_difficult",
    "name": "W. 2nd S. On-Ramp",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/w-2nd-short": {
    "difficulty": "easiest",
@@ -577,7 +577,7 @@
    "difficulty": "easiest",
    "name": "West 2nd South",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/white-rabbit": {
    "difficulty": "extreme",
@@ -877,7 +877,7 @@
    "difficulty": "more_difficult",
    "name": "Path to Paradise",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/richie-s-run": {
    "difficulty": "extreme",
@@ -919,7 +919,7 @@
    "difficulty": "most_difficult",
    "name": "Upper White Diamonds",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "peruvian-gulch/adager": {
    "difficulty": "most_difficult",
@@ -991,7 +991,7 @@
    "difficulty": "more_difficult",
    "name": "Cliff Access",
    "sector": "Peruvian Gulch",
-   "status": "closed"
+   "status": "open"
   },
   "peruvian-gulch/condo-bypass": {
    "difficulty": "more_difficult",
@@ -1027,7 +1027,7 @@
    "difficulty": "extreme",
    "name": "Gun Towers",
    "sector": "Peruvian Gulch",
-   "status": "closed"
+   "status": "open"
   },
   "peruvian-gulch/high-baldy-traverse": {
    "difficulty": "extreme",
@@ -1111,7 +1111,7 @@
    "difficulty": "extreme",
    "name": "Mid-Baldy Traverse",
    "sector": "Peruvian Gulch",
-   "status": "closed"
+   "status": "open"
   },
   "peruvian-gulch/middle-chip-s-run": {
    "difficulty": "more_difficult",
