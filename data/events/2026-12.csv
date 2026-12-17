@@ -261,3 +261,7 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-17T17:50:19+00:00,2026-12-17T10:50:19-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,on_hold
 2026-12-17T17:50:19+00:00,2026-12-17T10:50:19-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,closed,open
 2026-12-17T18:52:22+00:00,2026-12-17T11:52:22-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,on_hold,open
+2026-12-17T22:43:46+00:00,2026-12-17T15:43:46-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
+2026-12-17T22:43:46+00:00,2026-12-17T15:43:46-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
+2026-12-17T22:59:02+00:00,2026-12-17T15:59:02-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,open,expected
+2026-12-17T22:59:02+00:00,2026-12-17T15:59:02-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected

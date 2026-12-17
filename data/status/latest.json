@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-17T18:52:22+00:00",
+ "changed_at": "2026-12-17T22:59:02+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "Closed",
@@ -29,7 +29,7 @@
    "hours": "9 am - 3:45 pm",
    "name": "Little Cloud",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "expected"
   },
   "gad-valley/mid-gad": {
    "hours": "9 am - 4 pm",
@@ -53,19 +53,19 @@
    "hours": "9 am - 3:30 pm",
    "name": "Mineral Basin",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "expected"
   },
   "mineral-basin/peruvian-tunnel": {
    "hours": "9 am - 3:30 pm",
    "name": "Peruvian Tunnel",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "expected"
   },
   "peruvian-gulch/aerial-tram": {
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "open"
+   "status": "expected"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
