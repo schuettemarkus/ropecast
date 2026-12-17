@@ -117,6 +117,11 @@ def poll(force: bool = False) -> int:
         log.info("outside 6am-5pm MT poll window; skipping")
         return 0
     ts = now_utc().replace(microsecond=0)
+    # Politeness guard: however often runs get triggered, never poll Snowbird more than every 13 min.
+    last = read_json(DATA / "status" / "coverage.json", {}).get(now_mt().date().isoformat(), {}).get("last_poll")
+    if last and not force and (ts - datetime.fromisoformat(last)).total_seconds() < 13 * 60:
+        log.info("polled %s ago; skipping", ts - datetime.fromisoformat(last))
+        return 0
     trails, lifts = fetch("trails"), fetch("lifts")
     latest_path = DATA / "status" / "latest.json"
     prev = read_json(latest_path, {"trails": {}, "lifts": {}})

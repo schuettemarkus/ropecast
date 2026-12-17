@@ -84,15 +84,21 @@ Works on Python 3.9+ (CI uses 3.11).
 
 ## Schedule (GitHub Actions, free)
 
-`.github/workflows/ropecast.yml` runs every 15 minutes, 5am-5:45pm MT. Each run:
+GitHub's cron turned out to be unreliable for frequent jobs: in the first week the `*/15` schedule ran about
+once a day, hours late, so almost no daytime data was collected. Now:
 
-1. polls Snowbird status and appends change events (6am-5pm MT only)
-2. after 7:15am (UAC is usually out by ~7am) issues today's forecast. After 2pm it issues a preliminary forecast for tomorrow.
-3. after 4:15pm grades past forecasts into `data/scores.csv`
-4. commits `data/` and redeploys the site to GitHub Pages
+1. The cron (`7,22,37,52` past each hour, 5am-5:45pm MT) is only a **starter**. One daytime hit is enough.
+2. That run executes `app/loop.py`. It polls Snowbird every 15 minutes for up to 2 hours (6am-5pm MT only),
+   issues the 7:15am forecast, the preliminary forecast for tomorrow after 2pm and the 4:15pm scoring when due,
+   and commits `data/` after every poll.
+3. It exits early when a forecast or score is produced, so the site deploys promptly. Then it deploys to
+   GitHub Pages (one retry if the Pages API flakes) and **dispatches its own successor** while inside the window.
+4. The poller refuses to hit Snowbird more than once every 13 minutes, however runs are triggered.
 
-Add `SYNOPTIC_TOKEN` under *Settings → Secrets and variables → Actions* to switch those sources on.
-GitHub pauses scheduled workflows after 60 days without repository activity. The bot's data commits count as activity during the season.
+Cost: a runner is busy (mostly sleeping) 6am-5pm MT, which is free for public repositories.
+If the morning cron never lands, that day is missed; a Cloudflare Worker cron (not set up, by choice) would remove that gap.
+Add `SYNOPTIC_TOKEN` under *Settings → Secrets and variables → Actions* to switch on ridge-top wind.
+GitHub pauses scheduled workflows after 60 days without repository activity. The bot's data commits count as activity.
 
 ## Known gaps / next steps
 

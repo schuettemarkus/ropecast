@@ -2,9 +2,9 @@ name: RopeCast
 
 on:
   schedule:
-    # Fallback only: GitHub delays/drops frequent cron jobs heavily (Dec 2026: ~1 run/day, hours late).
-    # The reliable 15-minute trigger is the Cloudflare Worker in scheduler/ (workflow_dispatch).
-    # Odd minutes are dropped less often than */15. The pipeline only polls 6am-5pm America/Denver.
+    # Starter only: GitHub delays/drops frequent cron jobs heavily (Dec 2026: ~1 run/day, hours late).
+    # One daytime hit is enough: the run then polls every 15 min itself (app/loop.py) and dispatches
+    # its successor until 5pm MT. Odd minutes are dropped less often than */15.
     - cron: "7,22,37,52 12-23 * * *"
   workflow_dispatch:
   repository_dispatch:
@@ -18,11 +18,12 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write   # lets a run dispatch its successor (daytime polling chain)
 
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 150
     environment:
       name: github-pages
       url: ${{ steps.deploy_try.outputs.page_url || steps.deploy.outputs.page_url }}
@@ -33,10 +34,11 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Poll status, forecast/score when due, build site
+      - name: Poll every 15 min for up to 2 h (forecast/score when due), build site
+        id: loop
         env:
           SYNOPTIC_TOKEN: ${{ secrets.SYNOPTIC_TOKEN }}
-        run: python -m app.pipeline tick
+        run: python -m app.loop --max-minutes 120
       - name: Commit new data
         run: |
           git config user.name "ropecast-bot"
@@ -58,3 +60,10 @@ jobs:
       - id: deploy
         if: steps.deploy_try.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # Daytime chain: GitHub's cron is unreliable, so a run inside 6am-5pm MT starts its successor.
+      # (workflow_dispatch from GITHUB_TOKEN is one of the events allowed to start a new run.)
+      - name: Continue the polling chain
+        if: always() && steps.loop.outputs.next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ropecast.yml --ref main -R ${{ github.repository }}

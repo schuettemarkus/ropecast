@@ -1,7 +1,0 @@
-name = "ropecast-scheduler"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-
-[triggers]
-# Every 15 min; the worker itself limits to 6am-5pm America/Denver.
-crons = ["7,22,37,52 * * * *"]
