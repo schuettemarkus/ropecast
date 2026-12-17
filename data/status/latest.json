@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-17T17:50:19+00:00",
+ "changed_at": "2026-12-17T18:52:22+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "Closed",
@@ -65,7 +65,7 @@
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "on_hold"
+   "status": "open"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
