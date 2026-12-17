@@ -2,10 +2,13 @@ name: RopeCast
 
 on:
   schedule:
-    # Every 15 min, 12:00-23:45 UTC (= 5am-4:45pm MST / 6am-5:45pm MDT).
-    # The pipeline itself only polls 6am-5pm America/Denver.
-    - cron: "*/15 12-23 * * *"
+    # Fallback only: GitHub delays/drops frequent cron jobs heavily (Dec 2026: ~1 run/day, hours late).
+    # The reliable 15-minute trigger is the Cloudflare Worker in scheduler/ (workflow_dispatch).
+    # Odd minutes are dropped less often than */15. The pipeline only polls 6am-5pm America/Denver.
+    - cron: "7,22,37,52 12-23 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [tick]
 
 concurrency:
   group: ropecast
@@ -22,10 +25,10 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy_try.outputs.page_url || steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -42,9 +45,16 @@ jobs:
           if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
           git commit -q -m "data: $(TZ=America/Denver date '+%Y-%m-%d %H:%M MT')"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # Pages' artifact API fails transiently ("Fetching artifact metadata failed"); retry once.
+      - id: deploy_try
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deploy_try.outcome == 'failure'
+        run: sleep 45
       - id: deploy
-        uses: actions/deploy-pages@v4
+        if: steps.deploy_try.outcome == 'failure'
+        uses: actions/deploy-pages@v5
