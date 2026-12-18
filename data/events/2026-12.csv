@@ -271,3 +271,18 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-17T23:15:02+00:00,2026-12-17T16:15:02-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-17T23:15:02+00:00,2026-12-17T16:15:02-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
 2026-12-17T23:46:37+00:00,2026-12-17T16:46:37-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,trail,mineral-basin/bird-s-nest,Bird's Nest,Mineral Basin,closed,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,trail,mineral-basin/chamonix-bowl,Chamonix Bowl,Mineral Basin,closed,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,trail,mineral-basin/claim-jumper,Claim Jumper,Mineral Basin,closed,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,trail,mineral-basin/luckey-boy,Luckey Boy,Mineral Basin,closed,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,closed,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
