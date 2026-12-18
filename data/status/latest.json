@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-18T17:36:16+00:00",
+ "changed_at": "2026-12-18T20:12:15+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "Closed",
@@ -733,13 +733,13 @@
    "difficulty": "extreme",
    "name": "Alimony Chutes",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/altar-bowl": {
    "difficulty": "extreme",
    "name": "Altar Bowl",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/bassanova": {
    "difficulty": "more_difficult",
@@ -763,19 +763,19 @@
    "difficulty": "extreme",
    "name": "Bookends Bowl",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/bookends-traverse": {
    "difficulty": "most_difficult",
    "name": "Bookends Traverse",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/bookmark-gully": {
    "difficulty": "extreme",
    "name": "Bookmark Gully",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/chamonix-bowl": {
    "difficulty": "most_difficult",
@@ -877,13 +877,13 @@
    "difficulty": "more_difficult",
    "name": "Path to Paradise",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/richie-s-run": {
    "difficulty": "extreme",
    "name": "Richie's Run",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/silver-dipper": {
    "difficulty": "most_difficult",
@@ -913,13 +913,13 @@
    "difficulty": "extreme",
    "name": "The Endoras",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/upper-white-diamonds": {
    "difficulty": "most_difficult",
    "name": "Upper White Diamonds",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "peruvian-gulch/adager": {
    "difficulty": "most_difficult",

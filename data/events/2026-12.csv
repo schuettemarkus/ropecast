@@ -286,3 +286,12 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
 2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
 2026-12-18T17:36:16+00:00,2026-12-18T10:36:16-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/alimony-chutes,Alimony Chutes,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/altar-bowl,Altar Bowl,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/bookends-bowl,Bookends Bowl,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/bookends-traverse,Bookends Traverse,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/bookmark-gully,Bookmark Gully,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/path-to-paradise,Path to Paradise,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/richie-s-run,Richie's Run,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/the-endoras,The Endoras,Mineral Basin,closed,open
+2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/upper-white-diamonds,Upper White Diamonds,Mineral Basin,closed,open
