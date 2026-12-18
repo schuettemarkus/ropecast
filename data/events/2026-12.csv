@@ -295,3 +295,8 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/richie-s-run,Richie's Run,Mineral Basin,closed,open
 2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/the-endoras,The Endoras,Mineral Basin,closed,open
 2026-12-18T20:12:15+00:00,2026-12-18T13:12:15-07:00,trail,mineral-basin/upper-white-diamonds,Upper White Diamonds,Mineral Basin,closed,open
+2026-12-18T22:45:49+00:00,2026-12-18T15:45:49-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,open,expected
+2026-12-18T22:45:49+00:00,2026-12-18T15:45:49-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
+2026-12-18T22:45:49+00:00,2026-12-18T15:45:49-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
+2026-12-18T23:01:04+00:00,2026-12-18T16:01:04-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,open,expected
+2026-12-18T23:01:04+00:00,2026-12-18T16:01:04-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected
