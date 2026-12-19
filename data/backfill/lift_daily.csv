@@ -1945,17 +1945,17 @@ date,lift,sched_6am,first_open,on_hold,n_obs,source
 2026-12-18,Peruvian,expected,09:02,False,57,ski-run-scraper
 2026-12-18,Peruvian Tunnel,expected,09:02,True,57,ski-run-scraper
 2026-12-18,Wilbere,expected,09:02,False,57,ski-run-scraper
-2026-12-19,Aerial Tram,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Baby Thunder,closed,,False,40,ski-run-scraper
-2026-12-19,Baby Thunder Conveyor,closed,,False,40,ski-run-scraper
-2026-12-19,Baldy,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Chickadee,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Chickadee Conveyor,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Gad 2,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Gadzoom,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Little Cloud,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Mid-Gad,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Mineral Basin,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Peruvian,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Peruvian Tunnel,expected,08:47,False,40,ski-run-scraper
-2026-12-19,Wilbere,expected,08:47,False,40,ski-run-scraper
+2026-12-19,Aerial Tram,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Baby Thunder,closed,,False,57,ski-run-scraper
+2026-12-19,Baby Thunder Conveyor,closed,,False,57,ski-run-scraper
+2026-12-19,Baldy,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Chickadee,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Chickadee Conveyor,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Gad 2,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Gadzoom,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Little Cloud,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Mid-Gad,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Mineral Basin,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Peruvian,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Peruvian Tunnel,expected,08:47,False,57,ski-run-scraper
+2026-12-19,Wilbere,expected,08:47,False,57,ski-run-scraper
