@@ -343,3 +343,8 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-20T17:37:17+00:00,2026-12-20T10:37:17-07:00,trail,gad-valley/lower-tiger-tail,Lower Tiger Tail,Gad Valley,closed,open
 2026-12-20T17:37:17+00:00,2026-12-20T10:37:17-07:00,trail,gad-valley/mozzarella-bowl,Mozzarella Bowl,Gad Valley,closed,open
 2026-12-20T17:37:17+00:00,2026-12-20T10:37:17-07:00,trail,gad-valley/ted-s-bowl,Ted's Bowl,Gad Valley,closed,open
+2026-12-20T22:31:47+00:00,2026-12-20T15:31:47-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,open,expected
+2026-12-20T22:31:47+00:00,2026-12-20T15:31:47-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
+2026-12-20T22:31:47+00:00,2026-12-20T15:31:47-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
+2026-12-20T22:47:02+00:00,2026-12-20T15:47:02-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,open,expected
+2026-12-20T22:47:02+00:00,2026-12-20T15:47:02-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected
