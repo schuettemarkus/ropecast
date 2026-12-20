@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-19T23:49:55+00:00",
+ "changed_at": "2026-12-20T17:05:43+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "Closed",
@@ -17,55 +17,55 @@
    "hours": "9 am - 4 pm",
    "name": "Gad 2",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/gadzoom": {
    "hours": "9 am - 4 pm",
    "name": "Gadzoom",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/little-cloud": {
    "hours": "9 am - 3:45 pm",
    "name": "Little Cloud",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/mid-gad": {
    "hours": "9 am - 4 pm",
    "name": "Mid-Gad",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/wilbere": {
    "hours": "9 am - 4:30 pm",
    "name": "Wilbere",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/baldy": {
    "hours": "9 am - 3:30 pm",
    "name": "Baldy",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/mineral-basin": {
    "hours": "9 am - 3:30 pm",
    "name": "Mineral Basin",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/peruvian-tunnel": {
    "hours": "9 am - 3:30 pm",
    "name": "Peruvian Tunnel",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/aerial-tram": {
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
@@ -77,13 +77,13 @@
    "hours": "9 am - 4 pm",
    "name": "Chickadee Conveyor",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/peruvian": {
    "hours": "9 am - 4 pm",
    "name": "Peruvian",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   }
  },
  "trails": {
