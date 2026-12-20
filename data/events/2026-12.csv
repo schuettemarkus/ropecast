@@ -327,3 +327,4 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-19T23:01:46+00:00,2026-12-19T16:01:46-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected
 2026-12-19T23:01:46+00:00,2026-12-19T16:01:46-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-19T23:01:46+00:00,2026-12-19T16:01:46-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
+2026-12-19T23:49:55+00:00,2026-12-19T16:49:55-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
