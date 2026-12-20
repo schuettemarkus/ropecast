@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-20T17:05:43+00:00",
+ "changed_at": "2026-12-20T17:37:17+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "Closed",
@@ -241,7 +241,7 @@
    "difficulty": "most_difficult",
    "name": "Gad 2 Return",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/gad-chutes": {
    "difficulty": "extreme",
@@ -337,7 +337,7 @@
    "difficulty": "most_difficult",
    "name": "Lower Tiger Tail",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/lowest-bassackwards": {
    "difficulty": "more_difficult",
@@ -391,7 +391,7 @@
    "difficulty": "most_difficult",
    "name": "Mozzarella Bowl",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/mushroom-land": {
    "difficulty": "extreme",
@@ -493,7 +493,7 @@
    "difficulty": "most_difficult",
    "name": "Ted's Bowl",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/temptation-chutes": {
    "difficulty": "extreme",
