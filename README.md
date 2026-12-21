@@ -7,6 +7,15 @@ Live at **https://schuettemarkus.github.io/ropecast/**
 > patrol knows. Closed terrain is closed for a reason: never duck a rope. Unofficial; not affiliated with
 > or endorsed by Snowbird.
 
+## Live demo & status
+
+- **Demo:** https://schuettemarkus.github.io/ropecast/
+- **Status (checked 2026-12-21):** ✅ Live. The 15-minute poller, forecasts, scoring and Pages deploys are all passing.
+
+Optional data that is switched off until a token is added (Settings → Secrets and variables → Actions):
+- `SYNOPTIC_TOKEN` (free from Synoptic): ridge-top wind for Hidden Peak and Baldy.
+- UAC's own forecast JSON (danger rose, problem types) needs a UAC token. The overall danger rating already comes from avalanche.org without one.
+
 ## What it does
 
 Every morning around 7:15am MT it publishes, for 13 terrain zones (Mineral Basin, Baldy, Cirque, Road to Provo, and so on):
