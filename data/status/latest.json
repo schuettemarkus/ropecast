@@ -1,17 +1,17 @@
 {
- "changed_at": "2026-12-21T20:57:53+00:00",
+ "changed_at": "2026-12-21T22:46:38+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "9 am - 3:45 pm",
    "name": "Baby Thunder",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "expected"
   },
   "gad-valley/baby-thunder-conveyor": {
    "hours": "9 am - 3:30 pm",
    "name": "Baby Thunder Conveyor",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "expected"
   },
   "gad-valley/gad-2": {
    "hours": "9 am - 4 pm",
@@ -29,7 +29,7 @@
    "hours": "9 am - 3:45 pm",
    "name": "Little Cloud",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "expected"
   },
   "gad-valley/mid-gad": {
    "hours": "9 am - 4 pm",
@@ -47,25 +47,25 @@
    "hours": "9 am - 3:30 pm",
    "name": "Baldy",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "expected"
   },
   "mineral-basin/mineral-basin": {
    "hours": "9 am - 3:30 pm",
    "name": "Mineral Basin",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "expected"
   },
   "mineral-basin/peruvian-tunnel": {
    "hours": "9 am - 3:30 pm",
    "name": "Peruvian Tunnel",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "expected"
   },
   "peruvian-gulch/aerial-tram": {
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "open"
+   "status": "expected"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
@@ -733,13 +733,13 @@
    "difficulty": "extreme",
    "name": "Alimony Chutes",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/altar-bowl": {
    "difficulty": "extreme",
    "name": "Altar Bowl",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/bassanova": {
    "difficulty": "more_difficult",
@@ -763,19 +763,19 @@
    "difficulty": "extreme",
    "name": "Bookends Bowl",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/bookends-traverse": {
    "difficulty": "most_difficult",
    "name": "Bookends Traverse",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/bookmark-gully": {
    "difficulty": "extreme",
    "name": "Bookmark Gully",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/chamonix-bowl": {
    "difficulty": "most_difficult",
@@ -823,7 +823,7 @@
    "difficulty": "more_difficult",
    "name": "Junior's Powder Paradise",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/limber-pines": {
    "difficulty": "extreme",
@@ -859,7 +859,7 @@
    "difficulty": "most_difficult",
    "name": "Nash Flora Lode",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/niagra": {
    "difficulty": "extreme",
@@ -877,19 +877,19 @@
    "difficulty": "more_difficult",
    "name": "Path to Paradise",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/richie-s-run": {
    "difficulty": "extreme",
    "name": "Richie's Run",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/silver-dipper": {
    "difficulty": "most_difficult",
    "name": "Silver Dipper",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/ski-patrol-gully": {
    "difficulty": "most_difficult",
@@ -913,13 +913,13 @@
    "difficulty": "extreme",
    "name": "The Endoras",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/upper-white-diamonds": {
    "difficulty": "most_difficult",
    "name": "Upper White Diamonds",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "peruvian-gulch/adager": {
    "difficulty": "most_difficult",
