@@ -1,71 +1,71 @@
 {
- "changed_at": "2026-12-20T23:34:13+00:00",
+ "changed_at": "2026-12-21T20:57:53+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
-   "hours": "Closed",
+   "hours": "9 am - 3:45 pm",
    "name": "Baby Thunder",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/baby-thunder-conveyor": {
-   "hours": "Closed",
+   "hours": "9 am - 3:30 pm",
    "name": "Baby Thunder Conveyor",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/gad-2": {
    "hours": "9 am - 4 pm",
    "name": "Gad 2",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/gadzoom": {
    "hours": "9 am - 4 pm",
    "name": "Gadzoom",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/little-cloud": {
    "hours": "9 am - 3:45 pm",
    "name": "Little Cloud",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/mid-gad": {
    "hours": "9 am - 4 pm",
    "name": "Mid-Gad",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/wilbere": {
    "hours": "9 am - 4:30 pm",
    "name": "Wilbere",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/baldy": {
    "hours": "9 am - 3:30 pm",
    "name": "Baldy",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/mineral-basin": {
    "hours": "9 am - 3:30 pm",
    "name": "Mineral Basin",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/peruvian-tunnel": {
    "hours": "9 am - 3:30 pm",
    "name": "Peruvian Tunnel",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/aerial-tram": {
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
@@ -77,13 +77,13 @@
    "hours": "9 am - 4 pm",
    "name": "Chickadee Conveyor",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/peruvian": {
    "hours": "9 am - 4 pm",
    "name": "Peruvian",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   }
  },
  "trails": {
@@ -91,7 +91,7 @@
    "difficulty": "easiest",
    "name": "Alice Avenue",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/bananas": {
    "difficulty": "more_difficult",
@@ -109,7 +109,7 @@
    "difficulty": "most_difficult",
    "name": "Bass Benches",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/bass-highway": {
    "difficulty": "easiest",
@@ -145,13 +145,13 @@
    "difficulty": "more_difficult",
    "name": "Bluebell",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/bonar-s-pass": {
    "difficulty": "most_difficult",
    "name": "Bonar's Pass",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/boundary-bowl": {
    "difficulty": "extreme",
@@ -181,7 +181,7 @@
    "difficulty": "most_difficult",
    "name": "Come From Behind Gully",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/creek-road": {
    "difficulty": "easiest",
@@ -199,7 +199,7 @@
    "difficulty": "easiest",
    "name": "Easy Street",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/elbow-proper": {
    "difficulty": "more_difficult",
@@ -271,7 +271,7 @@
    "difficulty": "most_difficult",
    "name": "Goblin Gully",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/harper-s-ferry": {
    "difficulty": "most_difficult",
@@ -295,7 +295,7 @@
    "difficulty": "most_difficult",
    "name": "Hoop's",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/jones-avenue": {
    "difficulty": "extreme",
@@ -307,7 +307,7 @@
    "difficulty": "most_difficult",
    "name": "Knucklehead Traverse",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/lazy-susan": {
    "difficulty": "more_difficult",
@@ -355,7 +355,7 @@
    "difficulty": "most_difficult",
    "name": "Mark Malu Fork",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/middle-bassackwards": {
    "difficulty": "more_difficult",
@@ -385,7 +385,7 @@
    "difficulty": "easiest",
    "name": "Mini Miners' Camp",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/mozzarella-bowl": {
    "difficulty": "most_difficult",
@@ -409,7 +409,7 @@
    "difficulty": "most_difficult",
    "name": "Old Ladies",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/old-same-place": {
    "difficulty": "most_difficult",
@@ -433,7 +433,7 @@
    "difficulty": "extreme",
    "name": "Rasta Chutes",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/red-lens-line": {
    "difficulty": "most_difficult",
@@ -463,7 +463,7 @@
    "difficulty": "most_difficult",
    "name": "Road to Provo",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/roger-s-run": {
    "difficulty": "more_difficult",
@@ -481,7 +481,7 @@
    "difficulty": "most_difficult",
    "name": "Shireen",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/sneaky-pete": {
    "difficulty": "most_difficult",
@@ -529,7 +529,7 @@
    "difficulty": "more_difficult",
    "name": "Tiny Tiger",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/tricep": {
    "difficulty": "most_difficult",
@@ -541,7 +541,7 @@
    "difficulty": "more_difficult",
    "name": "Upper Bassackwards",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/upper-big-emma": {
    "difficulty": "more_difficult",
@@ -571,7 +571,7 @@
    "difficulty": "easiest",
    "name": "W. 2nd Short",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/west-2nd-south": {
    "difficulty": "easiest",

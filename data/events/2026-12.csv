@@ -354,3 +354,34 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-20T23:18:12+00:00,2026-12-20T16:18:12-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-20T23:18:12+00:00,2026-12-20T16:18:12-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
 2026-12-20T23:34:13+00:00,2026-12-20T16:34:13-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/alice-avenue,Alice Avenue,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/bass-benches,Bass Benches,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/bluebell,Bluebell,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/bonar-s-pass,Bonar's Pass,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/come-from-behind-gully,Come From Behind Gully,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/easy-street,Easy Street,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/goblin-gully,Goblin Gully,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/hoop-s,Hoop's,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/knucklehead-traverse,Knucklehead Traverse,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/mark-malu-fork,Mark Malu Fork,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/mini-miners-camp,Mini Miners' Camp,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/old-ladies,Old Ladies,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/rasta-chutes,Rasta Chutes,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/road-to-provo,Road to Provo,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/shireen,Shireen,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/tiny-tiger,Tiny Tiger,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/upper-bassackwards,Upper Bassackwards,Gad Valley,open,closed
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,trail,gad-valley/w-2nd-short,W. 2nd Short,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,closed,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2026-12-21T20:57:53+00:00,2026-12-21T13:57:53-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
