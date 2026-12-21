@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-20T23:18:12+00:00",
+ "changed_at": "2026-12-20T23:34:13+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "Closed",
@@ -41,7 +41,7 @@
    "hours": "9 am - 4:30 pm",
    "name": "Wilbere",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "expected"
   },
   "mineral-basin/baldy": {
    "hours": "9 am - 3:30 pm",
