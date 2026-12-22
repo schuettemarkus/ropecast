@@ -439,3 +439,15 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-22T19:16:55+00:00,2026-12-22T12:16:55-07:00,trail,gad-valley/thunder-bowl,Thunder Bowl,Gad Valley,closed,open
 2026-12-22T19:16:55+00:00,2026-12-22T12:16:55-07:00,trail,gad-valley/thunder-junction,Thunder Junction,Gad Valley,closed,open
 2026-12-22T21:36:16+00:00,2026-12-22T14:36:16-07:00,trail,mineral-basin/path-to-paradise,Path to Paradise,Mineral Basin,open,closed
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
+2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
