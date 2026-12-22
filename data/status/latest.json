@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-22T19:00:45+00:00",
+ "changed_at": "2026-12-22T19:16:55+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "9 am - 3:45 pm",
@@ -265,13 +265,13 @@
    "difficulty": "extreme",
    "name": "Get Serious Chutes",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/goblin-gully": {
    "difficulty": "most_difficult",
    "name": "Goblin Gully",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/harper-s-ferry": {
    "difficulty": "most_difficult",
@@ -301,7 +301,7 @@
    "difficulty": "extreme",
    "name": "Jones Avenue",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/knucklehead-traverse": {
    "difficulty": "most_difficult",
@@ -313,13 +313,13 @@
    "difficulty": "more_difficult",
    "name": "Lazy Susan",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/low-saddle": {
    "difficulty": "most_difficult",
    "name": "Low Saddle",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/lower-bassackwards": {
    "difficulty": "more_difficult",
@@ -373,7 +373,7 @@
    "difficulty": "most_difficult",
    "name": "Middle Tiger Tail",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/miner-s-road": {
    "difficulty": "easiest",
@@ -511,19 +511,19 @@
    "difficulty": "most_difficult",
    "name": "Thunder Alley",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/thunder-bowl": {
    "difficulty": "extreme",
    "name": "Thunder Bowl",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/thunder-junction": {
    "difficulty": "easiest",
    "name": "Thunder Junction",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/tiny-tiger": {
    "difficulty": "more_difficult",
