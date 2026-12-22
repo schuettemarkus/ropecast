@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-22T19:16:55+00:00",
+ "changed_at": "2026-12-22T21:36:16+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "9 am - 3:45 pm",
@@ -877,7 +877,7 @@
    "difficulty": "more_difficult",
    "name": "Path to Paradise",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/richie-s-run": {
    "difficulty": "extreme",
