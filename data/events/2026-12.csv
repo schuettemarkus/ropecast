@@ -484,3 +484,6 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-23T21:12:20+00:00,2026-12-23T14:12:20-07:00,trail,mineral-basin/junior-s-powder-paradise,Junior's Powder Paradise,Mineral Basin,closed,open
 2026-12-23T21:12:20+00:00,2026-12-23T14:12:20-07:00,trail,mineral-basin/path-to-paradise,Path to Paradise,Mineral Basin,closed,open
 2026-12-23T21:12:20+00:00,2026-12-23T14:12:20-07:00,trail,mineral-basin/silver-dipper,Silver Dipper,Mineral Basin,closed,open
+2026-12-23T22:29:40+00:00,2026-12-23T15:29:40-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,open,expected
+2026-12-23T22:29:40+00:00,2026-12-23T15:29:40-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
+2026-12-23T22:29:40+00:00,2026-12-23T15:29:40-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
