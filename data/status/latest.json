@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-23T18:53:11+00:00",
+ "changed_at": "2026-12-23T20:25:44+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "9 am - 3:45 pm",
@@ -109,7 +109,7 @@
    "difficulty": "most_difficult",
    "name": "Bass Benches",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/bass-highway": {
    "difficulty": "easiest",
@@ -151,7 +151,7 @@
    "difficulty": "most_difficult",
    "name": "Bonar's Pass",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/boundary-bowl": {
    "difficulty": "extreme",
@@ -181,7 +181,7 @@
    "difficulty": "most_difficult",
    "name": "Come From Behind Gully",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/creek-road": {
    "difficulty": "easiest",
@@ -295,7 +295,7 @@
    "difficulty": "most_difficult",
    "name": "Hoop's",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/jones-avenue": {
    "difficulty": "extreme",
@@ -307,7 +307,7 @@
    "difficulty": "most_difficult",
    "name": "Knucklehead Traverse",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/lazy-susan": {
    "difficulty": "more_difficult",
@@ -355,7 +355,7 @@
    "difficulty": "most_difficult",
    "name": "Mark Malu Fork",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/middle-bassackwards": {
    "difficulty": "more_difficult",
@@ -409,7 +409,7 @@
    "difficulty": "most_difficult",
    "name": "Old Ladies",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/old-same-place": {
    "difficulty": "most_difficult",
@@ -433,7 +433,7 @@
    "difficulty": "extreme",
    "name": "Rasta Chutes",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/red-lens-line": {
    "difficulty": "most_difficult",
@@ -463,7 +463,7 @@
    "difficulty": "most_difficult",
    "name": "Road to Provo",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/roger-s-run": {
    "difficulty": "more_difficult",
@@ -481,7 +481,7 @@
    "difficulty": "most_difficult",
    "name": "Shireen",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/sneaky-pete": {
    "difficulty": "most_difficult",
@@ -541,7 +541,7 @@
    "difficulty": "more_difficult",
    "name": "Upper Bassackwards",
    "sector": "Gad Valley",
-   "status": "closed"
+   "status": "open"
   },
   "gad-valley/upper-big-emma": {
    "difficulty": "more_difficult",

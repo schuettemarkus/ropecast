@@ -470,3 +470,14 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
 2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
 2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/bass-benches,Bass Benches,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/bonar-s-pass,Bonar's Pass,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/come-from-behind-gully,Come From Behind Gully,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/hoop-s,Hoop's,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/knucklehead-traverse,Knucklehead Traverse,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/mark-malu-fork,Mark Malu Fork,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/old-ladies,Old Ladies,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/rasta-chutes,Rasta Chutes,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/road-to-provo,Road to Provo,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/shireen,Shireen,Gad Valley,closed,open
+2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/upper-bassackwards,Upper Bassackwards,Gad Valley,closed,open
