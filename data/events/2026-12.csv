@@ -487,3 +487,5 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-23T22:29:40+00:00,2026-12-23T15:29:40-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,open,expected
 2026-12-23T22:29:40+00:00,2026-12-23T15:29:40-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
 2026-12-23T22:29:40+00:00,2026-12-23T15:29:40-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
+2026-12-23T23:16:13+00:00,2026-12-23T16:16:13-07:00,trail,gad-valley/low-saddle,Low Saddle,Gad Valley,open,closed
+2026-12-23T23:16:13+00:00,2026-12-23T16:16:13-07:00,trail,gad-valley/thunder-bowl,Thunder Bowl,Gad Valley,open,closed
