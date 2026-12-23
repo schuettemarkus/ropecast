@@ -452,3 +452,21 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-22T23:08:41+00:00,2026-12-22T16:08:41-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
 2026-12-22T23:39:53+00:00,2026-12-22T16:39:53-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,trail,mineral-basin/junior-s-powder-paradise,Junior's Powder Paradise,Mineral Basin,open,closed
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,trail,mineral-basin/limber-pines,Limber Pines,Mineral Basin,closed,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,trail,mineral-basin/lower-white-diamonds,Lower White Diamonds,Mineral Basin,open,closed
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,trail,mineral-basin/silver-dipper,Silver Dipper,Mineral Basin,open,closed
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,trail,mineral-basin/upper-white-diamonds,Upper White Diamonds,Mineral Basin,open,closed
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2026-12-23T18:53:11+00:00,2026-12-23T11:53:11-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
