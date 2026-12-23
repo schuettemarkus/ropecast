@@ -481,3 +481,6 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/road-to-provo,Road to Provo,Gad Valley,closed,open
 2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/shireen,Shireen,Gad Valley,closed,open
 2026-12-23T20:25:44+00:00,2026-12-23T13:25:44-07:00,trail,gad-valley/upper-bassackwards,Upper Bassackwards,Gad Valley,closed,open
+2026-12-23T21:12:20+00:00,2026-12-23T14:12:20-07:00,trail,mineral-basin/junior-s-powder-paradise,Junior's Powder Paradise,Mineral Basin,closed,open
+2026-12-23T21:12:20+00:00,2026-12-23T14:12:20-07:00,trail,mineral-basin/path-to-paradise,Path to Paradise,Mineral Basin,closed,open
+2026-12-23T21:12:20+00:00,2026-12-23T14:12:20-07:00,trail,mineral-basin/silver-dipper,Silver Dipper,Mineral Basin,closed,open

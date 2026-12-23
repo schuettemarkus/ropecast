@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-23T20:25:44+00:00",
+ "changed_at": "2026-12-23T21:12:20+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "9 am - 3:45 pm",
@@ -823,7 +823,7 @@
    "difficulty": "more_difficult",
    "name": "Junior's Powder Paradise",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/limber-pines": {
    "difficulty": "extreme",
@@ -877,7 +877,7 @@
    "difficulty": "more_difficult",
    "name": "Path to Paradise",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/richie-s-run": {
    "difficulty": "extreme",
@@ -889,7 +889,7 @@
    "difficulty": "most_difficult",
    "name": "Silver Dipper",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/ski-patrol-gully": {
    "difficulty": "most_difficult",
