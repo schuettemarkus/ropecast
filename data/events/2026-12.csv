@@ -530,3 +530,10 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/thunder-bowl,Thunder Bowl,Gad Valley,closed,open
 2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/upper-tiger-tail,Upper Tiger Tail,Gad Valley,closed,open
 2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/white-rabbit,White Rabbit,Gad Valley,closed,open
+2026-12-24T22:41:17+00:00,2026-12-24T15:41:17-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,open,expected
+2026-12-24T22:41:17+00:00,2026-12-24T15:41:17-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
+2026-12-24T22:41:17+00:00,2026-12-24T15:41:17-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
+2026-12-24T22:56:33+00:00,2026-12-24T15:56:33-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,open,expected
+2026-12-24T22:56:33+00:00,2026-12-24T15:56:33-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,open,expected
+2026-12-24T22:56:33+00:00,2026-12-24T15:56:33-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,open,expected
+2026-12-24T22:56:33+00:00,2026-12-24T15:56:33-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected
