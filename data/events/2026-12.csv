@@ -521,3 +521,12 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
 2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
 2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/exit-gully,Exit Gully,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/high-saddle,High Saddle,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/low-saddle,Low Saddle,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/mushroom-land,Mushroom Land,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/red-lens-line,Red Lens Line,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/the-fin,The Fin,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/thunder-bowl,Thunder Bowl,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/upper-tiger-tail,Upper Tiger Tail,Gad Valley,closed,open
+2026-12-24T19:36:20+00:00,2026-12-24T12:36:20-07:00,trail,gad-valley/white-rabbit,White Rabbit,Gad Valley,closed,open
