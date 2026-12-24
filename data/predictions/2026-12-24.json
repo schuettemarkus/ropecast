@@ -2,7 +2,7 @@
  "context": {
   "avalanche": {
    "bottom_line": "",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "overall": "moderate",
    "rating": "2"
   },
@@ -23,147 +23,92 @@
    "Wilbere": "open"
   },
   "nws": {
-   "gust_max_mph": 17.265382224984464,
+   "gust_max_mph": 23.020509633312617,
    "snow_day_in": 0.0,
    "snow_overnight_in": 0.0,
    "temp_high_f": 20.0,
    "wind_dir": "NW"
   },
   "snotel": {
-   "base_depth": 40.0,
+   "base_depth": 38.0,
    "new_snow_24h": 0.0,
-   "new_snow_72h": 13.0,
-   "swe_24h": 0.3000000000000007,
-   "temp_max_24h": 10.0
+   "new_snow_72h": 10.0,
+   "swe_24h": 0.1999999999999993,
+   "temp_max_24h": 19.6
   },
   "snow_report": {
-   "24h": "10",
-   "48h": "14",
-   "72h": "19",
-   "7d": "19",
-   "base": "62",
-   "published": "2026-12-23 06:00:00",
+   "24h": "0",
+   "48h": "11",
+   "72h": "18",
+   "7d": "20",
+   "base": "59",
+   "published": "2026-12-24 06:00:00",
+   "resort_update": "ALL lifts are scheduled to start spinning at 9 a.m., conditions permitting.",
    "season": "158"
   }
  },
- "issued_at": "2026-12-23T21:12:37+00:00",
+ "issued_at": "2026-12-24T18:34:29+00:00",
  "lift_changes": [],
  "lift_delays": [],
  "model": {
   "kind": "logit",
   "train_days": 142,
-  "train_rows": 1774
+  "train_rows": 1782
  },
- "preliminary": true,
+ "preliminary": false,
  "runs": [
   {
    "lift_scheduled": true,
-   "name": "Bookends Traverse",
-   "p_open": 0.569,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 99% of open-zone days",
-   "zone": "mineral_steeps"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Bookmark Gully",
-   "p_open": 0.569,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 99% of open-zone days",
-   "zone": "mineral_steeps"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Bookends Bowl",
-   "p_open": 0.562,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 98% of open-zone days",
-   "zone": "mineral_steeps"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Richie's Run",
-   "p_open": 0.562,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 98% of open-zone days",
-   "zone": "mineral_steeps"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "The Endoras",
-   "p_open": 0.562,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 98% of open-zone days",
-   "zone": "mineral_steeps"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Alimony Chutes",
-   "p_open": 0.469,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 81% of open-zone days",
-   "zone": "mineral_steeps"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Altar Bowl",
-   "p_open": 0.455,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 79% of open-zone days",
-   "zone": "mineral_steeps"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Lower White Diamonds",
-   "p_open": 0.187,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin is open; this run reopened on 5 of 21 similar nights",
-   "zone": "mineral_basin"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Upper White Diamonds",
-   "p_open": 0.187,
-   "sector": "Mineral Basin",
-   "why": "Mineral Basin is open; this run reopened on 6 of 23 similar nights",
-   "zone": "mineral_basin"
-  },
-  {
-   "lift_scheduled": true,
-   "name": "Boundary Bowl",
-   "p_open": 0.177,
+   "name": "Low Saddle",
+   "p_open": 0.503,
    "sector": "Gad Valley",
-   "why": "Thunder Bowl & Saddles is open; this run reopened on 5 of 19 similar nights",
+   "why": "Thunder Bowl & Saddles 51% to open; run open on 98% of open-zone days",
    "zone": "thunder_bowl"
   },
   {
    "lift_scheduled": true,
    "name": "Exit Gully",
-   "p_open": 0.177,
+   "p_open": 0.492,
    "sector": "Gad Valley",
-   "why": "Thunder Bowl & Saddles is open; its closed runs reopen ~23% of nights",
+   "why": "Thunder Bowl & Saddles 51% to open; run open on 96% of open-zone days",
    "zone": "thunder_bowl"
   },
   {
    "lift_scheduled": true,
    "name": "High Saddle",
-   "p_open": 0.177,
+   "p_open": 0.408,
    "sector": "Gad Valley",
-   "why": "Thunder Bowl & Saddles is open; this run reopened on 2 of 9 similar nights",
+   "why": "Thunder Bowl & Saddles 51% to open; run open on 80% of open-zone days",
+   "zone": "thunder_bowl"
+  },
+  {
+   "lift_scheduled": true,
+   "name": "Thunder Bowl",
+   "p_open": 0.408,
+   "sector": "Gad Valley",
+   "why": "Thunder Bowl & Saddles 51% to open; run open on 80% of open-zone days",
    "zone": "thunder_bowl"
   },
   {
    "lift_scheduled": true,
    "name": "Figure 8 Bowl",
-   "p_open": 0.103,
+   "p_open": 0.366,
    "sector": "Gad Valley",
-   "why": "Thunder Bowl & Saddles is open; this run reopened on 2 of 13 similar nights",
+   "why": "Thunder Bowl & Saddles 51% to open; run open on 71% of open-zone days",
+   "zone": "thunder_bowl"
+  },
+  {
+   "lift_scheduled": true,
+   "name": "Boundary Bowl",
+   "p_open": 0.304,
+   "sector": "Gad Valley",
+   "why": "Thunder Bowl & Saddles 51% to open; run open on 59% of open-zone days",
    "zone": "thunder_bowl"
   },
   {
    "lift_scheduled": true,
    "name": "Westward Ho (from Alta)",
-   "p_open": 0.069,
+   "p_open": 0.067,
    "sector": "Peruvian Gulch",
    "why": "Alta\u2013Snowbird Gate 7% to open; run open on 99% of open-zone days",
    "zone": "alta_gate"
@@ -171,9 +116,9 @@
   {
    "lift_scheduled": true,
    "name": "Chamonix Chutes",
-   "p_open": 0.064,
+   "p_open": 0.059,
    "sector": "Mineral Basin",
-   "why": "Mineral Basin Steeps 58% to open; run open on 11% of open-zone days",
+   "why": "Mineral Basin Steeps 54% to open; run open on 11% of open-zone days",
    "zone": "mineral_steeps"
   },
   {
@@ -181,7 +126,7 @@
    "name": "Defiance Ledge",
    "p_open": 0.058,
    "sector": "Gad Valley",
-   "why": "Gad Steeps & Chutes is open; this run reopened on 4 of 52 similar nights",
+   "why": "Gad Steeps & Chutes is open; this run reopened on 4 of 53 similar nights",
    "zone": "gad_steeps"
   },
   {
@@ -189,7 +134,7 @@
    "name": "Mushroom Land",
    "p_open": 0.058,
    "sector": "Gad Valley",
-   "why": "Gad Steeps & Chutes is open; this run reopened on 5 of 39 similar nights",
+   "why": "Gad Steeps & Chutes is open; this run reopened on 5 of 40 similar nights",
    "zone": "gad_steeps"
   },
   {
@@ -197,7 +142,7 @@
    "name": "Red Lens Line",
    "p_open": 0.058,
    "sector": "Gad Valley",
-   "why": "Road to Provo & West Ridge is open; this run reopened on 5 of 63 similar nights",
+   "why": "Road to Provo & West Ridge is open; this run reopened on 5 of 64 similar nights",
    "zone": "road_to_provo"
   },
   {
@@ -205,7 +150,7 @@
    "name": "Temptation Chutes",
    "p_open": 0.058,
    "sector": "Gad Valley",
-   "why": "Road to Provo & West Ridge is open; this run reopened on 5 of 69 similar nights",
+   "why": "Road to Provo & West Ridge is open; this run reopened on 5 of 70 similar nights",
    "zone": "road_to_provo"
   },
   {
@@ -213,7 +158,7 @@
    "name": "The Fin",
    "p_open": 0.058,
    "sector": "Gad Valley",
-   "why": "Road to Provo & West Ridge is open; this run reopened on 2 of 43 similar nights",
+   "why": "Road to Provo & West Ridge is open; this run reopened on 2 of 44 similar nights",
    "zone": "road_to_provo"
   },
   {
@@ -221,7 +166,7 @@
    "name": "Upper Tiger Tail",
    "p_open": 0.058,
    "sector": "Gad Valley",
-   "why": "Gad Valley Blacks is open; this run reopened on 5 of 64 similar nights",
+   "why": "Gad Valley Blacks is open; this run reopened on 5 of 65 similar nights",
    "zone": "gad_valley_blacks"
   },
   {
@@ -229,7 +174,7 @@
    "name": "White Rabbit",
    "p_open": 0.058,
    "sector": "Gad Valley",
-   "why": "Gad Steeps & Chutes is open; this run reopened on 5 of 39 similar nights",
+   "why": "Gad Steeps & Chutes is open; this run reopened on 5 of 40 similar nights",
    "zone": "gad_steeps"
   },
   {
@@ -237,15 +182,15 @@
    "name": "Ski Patrol Gully",
    "p_open": 0.058,
    "sector": "Mineral Basin",
-   "why": "Mineral Basin is open; this run reopened on 3 of 104 similar nights",
+   "why": "Mineral Basin is open; this run reopened on 3 of 105 similar nights",
    "zone": "mineral_basin"
   },
   {
    "lift_scheduled": true,
    "name": "Tail Feathers",
-   "p_open": 0.05,
+   "p_open": 0.049,
    "sector": "Mineral Basin",
-   "why": "Mineral Basin is open; this run reopened on 2 of 94 similar nights",
+   "why": "Mineral Basin is open; this run reopened on 2 of 95 similar nights",
    "zone": "mineral_basin"
   },
   {
@@ -253,7 +198,7 @@
    "name": "Blackjack Gully",
    "p_open": 0.032,
    "sector": "Peruvian Gulch",
-   "why": "Tram Face & Peruvian Blacks is open; this run reopened on 1 of 113 similar nights",
+   "why": "Tram Face & Peruvian Blacks is open; this run reopened on 1 of 114 similar nights",
    "zone": "tram_face"
   }
  ],
@@ -264,47 +209,47 @@
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.022,
+     "effect": 0.018,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.012,
+     "effect": 0.011,
      "group": "season",
      "text": "Day 39 of the season"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
-    "days_since_open": 2.0,
+    "days_since_open": 1.0,
     "density_24h": null,
-    "frac_yday": 0.96,
+    "frac_yday": 1.0,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 0.0,
     "weekend_or_holiday": 1.0,
     "zone_code": 0.0,
-    "zone_open_rate_30d": 0.86
+    "zone_open_rate_30d": 0.88
    },
    "name": "Gad Valley Groomers",
    "open_fraction": 0.5,
@@ -314,30 +259,6 @@
    "p_rules": 0.96,
    "recent": {
     "runs": [
-     {
-      "date": "2026-12-21",
-      "name": "Alice Avenue"
-     },
-     {
-      "date": "2026-12-21",
-      "name": "Bluebell"
-     },
-     {
-      "date": "2026-12-21",
-      "name": "Easy Street"
-     },
-     {
-      "date": "2026-12-21",
-      "name": "Mini Miners' Camp"
-     },
-     {
-      "date": "2026-12-21",
-      "name": "Tiny Tiger"
-     },
-     {
-      "date": "2026-12-21",
-      "name": "W. 2nd Short"
-     },
      {
       "date": "2026-12-22",
       "name": "Lazy Susan"
@@ -356,8 +277,8 @@
    "tier": "lower",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "gad_valley_groomers"
   },
@@ -366,47 +287,47 @@
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.021,
-     "group": "season",
-     "text": "Day 39 of the season"
-    },
-    {
-     "effect": 0.021,
+     "effect": 0.022,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
+     "effect": 0.02,
+     "group": "season",
+     "text": "Day 39 of the season"
+    },
+    {
      "effect": -0.007,
-     "group": "storm",
-     "text": "0\" new snow in 24h (13\" in 72h)"
+     "group": "habit",
+     "text": "Open 69% of days in the last 30"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
     "days_since_open": 1.0,
     "density_24h": null,
-    "frac_yday": 0.71,
+    "frac_yday": 0.97,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 1.0,
     "weekend_or_holiday": 1.0,
@@ -463,8 +384,8 @@
    "tier": "mid",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "gad_valley_blacks"
   },
@@ -473,42 +394,42 @@
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.031,
+     "effect": 0.025,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.011,
+     "effect": 0.01,
      "group": "season",
      "text": "Day 39 of the season"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
-    "days_since_open": 2.0,
+    "days_since_open": 1.0,
     "density_24h": null,
-    "frac_yday": 1.0,
+    "frac_yday": 0.73,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 3.0,
     "weekend_or_holiday": 1.0,
@@ -533,8 +454,8 @@
    "tier": "steep",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "gad_steeps"
   },
@@ -543,52 +464,52 @@
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.056,
+     "effect": 0.032,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.023,
+     "effect": 0.022,
      "group": "season",
      "text": "Day 39 of the season"
     },
     {
-     "effect": -0.01,
+     "effect": -0.009,
      "group": "habit",
-     "text": "Open 57% of days in the last 30"
+     "text": "Open 62% of days in the last 30"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
-    "days_since_open": 4.0,
+    "days_since_open": 1.0,
     "density_24h": null,
-    "frac_yday": 0.4,
+    "frac_yday": 0.62,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 3.0,
     "weekend_or_holiday": 1.0,
     "zone_code": 4.0,
-    "zone_open_rate_30d": 0.57
+    "zone_open_rate_30d": 0.62
    },
    "name": "Road to Provo & West Ridge",
    "open_fraction": 0.3,
@@ -620,8 +541,8 @@
    "tier": "steep",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "road_to_provo"
   },
@@ -635,14 +556,14 @@
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.008,
+     "effect": 0.007,
      "group": "season",
      "text": "Day 39 of the season"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
     "days_since_open": 1.0,
@@ -650,22 +571,22 @@
     "frac_yday": 1.0,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 0.0,
     "weekend_or_holiday": 1.0,
@@ -685,8 +606,8 @@
    "tier": "lower",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "peruvian_lower"
   },
@@ -700,14 +621,14 @@
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.008,
+     "effect": 0.007,
      "group": "season",
      "text": "Day 39 of the season"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
     "days_since_open": 1.0,
@@ -715,22 +636,22 @@
     "frac_yday": 0.95,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 1.0,
     "weekend_or_holiday": 1.0,
@@ -750,8 +671,8 @@
    "tier": "mid",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "tram_face"
   },
@@ -760,42 +681,42 @@
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.03,
+     "effect": 0.024,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.014,
+     "effect": 0.013,
      "group": "season",
      "text": "Day 39 of the season"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
-    "days_since_open": 2.0,
+    "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 1.0,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 3.0,
     "weekend_or_holiday": 1.0,
@@ -815,8 +736,8 @@
    "tier": "steep",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "tram_steeps"
   },
@@ -830,14 +751,14 @@
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.013,
+     "effect": 0.012,
      "group": "season",
      "text": "Day 39 of the season"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
     "days_since_open": 1.0,
@@ -845,22 +766,22 @@
     "frac_yday": 1.0,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 2.0,
     "weekend_or_holiday": 1.0,
@@ -880,8 +801,8 @@
    "tier": "upper",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "cirque"
   },
@@ -890,47 +811,42 @@
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.027,
+     "effect": 0.021,
      "group": "yesterday",
      "text": "Open at close yesterday"
     },
     {
-     "effect": 0.016,
+     "effect": 0.015,
      "group": "season",
      "text": "Day 39 of the season"
-    },
-    {
-     "effect": -0.005,
-     "group": "storm",
-     "text": "0\" new snow in 24h (13\" in 72h)"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
-    "days_since_open": 2.0,
+    "days_since_open": 1.0,
     "density_24h": null,
     "frac_yday": 1.0,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 3.0,
     "weekend_or_holiday": 1.0,
@@ -950,8 +866,8 @@
    "tier": "steep",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "baldy"
   },
@@ -960,47 +876,42 @@
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.018,
+     "effect": 0.017,
      "group": "season",
      "text": "Day 39 of the season"
     },
     {
-     "effect": 0.013,
+     "effect": 0.014,
      "group": "yesterday",
      "text": "Open at close yesterday"
-    },
-    {
-     "effect": -0.006,
-     "group": "storm",
-     "text": "0\" new snow in 24h (13\" in 72h)"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
     "days_since_open": 1.0,
     "density_24h": null,
-    "frac_yday": 0.65,
+    "frac_yday": 0.8,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 1.0,
     "weekend_or_holiday": 1.0,
@@ -1009,7 +920,7 @@
    },
    "name": "Mineral Basin",
    "open_fraction": 0.5,
-   "open_now_frac": 0.8,
+   "open_now_frac": 0.9,
    "p_open": 0.95,
    "p_persistence": 0.96,
    "p_rules": 0.96,
@@ -1034,6 +945,14 @@
      {
       "date": "2026-12-23",
       "name": "Path to Paradise"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Lower White Diamonds"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Upper White Diamonds"
      }
     ],
     "zone_opened": null
@@ -1041,69 +960,172 @@
    "tier": "mid",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "mineral_basin"
+  },
+  {
+   "access_lift": "Mineral Basin",
+   "access_lift_status": "open",
+   "drivers": [
+    {
+     "effect": 0.328,
+     "group": "since_storm",
+     "text": "6\"+ storm in the last day"
+    },
+    {
+     "effect": -0.3,
+     "group": "yesterday",
+     "text": "Closed yesterday (38% of runs open)"
+    },
+    {
+     "effect": -0.208,
+     "group": "since_open",
+     "text": "Last open 4 days ago"
+    }
+   ],
+   "inputs": {
+    "avy_danger": 2.0,
+    "base_depth": 38.0,
+    "day_of_season": 39.0,
+    "days_since_6in": 1.0,
+    "days_since_open": 4.0,
+    "density_24h": null,
+    "frac_yday": 0.38,
+    "new_snow_12h": 0.0,
+    "new_snow_24h": 0.0,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
+    "om_snow_48h": 3.58,
+    "om_snow_day": 0.0,
+    "om_snow_night": 0.0,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
+    "open_yday": 0.0,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
+    "swe_72h": 1.0,
+    "temp_max_24h": 19.6,
+    "temp_min_24h": 2.3,
+    "tier_code": 3.0,
+    "weekend_or_holiday": 1.0,
+    "zone_code": 11.0,
+    "zone_open_rate_30d": 0.38
+   },
+   "name": "Mineral Basin Steeps",
+   "open_fraction": 0.4,
+   "open_now_frac": 0.92,
+   "p_open": 0.542,
+   "p_persistence": 0.093,
+   "p_rules": 0.093,
+   "recent": {
+    "runs": [
+     {
+      "date": "2026-12-23",
+      "name": "Limber Pines"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Alimony Chutes"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Altar Bowl"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Bookends Bowl"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Bookends Traverse"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Bookmark Gully"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Richie's Run"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "The Endoras"
+     }
+    ],
+    "zone_opened": "2026-12-24"
+   },
+   "tier": "steep",
+   "window": {
+    "label": "At lifts-up (~9am)",
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
+   },
+   "zone": "mineral_steeps"
   },
   {
    "access_lift": "Little Cloud",
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": 0.064,
+     "effect": 0.318,
+     "group": "since_storm",
+     "text": "6\"+ storm in the last day"
+    },
+    {
+     "effect": -0.302,
      "group": "yesterday",
-     "text": "Open at close yesterday"
+     "text": "Closed yesterday (14% of runs open)"
     },
     {
-     "effect": 0.052,
-     "group": "season",
-     "text": "Day 39 of the season"
-    },
-    {
-     "effect": -0.048,
+     "effect": -0.183,
      "group": "habit",
-     "text": "Open 14% of days in the last 30"
+     "text": "Open 12% of days in the last 30"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
     "days_since_open": 2.0,
     "density_24h": null,
-    "frac_yday": 1.0,
+    "frac_yday": 0.14,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
-    "open_yday": 1.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
+    "open_yday": 0.0,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 2.0,
     "weekend_or_holiday": 1.0,
     "zone_code": 3.0,
-    "zone_open_rate_30d": 0.14
+    "zone_open_rate_30d": 0.12
    },
    "name": "Thunder Bowl & Saddles",
    "open_fraction": 0.4,
-   "open_now_frac": 0.43,
-   "p_open": 0.898,
-   "p_persistence": 0.96,
-   "p_rules": 0.96,
+   "open_now_frac": 0.14,
+   "p_open": 0.513,
+   "p_persistence": 0.093,
+   "p_rules": 0.093,
    "recent": {
     "runs": [
      {
@@ -1124,109 +1146,34 @@
    "tier": "upper",
    "window": {
     "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
+    "method": "history: 22 of 485 mornings with overnight gusts 20-30 mph started late",
+    "p_late": 0.046
    },
    "zone": "thunder_bowl"
-  },
-  {
-   "access_lift": "Mineral Basin",
-   "access_lift_status": "open",
-   "drivers": [
-    {
-     "effect": 0.344,
-     "group": "since_storm",
-     "text": "6\"+ storm in the last day"
-    },
-    {
-     "effect": -0.276,
-     "group": "yesterday",
-     "text": "Closed yesterday (27% of runs open)"
-    },
-    {
-     "effect": -0.204,
-     "group": "since_open",
-     "text": "Last open 4 days ago"
-    }
-   ],
-   "inputs": {
-    "avy_danger": 2.0,
-    "base_depth": 40.0,
-    "day_of_season": 39.0,
-    "days_since_6in": 1.0,
-    "days_since_open": 4.0,
-    "density_24h": null,
-    "frac_yday": 0.27,
-    "new_snow_12h": 0.0,
-    "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
-    "om_snow_48h": 3.58,
-    "om_snow_day": 0.0,
-    "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
-    "open_yday": 0.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
-    "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
-    "temp_min_24h": 2.3,
-    "tier_code": 3.0,
-    "weekend_or_holiday": 1.0,
-    "zone_code": 11.0,
-    "zone_open_rate_30d": 0.43
-   },
-   "name": "Mineral Basin Steeps",
-   "open_fraction": 0.4,
-   "open_now_frac": 0.38,
-   "p_open": 0.576,
-   "p_persistence": 0.092,
-   "p_rules": 0.092,
-   "recent": {
-    "runs": [
-     {
-      "date": "2026-12-23",
-      "name": "Limber Pines"
-     }
-    ],
-    "zone_opened": null
-   },
-   "tier": "steep",
-   "window": {
-    "label": "At lifts-up (~9am)",
-    "method": "history: 2 of 431 mornings with overnight gusts 0-20 mph started late",
-    "p_late": 0.006
-   },
-   "zone": "mineral_steeps"
   },
   {
    "access_lift": "Gadzoom",
    "access_lift_status": "open",
    "drivers": [
     {
-     "effect": -0.715,
+     "effect": -0.71,
      "group": "yesterday",
      "text": "Closed yesterday (0% of runs open)"
     },
     {
-     "effect": -0.502,
+     "effect": -0.469,
      "group": "since_open",
      "text": "Not open in 60+ days"
     },
     {
-     "effect": -0.076,
+     "effect": -0.084,
      "group": "habit",
      "text": "Open 0% of days in the last 30"
     }
    ],
    "inputs": {
     "avy_danger": 2.0,
-    "base_depth": 40.0,
+    "base_depth": 38.0,
     "day_of_season": 39.0,
     "days_since_6in": 1.0,
     "days_since_open": 60.0,
@@ -1234,22 +1181,22 @@
     "frac_yday": 0.0,
     "new_snow_12h": 0.0,
     "new_snow_24h": 0.0,
-    "new_snow_48h": 8.0,
-    "new_snow_72h": 13.0,
-    "om_gust_day": 29.3,
-    "om_gust_night": 19.2,
+    "new_snow_48h": 5.0,
+    "new_snow_72h": 10.0,
+    "om_gust_day": 23.3,
+    "om_gust_night": 21.7,
     "om_snow_48h": 3.58,
     "om_snow_day": 0.0,
     "om_snow_night": 0.0,
-    "om_temp_day": 14.0,
-    "om_warming": 17.8,
-    "om_west_night": 0.85,
-    "om_wind_night": 10.16,
+    "om_temp_day": 14.7,
+    "om_warming": 19.5,
+    "om_west_night": 0.95,
+    "om_wind_night": 10.85,
     "open_yday": 0.0,
-    "settlement_72h": 1.0,
-    "swe_24h": 0.3,
+    "settlement_72h": 3.0,
+    "swe_24h": 0.2,
     "swe_72h": 1.0,
-    "temp_max_24h": 10.0,
+    "temp_max_24h": 19.6,
     "temp_min_24h": 2.3,
     "tier_code": 2.0,
     "weekend_or_holiday": 1.0,
@@ -1259,9 +1206,9 @@
    "name": "Alta\u2013Snowbird Gate",
    "open_fraction": 1.0,
    "open_now_frac": 0.0,
-   "p_open": 0.07,
-   "p_persistence": 0.092,
-   "p_rules": 0.092,
+   "p_open": 0.068,
+   "p_persistence": 0.093,
+   "p_rules": 0.093,
    "recent": {
     "runs": [],
     "zone_opened": null

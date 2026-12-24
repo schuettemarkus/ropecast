@@ -1,71 +1,71 @@
 {
- "changed_at": "2026-12-23T23:47:43+00:00",
+ "changed_at": "2026-12-24T18:34:13+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "9 am - 3:45 pm",
    "name": "Baby Thunder",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/baby-thunder-conveyor": {
    "hours": "9 am - 3:30 pm",
    "name": "Baby Thunder Conveyor",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/gad-2": {
    "hours": "9 am - 4 pm",
    "name": "Gad 2",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/gadzoom": {
    "hours": "9 am - 4 pm",
    "name": "Gadzoom",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/little-cloud": {
    "hours": "9 am - 3:45 pm",
    "name": "Little Cloud",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/mid-gad": {
    "hours": "9 am - 4 pm",
    "name": "Mid-Gad",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/wilbere": {
    "hours": "9 am - 4:30 pm",
    "name": "Wilbere",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/baldy": {
    "hours": "9 am - 3:30 pm",
    "name": "Baldy",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/mineral-basin": {
    "hours": "9 am - 3:30 pm",
    "name": "Mineral Basin",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/peruvian-tunnel": {
    "hours": "9 am - 3:30 pm",
    "name": "Peruvian Tunnel",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/aerial-tram": {
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
@@ -77,13 +77,13 @@
    "hours": "9 am - 4 pm",
    "name": "Chickadee Conveyor",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/peruvian": {
    "hours": "9 am - 4 pm",
    "name": "Peruvian",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   }
  },
  "trails": {
@@ -733,13 +733,13 @@
    "difficulty": "extreme",
    "name": "Alimony Chutes",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/altar-bowl": {
    "difficulty": "extreme",
    "name": "Altar Bowl",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/bassanova": {
    "difficulty": "more_difficult",
@@ -763,19 +763,19 @@
    "difficulty": "extreme",
    "name": "Bookends Bowl",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/bookends-traverse": {
    "difficulty": "most_difficult",
    "name": "Bookends Traverse",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/bookmark-gully": {
    "difficulty": "extreme",
    "name": "Bookmark Gully",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/chamonix-bowl": {
    "difficulty": "most_difficult",
@@ -841,7 +841,7 @@
    "difficulty": "more_difficult",
    "name": "Lower White Diamonds",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/luckey-boy": {
    "difficulty": "more_difficult",
@@ -883,7 +883,7 @@
    "difficulty": "extreme",
    "name": "Richie's Run",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/silver-dipper": {
    "difficulty": "most_difficult",
@@ -913,13 +913,13 @@
    "difficulty": "extreme",
    "name": "The Endoras",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "mineral-basin/upper-white-diamonds": {
    "difficulty": "most_difficult",
    "name": "Upper White Diamonds",
    "sector": "Mineral Basin",
-   "status": "closed"
+   "status": "open"
   },
   "peruvian-gulch/adager": {
    "difficulty": "most_difficult",

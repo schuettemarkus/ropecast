@@ -499,3 +499,25 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-23T23:32:28+00:00,2026-12-23T16:32:28-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-23T23:32:28+00:00,2026-12-23T16:32:28-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
 2026-12-23T23:47:43+00:00,2026-12-23T16:47:43-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/alimony-chutes,Alimony Chutes,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/altar-bowl,Altar Bowl,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/bookends-bowl,Bookends Bowl,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/bookends-traverse,Bookends Traverse,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/bookmark-gully,Bookmark Gully,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/lower-white-diamonds,Lower White Diamonds,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/richie-s-run,Richie's Run,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/the-endoras,The Endoras,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,trail,mineral-basin/upper-white-diamonds,Upper White Diamonds,Mineral Basin,closed,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2026-12-24T18:34:13+00:00,2026-12-24T11:34:13-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
