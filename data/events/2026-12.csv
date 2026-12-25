@@ -556,3 +556,6 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
 2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
 2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
+2026-12-25T22:42:21+00:00,2026-12-25T15:42:21-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,open,expected
+2026-12-25T22:42:21+00:00,2026-12-25T15:42:21-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
+2026-12-25T22:42:21+00:00,2026-12-25T15:42:21-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
