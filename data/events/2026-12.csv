@@ -543,3 +543,16 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-24T23:13:20+00:00,2026-12-24T16:13:20-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-24T23:13:20+00:00,2026-12-24T16:13:20-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
 2026-12-24T23:44:40+00:00,2026-12-24T16:44:40-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2026-12-25T18:35:26+00:00,2026-12-25T11:35:26-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
