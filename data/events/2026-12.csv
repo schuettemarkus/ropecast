@@ -585,3 +585,5 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-26T17:34:07+00:00,2026-12-26T10:34:07-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
 2026-12-26T17:34:07+00:00,2026-12-26T10:34:07-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
 2026-12-26T17:34:07+00:00,2026-12-26T10:34:07-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
+2026-12-26T18:20:45+00:00,2026-12-26T11:20:45-07:00,trail,mineral-basin/path-to-paradise,Path to Paradise,Mineral Basin,open,closed
+2026-12-26T18:51:16+00:00,2026-12-26T11:51:16-07:00,trail,mineral-basin/path-to-paradise,Path to Paradise,Mineral Basin,closed,open
