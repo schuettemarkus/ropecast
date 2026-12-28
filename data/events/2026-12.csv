@@ -625,3 +625,4 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-27T23:05:09+00:00,2026-12-27T16:05:09-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,open,expected
 2026-12-27T23:05:09+00:00,2026-12-27T16:05:09-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-27T23:05:09+00:00,2026-12-27T16:05:09-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
+2026-12-27T23:36:24+00:00,2026-12-27T16:36:24-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
