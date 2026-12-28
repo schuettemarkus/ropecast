@@ -626,3 +626,23 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-27T23:05:09+00:00,2026-12-27T16:05:09-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-27T23:05:09+00:00,2026-12-27T16:05:09-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
 2026-12-27T23:36:24+00:00,2026-12-27T16:36:24-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,trail,gad-valley/bass-benches,Bass Benches,Gad Valley,open,closed
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,trail,gad-valley/bonar-s-pass,Bonar's Pass,Gad Valley,open,closed
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,trail,gad-valley/come-from-behind-gully,Come From Behind Gully,Gad Valley,open,closed
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,trail,gad-valley/hoop-s,Hoop's,Gad Valley,open,closed
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,trail,gad-valley/knucklehead-traverse,Knucklehead Traverse,Gad Valley,open,closed
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,trail,gad-valley/rasta-chutes,Rasta Chutes,Gad Valley,open,closed
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,trail,gad-valley/road-to-provo,Road to Provo,Gad Valley,open,closed
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2026-12-28T22:14:30+00:00,2026-12-28T15:14:30-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
