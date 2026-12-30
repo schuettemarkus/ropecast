@@ -762,3 +762,12 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-30T20:50:02+00:00,2026-12-30T13:50:02-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,on_hold,closed
 2026-12-30T20:50:02+00:00,2026-12-30T13:50:02-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,on_hold,closed
 2026-12-30T20:50:02+00:00,2026-12-30T13:50:02-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,on_hold,expected
+2026-12-30T22:07:15+00:00,2026-12-30T15:07:15-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,on_hold,open
+2026-12-30T22:07:15+00:00,2026-12-30T15:07:15-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,closed
+2026-12-30T22:37:47+00:00,2026-12-30T15:37:47-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,closed,expected
+2026-12-30T22:37:47+00:00,2026-12-30T15:37:47-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,closed,expected
+2026-12-30T22:37:47+00:00,2026-12-30T15:37:47-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,closed,expected
+2026-12-30T22:37:47+00:00,2026-12-30T15:37:47-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,on_hold,expected
+2026-12-30T22:53:02+00:00,2026-12-30T15:53:02-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,open,expected
+2026-12-30T22:53:02+00:00,2026-12-30T15:53:02-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,open,expected
+2026-12-30T22:53:02+00:00,2026-12-30T15:53:02-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,open,expected
