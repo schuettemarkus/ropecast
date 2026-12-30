@@ -692,3 +692,69 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-29T23:10:12+00:00,2026-12-29T16:10:12-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
 2026-12-29T23:10:12+00:00,2026-12-29T16:10:12-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
 2026-12-29T23:41:29+00:00,2026-12-29T16:41:29-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,open,expected
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/bass-benches,Bass Benches,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/bonar-s-pass,Bonar's Pass,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/defiance-ledge,Defiance Ledge,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/goblin-gully,Goblin Gully,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/hoop-s,Hoop's,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/knucklehead-traverse,Knucklehead Traverse,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/mark-malu-fork,Mark Malu Fork,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/middle-tiger-tail,Middle Tiger Tail,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/old-ladies,Old Ladies,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/rasta-chutes,Rasta Chutes,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/road-to-provo,Road to Provo,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/shireen,Shireen,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,gad-valley/upper-bassackwards,Upper Bassackwards,Gad Valley,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/49er-gully,49er Gully,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/alimony-chutes,Alimony Chutes,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/altar-bowl,Altar Bowl,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/bassanova,Bassanova,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/bird-s-nest,Bird's Nest,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/blue-by-you,Blue By You,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/bookends-bowl,Bookends Bowl,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/bookends-traverse,Bookends Traverse,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/bookmark-gully,Bookmark Gully,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/chamonix-bowl,Chamonix Bowl,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/claim-jumper,Claim Jumper,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/double-down,Double Down,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/fossil-chutes,Fossil Chutes,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/gheen-gully,Gheen Gully,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/high-stakes,High Stakes,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/junior-s-powder-paradise,Junior's Powder Paradise,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/limber-pines,Limber Pines,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/lone-star,Lone Star,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/lower-white-diamonds,Lower White Diamonds,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/luckey-boy,Luckey Boy,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/lupine-loop,Lupine Loop,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/nash-flora-lode,Nash Flora Lode,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/niagra,Niagra,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/not-quite-corn,Not Quite Corn,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/path-to-paradise,Path to Paradise,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/richie-s-run,Richie's Run,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/silver-dipper,Silver Dipper,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/split-rock-gully,Split Rock Gully,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/the-endoras,The Endoras,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,mineral-basin/upper-white-diamonds,Upper White Diamonds,Mineral Basin,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/blackjack-traverse,Blackjack Traverse,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/center-of-gravity,Center of Gravity,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/fields-of-glory,Fields of Glory,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/gun-towers,Gun Towers,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/high-baldy-traverse,High Baldy Traverse,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/keyhole-chute,Keyhole Chute,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/thanks-for-the-memories,Thanks for the Memories,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/the-keyhole,The Keyhole,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/venus-line,Venus Line,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,trail,peruvian-gulch/west-baldy,West Baldy,Peruvian Gulch,open,closed
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,expected,open
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,expected,open
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,on_hold
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,on_hold
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,expected,on_hold
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,on_hold
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,on_hold
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,on_hold
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2026-12-30T19:17:32+00:00,2026-12-30T12:17:32-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
