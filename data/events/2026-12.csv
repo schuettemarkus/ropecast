@@ -826,3 +826,8 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2026-12-31T22:48:57+00:00,2026-12-31T15:48:57-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,open,expected
 2026-12-31T22:48:57+00:00,2026-12-31T15:48:57-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,open,expected
 2026-12-31T22:48:57+00:00,2026-12-31T15:48:57-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected
+2026-12-31T23:04:53+00:00,2026-12-31T16:04:53-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,open,expected
+2026-12-31T23:04:53+00:00,2026-12-31T16:04:53-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,open,expected
+2026-12-31T23:04:53+00:00,2026-12-31T16:04:53-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,open,expected
+2026-12-31T23:04:53+00:00,2026-12-31T16:04:53-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
+2026-12-31T23:04:53+00:00,2026-12-31T16:04:53-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
