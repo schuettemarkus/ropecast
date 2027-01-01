@@ -1,11 +1,11 @@
 {
- "changed_at": "2026-12-31T23:37:16+00:00",
+ "changed_at": "2027-01-01T19:40:18+00:00",
  "lifts": {
   "gad-valley/baby-thunder": {
    "hours": "9 am - 3:45 pm",
    "name": "Baby Thunder",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/baby-thunder-conveyor": {
    "hours": "9 am - 3:30 pm",
@@ -17,55 +17,55 @@
    "hours": "9 am - 4 pm",
    "name": "Gad 2",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/gadzoom": {
    "hours": "9 am - 4 pm",
    "name": "Gadzoom",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/little-cloud": {
    "hours": "9 am - 3:45 pm",
    "name": "Little Cloud",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/mid-gad": {
    "hours": "9 am - 4 pm",
    "name": "Mid-Gad",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "gad-valley/wilbere": {
    "hours": "9 am - 4:30 pm",
    "name": "Wilbere",
    "sector": "Gad Valley",
-   "status": "expected"
+   "status": "open"
   },
   "mineral-basin/baldy": {
    "hours": "9 am - 3:30 pm",
    "name": "Baldy",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "closed"
   },
   "mineral-basin/mineral-basin": {
    "hours": "9 am - 3:30 pm",
    "name": "Mineral Basin",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "closed"
   },
   "mineral-basin/peruvian-tunnel": {
    "hours": "9 am - 3:30 pm",
    "name": "Peruvian Tunnel",
    "sector": "Mineral Basin",
-   "status": "expected"
+   "status": "closed"
   },
   "peruvian-gulch/aerial-tram": {
    "hours": "9 am - 3:45 pm",
    "name": "Aerial Tram",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/chickadee": {
    "hours": "9 am - 5 pm",
@@ -77,13 +77,13 @@
    "hours": "9 am - 4 pm",
    "name": "Chickadee Conveyor",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   },
   "peruvian-gulch/peruvian": {
    "hours": "9 am - 4 pm",
    "name": "Peruvian",
    "sector": "Peruvian Gulch",
-   "status": "expected"
+   "status": "open"
   }
  },
  "trails": {
@@ -217,7 +217,7 @@
    "difficulty": "extreme",
    "name": "Exit Gully",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/fields-cutoff": {
    "difficulty": "more_difficult",
@@ -241,13 +241,13 @@
    "difficulty": "most_difficult",
    "name": "Gad 2 Return",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/gad-chutes": {
    "difficulty": "extreme",
    "name": "Gad Chutes",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/gad-gully": {
    "difficulty": "most_difficult",
@@ -319,7 +319,7 @@
    "difficulty": "most_difficult",
    "name": "Low Saddle",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/lower-bassackwards": {
    "difficulty": "more_difficult",
@@ -337,7 +337,7 @@
    "difficulty": "most_difficult",
    "name": "Lower Tiger Tail",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/lowest-bassackwards": {
    "difficulty": "more_difficult",
@@ -391,7 +391,7 @@
    "difficulty": "most_difficult",
    "name": "Mozzarella Bowl",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/mushroom-land": {
    "difficulty": "extreme",
@@ -457,7 +457,7 @@
    "difficulty": "extreme",
    "name": "Restaurant Roll",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/road-to-provo": {
    "difficulty": "most_difficult",
@@ -493,7 +493,7 @@
    "difficulty": "most_difficult",
    "name": "Ted's Bowl",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/temptation-chutes": {
    "difficulty": "extreme",
@@ -505,13 +505,13 @@
    "difficulty": "extreme",
    "name": "The Fin",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/thunder-alley": {
    "difficulty": "most_difficult",
    "name": "Thunder Alley",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/thunder-bowl": {
    "difficulty": "extreme",
@@ -553,7 +553,7 @@
    "difficulty": "most_difficult",
    "name": "Upper Tiger Tail",
    "sector": "Gad Valley",
-   "status": "open"
+   "status": "closed"
   },
   "gad-valley/w-2nd-long": {
    "difficulty": "easiest",
@@ -727,7 +727,7 @@
    "difficulty": "most_difficult",
    "name": "49er Gully",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/alimony-chutes": {
    "difficulty": "extreme",
@@ -745,13 +745,13 @@
    "difficulty": "more_difficult",
    "name": "Bassanova",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/bird-s-nest": {
    "difficulty": "more_difficult",
    "name": "Bird's Nest",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/blue-by-you": {
    "difficulty": "most_difficult",
@@ -793,31 +793,31 @@
    "difficulty": "more_difficult",
    "name": "Claim Jumper",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/double-down": {
    "difficulty": "most_difficult",
    "name": "Double Down",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/fossil-chutes": {
    "difficulty": "extreme",
    "name": "Fossil Chutes",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/gheen-gully": {
    "difficulty": "extreme",
    "name": "Gheen Gully",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/high-stakes": {
    "difficulty": "most_difficult",
    "name": "High Stakes",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/junior-s-powder-paradise": {
    "difficulty": "more_difficult",
@@ -829,13 +829,13 @@
    "difficulty": "extreme",
    "name": "Limber Pines",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/lone-star": {
    "difficulty": "most_difficult",
    "name": "Lone Star",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/lower-white-diamonds": {
    "difficulty": "more_difficult",
@@ -847,13 +847,13 @@
    "difficulty": "more_difficult",
    "name": "Luckey Boy",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/lupine-loop": {
    "difficulty": "more_difficult",
    "name": "Lupine Loop",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/nash-flora-lode": {
    "difficulty": "most_difficult",
@@ -865,13 +865,13 @@
    "difficulty": "extreme",
    "name": "Niagra",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/not-quite-corn": {
    "difficulty": "most_difficult",
    "name": "Not Quite Corn",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/path-to-paradise": {
    "difficulty": "more_difficult",
@@ -901,7 +901,7 @@
    "difficulty": "most_difficult",
    "name": "Split Rock Gully",
    "sector": "Mineral Basin",
-   "status": "open"
+   "status": "closed"
   },
   "mineral-basin/tail-feathers": {
    "difficulty": "most_difficult",
@@ -937,7 +937,7 @@
    "difficulty": "most_difficult",
    "name": "Blackjack Traverse",
    "sector": "Peruvian Gulch",
-   "status": "closed"
+   "status": "open"
   },
   "peruvian-gulch/center-of-gravity": {
    "difficulty": "extreme",
@@ -1207,7 +1207,7 @@
    "difficulty": "most_difficult",
    "name": "Upper Primrose Path",
    "sector": "Peruvian Gulch",
-   "status": "open"
+   "status": "closed"
   },
   "peruvian-gulch/upper-silver-fox": {
    "difficulty": "extreme",

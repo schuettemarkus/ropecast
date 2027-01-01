@@ -1,0 +1,41 @@
+ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/exit-gully,Exit Gully,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/gad-2-return,Gad 2 Return,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/gad-chutes,Gad Chutes,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/low-saddle,Low Saddle,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/lower-tiger-tail,Lower Tiger Tail,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/mozzarella-bowl,Mozzarella Bowl,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/restaurant-roll,Restaurant Roll,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/ted-s-bowl,Ted's Bowl,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/the-fin,The Fin,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/thunder-alley,Thunder Alley,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,gad-valley/upper-tiger-tail,Upper Tiger Tail,Gad Valley,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/49er-gully,49er Gully,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/bassanova,Bassanova,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/bird-s-nest,Bird's Nest,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/claim-jumper,Claim Jumper,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/double-down,Double Down,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/fossil-chutes,Fossil Chutes,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/gheen-gully,Gheen Gully,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/high-stakes,High Stakes,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/limber-pines,Limber Pines,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/lone-star,Lone Star,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/luckey-boy,Luckey Boy,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/lupine-loop,Lupine Loop,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/niagra,Niagra,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/not-quite-corn,Not Quite Corn,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,mineral-basin/split-rock-gully,Split Rock Gully,Mineral Basin,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,peruvian-gulch/blackjack-traverse,Blackjack Traverse,Peruvian Gulch,closed,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,trail,peruvian-gulch/upper-primrose-path,Upper Primrose Path,Peruvian Gulch,open,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,gad-valley/baby-thunder,Baby Thunder,Gad Valley,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,gad-valley/wilbere,Wilbere,Gad Valley,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,mineral-basin/baldy,Baldy,Mineral Basin,expected,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,mineral-basin/mineral-basin,Mineral Basin,Mineral Basin,expected,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,mineral-basin/peruvian-tunnel,Peruvian Tunnel,Mineral Basin,expected,closed
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,expected,open
+2027-01-01T19:40:18+00:00,2027-01-01T12:40:18-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,expected,open
