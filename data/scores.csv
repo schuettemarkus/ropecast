@@ -194,3 +194,16 @@ date,zone,p_open,p_persistence,p_rules,opened,first_open,window,issued_at
 2026-12-31,baldy,0.44,0.095,0.45,1,nan,At lifts-up (~9am),2026-12-31T19:43:30+00:00
 2026-12-31,mineral_steeps,0.418,0.095,0.45,0,nan,At lifts-up (~9am),2026-12-31T19:43:30+00:00
 2026-12-31,alta_gate,0.05,0.095,0.095,0,nan,Unlikely today,2026-12-31T19:43:30+00:00
+2027-01-01,peruvian_lower,0.95,0.96,0.96,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,tram_face,0.95,0.96,0.96,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,gad_valley_groomers,0.939,0.96,0.96,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,gad_steeps,0.917,0.96,0.48,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,cirque,0.898,0.96,0.48,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,gad_valley_blacks,0.897,0.96,0.96,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,tram_steeps,0.895,0.96,0.48,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,mineral_basin,0.893,0.96,0.96,0,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,baldy,0.859,0.96,0.48,1,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,road_to_provo,0.856,0.96,0.48,0,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,thunder_bowl,0.71,0.96,0.48,0,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,mineral_steeps,0.658,0.098,0.049,0,nan,At lifts-up (~9am),2027-01-01T19:40:37+00:00
+2027-01-01,alta_gate,0.064,0.098,0.049,0,nan,Unlikely today,2027-01-01T19:40:37+00:00

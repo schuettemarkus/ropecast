@@ -46,3 +46,8 @@ ts_utc,ts_mt,kind,key,name,sector,old_status,new_status
 2027-01-01T23:00:25+00:00,2027-01-01T16:00:25-07:00,lift,gad-valley/baby-thunder-conveyor,Baby Thunder Conveyor,Gad Valley,open,expected
 2027-01-01T23:00:25+00:00,2027-01-01T16:00:25-07:00,lift,gad-valley/little-cloud,Little Cloud,Gad Valley,open,expected
 2027-01-01T23:00:25+00:00,2027-01-01T16:00:25-07:00,lift,peruvian-gulch/aerial-tram,Aerial Tram,Peruvian Gulch,open,expected
+2027-01-01T23:16:21+00:00,2027-01-01T16:16:21-07:00,lift,gad-valley/gad-2,Gad 2,Gad Valley,open,expected
+2027-01-01T23:16:21+00:00,2027-01-01T16:16:21-07:00,lift,gad-valley/gadzoom,Gadzoom,Gad Valley,open,expected
+2027-01-01T23:16:21+00:00,2027-01-01T16:16:21-07:00,lift,gad-valley/mid-gad,Mid-Gad,Gad Valley,open,expected
+2027-01-01T23:16:21+00:00,2027-01-01T16:16:21-07:00,lift,peruvian-gulch/chickadee-conveyor,Chickadee Conveyor,Peruvian Gulch,open,expected
+2027-01-01T23:16:21+00:00,2027-01-01T16:16:21-07:00,lift,peruvian-gulch/peruvian,Peruvian,Peruvian Gulch,open,expected
